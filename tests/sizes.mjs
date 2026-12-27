@@ -28,7 +28,7 @@ for (const [w, h] of viewports) {
       await shot(`home-${w}x${h}`);
       // Also capture key scenes on desktop 1440 & phone 390
       if (w === 1440 || w === 390) {
-        for (const sel of ['#night', '#car', '.dawn', '#sponsor', '#fly', '#crew', '#log', '.horizon']) {
+        for (const sel of ['#night', '#car', '.dawn', '#sponsor', '#app', '#fly', '#crew', '#log', '.horizon']) {
           await js(`document.querySelector('${sel}')?.scrollIntoView({ behavior: 'instant' })`);
           await sleep(220);
           await shot(`s-${w}-${sel.replace(/[#\.]/g, '')}`);

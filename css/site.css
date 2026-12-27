@@ -716,18 +716,187 @@ div[id] {
 }
 
 /* ===========================
-   Scene 6: Fly with us
+   Scene 6A: The fire (Mach Daemon Envelope)
+   =========================== */
+.fire {
+  position: relative;
+  height: 114svh;
+  min-height: 600px;
+  overflow-x: clip;
+  background: linear-gradient(to bottom, #141619 0%, #090b0e 14%, #05070c 84%, #05070c 100%);
+}
+
+.fire-sticky {
+  position: sticky;
+  top: 0;
+  min-height: 92svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(290px, 0.95fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(72px, 9svh, 96px) var(--pad-x) clamp(32px, 5svh, 52px);
+}
+
+.fire-copy {
+  max-width: 36rem;
+}
+
+.fire-copy h2 {
+  margin: 0 0 0.45em;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.9vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.fire-lead {
+  margin: 0 0 0.85em;
+  font-size: clamp(1rem, 1.28vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.fire-android {
+  margin: 0 0 0.75em;
+  font-size: 0.975rem;
+  color: var(--text);
+}
+
+.fire-android .link-quiet {
+  margin-left: 0.35em;
+  white-space: nowrap;
+}
+
+.fire-limits {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-dim);
+}
+
+.fire-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-right: clamp(0px, 4vw, 68px);
+}
+
+.fire-plot {
+  position: relative;
+  width: min(100%, 420px, 58svh);
+  aspect-ratio: 1 / 1;
+  touch-action: pan-y;
+}
+
+.fire-fallback,
+.fire-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fire-canvas {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.fire-axis {
+  position: absolute;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(232, 234, 237, 0.72);
+  opacity: 0.34;
+  pointer-events: none;
+  transition: opacity 0.15s linear;
+}
+
+.fire-axis-top {
+  top: -1.45em;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.fire-axis-bottom {
+  bottom: -1.45em;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.fire-axis-right {
+  right: -0.6em;
+  top: 50%;
+  transform: translate(100%, -50%);
+  white-space: nowrap;
+}
+
+.fire-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  min-height: 36px;
+}
+
+.fire-label {
+  font-size: 0.8125rem;
+  color: var(--text-dim);
+}
+
+.fire-btn {
+  padding: 7px 16px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(232, 234, 237, 0.34);
+  font-family: var(--body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.fire-btn:hover {
+  border-color: var(--text);
+}
+
+.fire-safety {
+  font-size: 0.8125rem;
+  color: var(--text-dim);
+}
+
+.fire-prompt {
+  margin: 0;
+  min-height: 1.3em;
+  font-size: 0.9375rem;
+  color: #FFE4C2;
+  text-align: center;
+}
+
+.fire-bridge {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* ===========================
+   Scene 6B: Fly with us
    =========================== */
 .fly {
-  background: var(--bg);
+  background: #05070c;
 }
 
 .fly-map-wrap {
   position: relative;
   width: 100%;
   aspect-ratio: 1600 / 727;
-  max-height: 76svh;
-  background: #080b10;
+  max-height: 50svh;
+  background: #05070c;
   overflow: hidden;
 }
 
@@ -742,59 +911,63 @@ div[id] {
 
 .fly-copy {
   max-width: 48rem;
-  padding: clamp(44px, 6vw, 72px) var(--pad-x) clamp(40px, 5vw, 64px);
+  padding: clamp(28px, 3.8vw, 48px) var(--pad-x) clamp(24px, 3.2vw, 42px);
 }
 
 .fly-copy h2 {
-  margin: 0 0 0.45em;
+  margin: 0 0 0.4em;
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(2.1rem, 4.4vw, 4rem);
+  font-size: clamp(2rem, 4.1vw, 3.8rem);
   line-height: 1.03;
   letter-spacing: -0.02em;
 }
 
 .fly-lead {
-  margin: 0 0 0.9em;
-  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  margin: 0 0 0.7em;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
   color: var(--text-soft);
   max-width: 40rem;
 }
 
 .fly-count {
-  margin: 0.2em 0 0.35em;
+  margin: 0.15em 0 0.3em;
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+  font-size: clamp(2.2rem, 4.8vw, 4.2rem);
   line-height: 1.0;
   letter-spacing: -0.02em;
   color: var(--text);
 }
 
 .fly-join {
-  margin: 0 0 0.7em;
+  margin: 0 0 0.35em;
   font-size: 1.0625rem;
   color: var(--text);
 }
 
 .fly-join .mail {
   display: inline-block;
-  padding: 12px 22px;
-  background: var(--orange);
+  padding: 11px 22px;
+  background: var(--text);
   color: #141619;
   font-weight: 600;
   text-decoration: none;
 }
 
+.fly-join .mail:hover {
+  background: #fff;
+}
+
 .fly-privacy {
-  margin: 0;
+  margin: 0.65em 0 0;
   font-size: 0.9375rem;
   color: var(--text-dim);
   max-width: 40rem;
 }
 
 .small {
-  margin: 0.4em 0 0;
+  margin: 0.25em 0 0;
   font-size: 0.875rem;
   color: var(--text-dim);
 }
@@ -809,7 +982,7 @@ div[id] {
 .hills-img {
   width: 100%;
   height: auto;
-  max-height: 82svh;
+  max-height: 46svh;
   object-fit: cover;
 }
 
@@ -818,15 +991,15 @@ div[id] {
    =========================== */
 .crew {
   background: var(--bg);
-  padding: clamp(64px, 9vw, 112px) var(--pad-x);
+  padding: clamp(42px, 5.5vw, 72px) var(--pad-x);
 }
 
 .crew-inner {
   max-width: 72rem;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) minmax(240px, 380px);
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(220px, 1fr) minmax(220px, 310px);
+  gap: clamp(28px, 4.5vw, 64px);
   align-items: center;
 }
 
@@ -880,7 +1053,7 @@ div[id] {
    =========================== */
 .log-sec {
   background: var(--bg);
-  padding: clamp(48px, 7vw, 88px) var(--pad-x);
+  padding: clamp(32px, 4.5vw, 56px) var(--pad-x);
 }
 
 .log-inner {
@@ -955,11 +1128,11 @@ div[id] {
    =========================== */
 .horizon {
   position: relative;
-  min-height: 64svh;
+  min-height: 46svh;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: clamp(72px, 12svh, 118px) var(--pad-x) 24svh;
+  padding: clamp(44px, 7svh, 76px) var(--pad-x) 14svh;
   text-align: center;
   overflow: hidden;
   background: linear-gradient(to bottom, #04060b 0%, #0a101b 55%, #162235 84%, #0c1018 100%);
@@ -1135,6 +1308,39 @@ div[id] {
 /* ===========================
    Phone & portrait layout
    =========================== */
+@media (max-width: 960px) {
+  .fire {
+    height: auto;
+    min-height: 0;
+  }
+
+  .fire-sticky {
+    position: relative;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 56px var(--pad-x) 48px;
+  }
+
+  .fire-stage {
+    padding-right: 0;
+  }
+
+  .fire-plot {
+    width: min(74vw, 310px);
+    margin: 22px auto 0;
+  }
+
+  .fire-axis-right {
+    right: 0;
+    top: 50%;
+    transform: translate(calc(100% + 6px), -50%);
+    font-size: 0.72rem;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+}
+
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   .brand-logo { display: none; }
   .brand-mark { display: block; }
@@ -1264,7 +1470,17 @@ div[id] {
   .film-start,
   .film-part,
   .dawn-canvas,
-  .horizon-canvas {
+  .horizon-canvas,
+  .fire-canvas,
+  .fire-axis {
     transition: none !important;
+  }
+  .fire-fallback {
+    opacity: 1 !important;
+  }
+  .fire-canvas,
+  .fire-bridge,
+  .fire-take {
+    display: none !important;
   }
 }

@@ -79,6 +79,7 @@
       uniform float uCanvasAspect;
       uniform vec2 uTexRes;
       uniform int uSkyOnly;
+      uniform float uClubAt;
 
       vec3 srgbToLin(vec3 c) {
         vec3 lo = c / 12.92;
@@ -166,6 +167,19 @@
 
         if (uSkyOnly == 1 && uv.y > uHorizonY) {
           sky *= exp(-below * 18.0);
+          // Subtle echo of distant ember lights on the dark ground, synced to club distance
+          int count = 1 + int(floor(clamp(uClubAt, 0.0, 1.0) * 11.0 + 0.001));
+          for (int i = 0; i < 12; i++) {
+            if (i >= count) break;
+            float fi = float(i);
+            float lx = (i == 0) ? 0.50 : fract(sin(fi * 91.3 + 4.2) * 43758.5453) * 0.78 + 0.11;
+            float ly = uHorizonY + ((i == 0) ? 0.055 : (0.032 + fract(sin(fi * 47.7 + 1.9) * 12345.6789) * 0.105));
+            vec2 dp = vec2((uv.x - lx) * uTexAspect, uv.y - ly);
+            float d2 = dot(dp, dp);
+            float core = exp(-d2 * 52000.0);
+            float halo = exp(-d2 * 2600.0);
+            sky += vec3(1.00, 0.78, 0.50) * core * 0.72 + vec3(0.95, 0.52, 0.22) * halo * 0.085;
+          }
         }
         return sky;
       }
@@ -309,7 +323,7 @@
       susp: U('uSusp'), steer: U('uSteer'), seat: U('uSeat'), wheels: U('uWheels'),
       horizonY: U('uHorizonY'), dawnScale: U('uDawnScale'),
       sunX: U('uSunX'), texAspect: U('uTexAspect'), canvasAspect: U('uCanvasAspect'),
-      texRes: U('uTexRes'), skyOnly: U('uSkyOnly'),
+      texRes: U('uTexRes'), skyOnly: U('uSkyOnly'), clubAt: U('uClubAt'),
     };
 
     const makeTex = (unit, img, nearest) => {
@@ -334,7 +348,7 @@
         im.src = src;
       });
 
-    let curState = { ...initState };
+    let curState = { clubAt: 0, ...initState };
     let meta = { width: 1440, height: 900, horizonY: 0.56, dawnScale: 1.0 };
     let ready = false;
 
@@ -361,6 +375,7 @@
       gl.uniform1f(loc.canvasAspect, canvas.width / canvas.height);
       gl.uniform2f(loc.texRes, meta.width, meta.height);
       gl.uniform1i(loc.skyOnly, opts.skyOnly ? 1 : 0);
+      gl.uniform1f(loc.clubAt, curState.clubAt || 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 

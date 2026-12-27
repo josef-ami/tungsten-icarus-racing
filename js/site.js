@@ -70,6 +70,14 @@
 
   let dawnCtrl = null;
   let horizonCtrl = null;
+  let latestClubAt = 0;
+
+  window.__HORIZON_ECHO__ = {
+    setProgress(at) {
+      latestClubAt = Math.max(0, Math.min(1, Number(at) || 0));
+      horizonCtrl?.setState({ clubAt: latestClubAt });
+    },
+  };
 
   const isPhone = () => window.matchMedia('(max-width: 760px), (max-aspect-ratio: 4/5)').matches;
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -87,6 +95,7 @@
       steer: prog.steer,
       seat: prog.seat,
       wheels: prog.wheels,
+      clubAt: latestClubAt,
     };
 
     if (dawnCanvas && window.createDawnScene && !saveData) {
@@ -225,15 +234,35 @@
       .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
       .then(async club => {
         const show = km => {
-          count.textContent = `${Math.floor(km).toLocaleString('en-GB')} of ${club.goalKm.toLocaleString('en-GB')} km`;
-          const at = Math.min(1, km / club.goalKm);
+          const safeKm = Math.max(0, Number(km) || 0);
+          count.textContent = `${Math.floor(safeKm).toLocaleString('en-GB')} of ${club.goalKm.toLocaleString('en-GB')} km`;
+          const at = Math.max(0, Math.min(1, safeKm / club.goalKm));
           $('.route')?.style.setProperty('--at', at);
           window.__FLY_MAP__?.setProgress(at);
+          window.__HORIZON_ECHO__?.setProgress(at);
         };
+        window.__CLUB_SHOW__ = show;
         show(club.lastKm);
-        if (!/^[0-9a-f-]{36}$/i.test(club.clubId)) return;
-        $('#join').replaceChildren(make('a', { className: 'mail', href: club.joinPage + club.clubId, textContent: 'Join the club' }));
-        $('#join').after(make('p', { className: 'small', textContent: 'Android only for now.' }));
+        const joinEl = $('#join');
+        if (!/^[0-9a-f-]{36}$/i.test(club.clubId)) {
+          if (joinEl) joinEl.textContent = 'Opens when the app does.';
+          $('#join-note')?.remove();
+          return;
+        }
+        if (joinEl) {
+          joinEl.replaceChildren(
+            make('a', {
+              className: 'mail',
+              href: club.joinPage + club.clubId,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              textContent: 'Join the club',
+            })
+          );
+          if (!$('#join-note')) {
+            joinEl.after(make('p', { className: 'small', id: 'join-note', textContent: 'Android only for now.' }));
+          }
+        }
         show(await distance(club));
       })
       .catch(() => {});

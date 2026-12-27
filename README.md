@@ -33,5 +33,11 @@ States: `designed`, `built`, `open` (not chosen yet), `none` (the car has none, 
 **Open the club:** in `data/club.json` fill in `clubId`. The join button appears and the distance
 counts by itself. `lastKm` is what shows if the server can't be reached: set it to a real number now and then.
 
+**Swap in another ride for Scene 6A (`data/fire.json`):** `data/fire.json` is a plain JSON list of `[sidewaysG, frontBackG]` pairs rounded to `0.01` g (20 to 25 points a second, 25 to 40 seconds long, lightly smoothed over about 0.3 seconds, under 15 KB). It holds **no** location, speed, date, time, name, vehicle or file name.
+To replace it with a real ride exported from Mach Daemon's `recorder` package:
+1. Convert the chosen 25–40 second slice to `[[latG, lonG], ...]` and overwrite `data/fire.json`.
+2. Update `img/fire-still.svg` to match (used when JavaScript or motion is off).
+3. In `index.html`, change the label `Example` inside `#app` to `One real ride.` — only if the data in `data/fire.json` is a real ride.
+
 ## See it on a computer
 Run `python3 -m http.server` in this folder and open http://localhost:8000.
