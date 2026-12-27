@@ -22,8 +22,8 @@ The part turns gold and the percentage goes up by itself. Keep every quote mark 
 
 States: `designed`, `built`, `open` (not chosen yet), `none` (the car has none, so it is not counted).
 
-**Open the club:** in `data/club.json` change `"soon"` to `"open"`, and fill in `joinLink` and `clubId`.
-The distance then counts by itself. `lastKm` is what shows if the server can't be reached: set it to a real number now and then.
+**Open the club:** in `data/club.json` fill in `clubId`. The join button appears and the distance
+counts by itself. `lastKm` is what shows if the server can't be reached: set it to a real number now and then.
 
 ## See it on a computer
 Run `python3 -m http.server` in this folder and open http://localhost:8000.

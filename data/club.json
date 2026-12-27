@@ -1,7 +1,6 @@
 {
-  "state": "soon",
-  "joinLink": "",
   "clubId": "",
+  "joinPage": "https://josef-ami.github.io/mach-daemon-web/#/club/",
   "lastKm": 0,
   "goalKm": 4620,
   "server": "https://fesoquybttwolzvadtjf.supabase.co",

@@ -107,8 +107,8 @@
     if (max === Infinity && location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   }).catch(() => {});
 
-  // Fly with us: data/club.json says whether the club is open. With a club id, the Mach Daemon
-  // server gives one number: the metres of members who chose to share their distance.
+  // Fly with us: the club opens here once data/club.json has a club id. The Mach Daemon
+  // server then gives one number: the metres of members who chose to share their distance.
   const count = $('#count');
   if (count) fetch('data/club.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(async club => {
     const show = km => {
@@ -116,18 +116,24 @@
       $('.route').style.setProperty('--at', Math.min(1, km / club.goalKm));
     };
     show(club.lastKm);
-    if (club.state === 'open' && /^https:\/\//.test(club.joinLink)) $('#join').replaceChildren(make('a', { className: 'mail', href: club.joinLink, textContent: 'Join the club' }));
-    if (club.clubId) show(await distance(club));
+    if (!/^[0-9a-f-]{36}$/i.test(club.clubId)) return;
+    $('#join').replaceChildren(make('a', { className: 'mail', href: club.joinPage + club.clubId, textContent: 'Join the club' }));
+    $('#join').after(make('p', { className: 'small', textContent: 'Android only for now.' }));
+    show(await distance(club));
   }).catch(() => {});
 
-  async function distance({ clubId, server, key }) {
+  async function distance({ clubId, server, key, lastKm }) {
     const slot = 'club-km-' + clubId;
-    try { const old = JSON.parse(localStorage.getItem(slot)); if (Date.now() - old.at < 600000) return old.km; } catch {}
-    const r = await fetch(`${server}/rest/v1/rpc/club_distance?p_club=${encodeURIComponent(clubId)}`, { headers: { apikey: key }, signal: AbortSignal.timeout(8000) });
-    const metres = r.ok ? await r.json() : null;
-    if (typeof metres !== 'number') throw new Error('no distance: ' + r.status);
-    const km = metres / 1000;
-    try { localStorage.setItem(slot, JSON.stringify({ at: Date.now(), km })); } catch {}
-    return km;
+    let old = null;
+    try { old = JSON.parse(localStorage.getItem(slot)); } catch {}
+    if (old && Date.now() - old.at < 600000) return old.km;
+    try {
+      const r = await fetch(`${server}/rest/v1/rpc/club_distance?p_club=${clubId}`, { headers: { apikey: key }, signal: AbortSignal.timeout(8000) });
+      const metres = r.ok ? await r.json() : null;
+      if (typeof metres !== 'number' || metres < 0) throw new Error('no distance');
+      const km = metres / 1000;
+      try { localStorage.setItem(slot, JSON.stringify({ at: Date.now(), km })); } catch {}
+      return km;
+    } catch { return old ? old.km : lastKm; } // the last number we really had
   }
 })();
