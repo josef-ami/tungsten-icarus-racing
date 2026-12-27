@@ -107,8 +107,8 @@
     if (max === Infinity && location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   }).catch(() => {});
 
-  // Fly with us: data/club.json says whether the club is open. With a club id, the distance is the
-  // public runs that members started after they joined, read from the Mach Daemon server.
+  // Fly with us: data/club.json says whether the club is open. With a club id, the Mach Daemon
+  // server gives one number: the metres of members who chose to share their distance.
   const count = $('#count');
   if (count) fetch('data/club.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(async club => {
     const show = km => {
@@ -123,24 +123,9 @@
   async function distance({ clubId, server, key }) {
     const slot = 'club-km-' + clubId;
     try { const old = JSON.parse(localStorage.getItem(slot)); if (Date.now() - old.at < 600000) return old.km; } catch {}
-    const all = async query => {
-      const rows = [];
-      for (;;) {
-        const r = await fetch(`${server}/rest/v1/${query}&limit=1000&offset=${rows.length}`, { headers: { apikey: key }, signal: AbortSignal.timeout(8000) });
-        if (!r.ok) throw new Error(r.status);
-        const page = await r.json();
-        if (!page.length) return rows;
-        rows.push(...page);
-      }
-    };
-    const joined = new Map((await all(`club_members?select=member,joined_at&club_id=eq.${encodeURIComponent(clubId)}&order=member`)).map(m => [m.member, Date.parse(m.joined_at)]));
-    const ids = [...joined.keys()];
-    let metres = 0;
-    for (let i = 0; i < ids.length; i += 50) {
-      // Runs held for review (possible fake GPS) are left out.
-      const runs = await all(`runs?select=owner,started_at,distance_m&visibility=eq.public&status=neq.review&owner=in.(${ids.slice(i, i + 50)})&order=id`);
-      for (const run of runs) if (Date.parse(run.started_at) >= joined.get(run.owner)) metres += run.distance_m || 0;
-    }
+    const r = await fetch(`${server}/rest/v1/rpc/club_distance?p_club=${encodeURIComponent(clubId)}`, { headers: { apikey: key }, signal: AbortSignal.timeout(8000) });
+    const metres = r.ok ? await r.json() : null;
+    if (typeof metres !== 'number') throw new Error('no distance: ' + r.status);
     const km = metres / 1000;
     try { localStorage.setItem(slot, JSON.stringify({ at: Date.now(), km })); } catch {}
     return km;
