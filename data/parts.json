@@ -1,0 +1,11 @@
+{
+  "parts": [
+    { "id": "frame",      "name": "Frame",      "state": "designed", "line": "69 steel tubes. Not cut yet." },
+    { "id": "engine",     "name": "Engine",     "state": "open",     "line": "Not chosen yet." },
+    { "id": "suspension", "name": "Suspension", "state": "designed", "line": "Wishbones at all four corners. Not cut yet." },
+    { "id": "steering",   "name": "Steering",   "state": "designed", "line": "Drawn. Not built yet." },
+    { "id": "seat",       "name": "Seat",       "state": "designed", "line": "Drawn. Not built yet." },
+    { "id": "wheels",     "name": "Wheels",     "state": "designed", "line": "Four 10 inch rims. Not bought yet." },
+    { "id": "wings",      "name": "Wings",      "state": "none",     "line": "None. Less to break." }
+  ]
+}
