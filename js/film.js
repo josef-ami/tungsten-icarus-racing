@@ -1,15 +1,17 @@
 (() => {
   'use strict';
 
-  // Scene 3 ("In the dark"): silent per-part videos rendered from the team's real 3D files.
-  // Switched from canvas frame-scrubbing to silent MP4 clips after desktop 4x CPU throttling
-  // hit 48.8 fps / 133 ms max pause (below the 50 fps / 50 ms mark).
-  // Wide total: 1.58 MB. Tall total: 0.59 MB.
+  // Scene 3 ("In the dark"): ONE continuous car film scrubbed smoothly by scroll.
+  // Supports:
+  //   - Method A: WebCodecs VideoDecoder + tiny pure-JS MP4 demuxer -> <canvas> (bounded LRU VideoFrame cache, .close() on evict)
+  //   - Method B: Single <video> scrubbed via guarded currentTime seeks (automatic fallback if WebCodecs unsupported)
+  //   - Stills-only mode for prefers-reduced-motion or Save-Data / 2G.
   const section = document.querySelector('#car');
+  const canvas = document.querySelector('.film-canvas');
   const video = document.querySelector('.film-video');
   const fallbackImg = document.querySelector('.film-fallback');
   const fallbackSource = document.querySelector('.film-fallback-pic source');
-  if (!section || !video) return;
+  if (!section || (!canvas && !video)) return;
 
   const isPhone = () => window.matchMedia('(max-width: 760px), (max-aspect-ratio: 4/5)').matches;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,51 +19,43 @@
   const saveData = Boolean(conn && (conn.saveData || ['slow-2g', '2g'].includes(conn.effectiveType)));
   const stillsOnly = reducedMotion || saveData;
 
+  const params = new URLSearchParams(window.location.search);
+  const forcedFilm = params.get('film'); // 'a' | 'b' | null
+
   const partItems = [...section.querySelectorAll('.film-part')];
   const heroHeading = section.querySelector('.film-start');
 
-  const state = (window.__FILM_STATE__ = {
-    mode: stillsOnly ? 'stills-only' : 'video',
-    kind: isPhone() ? 'tall' : 'wide',
-    totalClips: 7,
-    activeClip: -1,
-    progress: 0,
-    started: false,
-  });
-
   const PART_RANGES = [
-    [0.00, 0.21], // Frame (0..21%)
+    [0.00, 0.21], // Frame
     [0.21, 0.36], // Suspension
     [0.36, 0.49], // Steering
     [0.49, 0.61], // Seat
     [0.61, 0.74], // Engine
     [0.74, 0.87], // Wheels
-    [0.87, 1.01], // Wings (final frame hands off cleanly to Scene 4)
+    [0.87, 1.01], // Wings (final frame matches Scene 4 exactly)
   ];
 
+  const STILL_COUNTS = { wide: 359, tall: 239 };
+  const state = (window.__FILM_STATE__ = {
+    mode: stillsOnly ? 'stills-only' : 'loading',
+    kind: isPhone() ? 'tall' : 'wide',
+    totalFrames: isPhone() ? STILL_COUNTS.tall : STILL_COUNTS.wide,
+    currentFrame: 0,
+    targetFrame: 0,
+    progress: 0,
+    activeClip: 0,
+    ready: false,
+    started: false,
+    cachedFrames: 0,
+    decodeCount: 0,
+    seekCount: 0,
+  });
+
+  const drawCounts = (window.__DRAW_COUNTS__ = window.__DRAW_COUNTS__ || {});
+  drawCounts.film = drawCounts.film || 0;
+
   const stillUrl = (kind, idx) => `img/film/${kind}/s${idx}.webp`;
-  const videoUrl = (kind, idx) => `img/film/${kind}/v${idx}.mp4`;
-
-  // Cache section bounds so scroll handler never triggers layout reflow
-  let secTop = 0;
-  let secScrollable = 1;
-  const measure = () => {
-    secTop = section.offsetTop;
-    secScrollable = Math.max(1, section.offsetHeight - window.innerHeight);
-  };
-  measure();
-
-  const getProgress = () => Math.max(0, Math.min(1, (window.scrollY - secTop) / secScrollable));
-
-  let lastPartKey = -99;
-  const updateCaptions = (p, activeIdx) => {
-    const showStart = p < 0.085;
-    const key = (showStart ? 100 : 0) + activeIdx;
-    if (key === lastPartKey) return;
-    lastPartKey = key;
-    if (heroHeading) heroHeading.classList.toggle('is-on', showStart);
-    partItems.forEach((el, idx) => el.classList.toggle('is-on', idx === activeIdx));
-  };
+  const filmUrl = kind => `img/film/${kind}/car.mp4`;
 
   const partIndexFor = p => {
     for (let i = 0; i < PART_RANGES.length; i++) {
@@ -70,114 +64,534 @@
     return PART_RANGES.length - 1;
   };
 
+  let lastPartKey = -99;
+  const updateCaptions = (p, activeIdx) => {
+    const showStart = p < 0.085;
+    const key = (showStart ? 100 : 0) + activeIdx;
+    if (key === lastPartKey) return;
+    lastPartKey = key;
+    state.activeClip = activeIdx;
+    if (heroHeading) heroHeading.classList.toggle('is-on', showStart);
+    partItems.forEach((el, idx) => el.classList.toggle('is-on', idx === activeIdx));
+  };
+
   const setFallbackStill = (kind, idx) => {
+    if (!fallbackImg) return;
     const url = stillUrl(kind, idx);
+    if (fallbackImg.dataset.stillUrl === url) return;
+    fallbackImg.dataset.stillUrl = url;
     if (fallbackSource) fallbackSource.srcset = stillUrl('tall', idx);
-    if (fallbackImg) fallbackImg.src = url;
+    fallbackImg.src = url;
   };
 
-  // Preload blobs lazily so switching between parts has zero stutter
-  const clipBlobs = new Map();
-  const clipUrls = new Map();
-  const fetching = new Set();
-
-  const prefetchClip = (kind, idx) => {
-    if (stillsOnly || idx < 0 || idx >= 7) return;
-    const key = `${kind}-${idx}`;
-    if (clipUrls.has(key) || fetching.has(key)) return;
-    fetching.add(key);
-    fetch(videoUrl(kind, idx))
-      .then(r => (r.ok ? r.blob() : Promise.reject(r.status)))
-      .then(b => {
-        fetching.delete(key);
-        clipBlobs.set(key, b);
-        clipUrls.set(key, URL.createObjectURL(b));
-      })
-      .catch(() => fetching.delete(key));
+  // Cached layout bounds (updated ONLY on init / resize / fonts ready — never during scroll)
+  let secTop = 0;
+  let secScrollable = 1;
+  const measure = () => {
+    const r = section.getBoundingClientRect();
+    secTop = r.top + window.scrollY;
+    secScrollable = Math.max(1, r.height - window.innerHeight);
   };
 
-  const playClip = (kind, idx) => {
-    state.activeClip = idx;
-    if (stillsOnly) {
-      setFallbackStill(kind, idx);
-      video.classList.remove('is-ready');
+  const getProgress = scrollY => Math.max(0, Math.min(1, (scrollY - secTop) / secScrollable));
+
+  // Scroll glide state (settles 99% within ~0.28s)
+  let currentP = 0;
+  let targetP = 0;
+  let lastTickMs = 0;
+  let onScreen = false;
+  let activeMethod = null; // 'a' | 'b' | null
+
+  // =========================================================================
+  // Tiny pure-JS ISO BMFF (MP4) demuxer for single progressive H.264 track
+  // =========================================================================
+  function parseMP4(buffer) {
+    const dv = new DataView(buffer);
+    const bytes = new Uint8Array(buffer);
+    const len = dv.byteLength;
+    const tagAt = o => String.fromCharCode(bytes[o], bytes[o + 1], bytes[o + 2], bytes[o + 3]);
+
+    function readBoxes(start, end) {
+      const out = [];
+      let o = start;
+      while (o + 8 <= end) {
+        let sz = dv.getUint32(o);
+        const type = tagAt(o + 4);
+        let hdr = 8;
+        if (sz === 1 && o + 16 <= end) {
+          sz = Number(dv.getBigUint64(o + 8));
+          hdr = 16;
+        } else if (sz === 0) {
+          sz = end - o;
+        }
+        if (sz < hdr || o + sz > end) break;
+        out.push({ type, start: o + hdr, end: o + sz });
+        o += sz;
+      }
+      return out;
+    }
+
+    const find = (boxes, t) => boxes.find(b => b.type === t);
+    const top = readBoxes(0, len);
+    const moov = find(top, 'moov');
+    if (!moov) throw new Error('No moov box');
+
+    let videoTrack = null;
+    for (const tb of readBoxes(moov.start, moov.end).filter(b => b.type === 'trak')) {
+      const mdia = find(readBoxes(tb.start, tb.end), 'mdia');
+      if (!mdia) continue;
+      const mdiaKids = readBoxes(mdia.start, mdia.end);
+      const hdlr = find(mdiaKids, 'hdlr');
+      if (!hdlr || tagAt(hdlr.start + 8) !== 'vide') continue;
+      const mdhd = find(mdiaKids, 'mdhd');
+      const minf = find(mdiaKids, 'minf');
+      if (!mdhd || !minf) continue;
+      const stbl = find(readBoxes(minf.start, minf.end), 'stbl');
+      if (!stbl) continue;
+      videoTrack = { mdhd, stbl: readBoxes(stbl.start, stbl.end) };
+      break;
+    }
+    if (!videoTrack) throw new Error('No video track');
+
+    const mdhdVer = dv.getUint8(videoTrack.mdhd.start);
+    const timescale = mdhdVer === 1 ? dv.getUint32(videoTrack.mdhd.start + 20) : dv.getUint32(videoTrack.mdhd.start + 12);
+
+    const stsd = find(videoTrack.stbl, 'stsd');
+    const entryStart = stsd.start + 8;
+    const entryEnd = Math.min(stsd.end, entryStart + dv.getUint32(entryStart));
+    const entryType = tagAt(entryStart + 4);
+    if (entryType !== 'avc1' && entryType !== 'avc3') throw new Error('Unsupported sample entry: ' + entryType);
+    const codedWidth = dv.getUint16(entryStart + 32);
+    const codedHeight = dv.getUint16(entryStart + 34);
+    const avcC = find(readBoxes(entryStart + 86, entryEnd), 'avcC');
+    if (!avcC) throw new Error('Missing avcC');
+    const desc = bytes.slice(avcC.start, avcC.end);
+    const hex2 = n => n.toString(16).padStart(2, '0');
+    const codec = `avc1.${hex2(desc[1])}${hex2(desc[2])}${hex2(desc[3])}`;
+
+    // Sample durations (stts)
+    const stts = find(videoTrack.stbl, 'stts');
+    const sttsCount = dv.getUint32(stts.start + 4);
+    const deltas = [];
+    for (let i = 0; i < sttsCount; i++) {
+      const cnt = dv.getUint32(stts.start + 8 + i * 8);
+      const del = dv.getUint32(stts.start + 12 + i * 8);
+      for (let k = 0; k < cnt; k++) deltas.push(del);
+    }
+
+    // Sample sizes (stsz)
+    const stsz = find(videoTrack.stbl, 'stsz');
+    const fixedSz = dv.getUint32(stsz.start + 4);
+    const sampleCount = dv.getUint32(stsz.start + 8);
+    const sizes = new Uint32Array(sampleCount);
+    for (let i = 0; i < sampleCount; i++) {
+      sizes[i] = fixedSz || dv.getUint32(stsz.start + 12 + i * 4);
+    }
+
+    // Chunk offsets (stco / co64)
+    const stco = find(videoTrack.stbl, 'stco');
+    const co64 = find(videoTrack.stbl, 'co64');
+    const chunkOffsets = [];
+    if (stco) {
+      const n = dv.getUint32(stco.start + 4);
+      for (let i = 0; i < n; i++) chunkOffsets.push(dv.getUint32(stco.start + 8 + i * 4));
+    } else if (co64) {
+      const n = dv.getUint32(co64.start + 4);
+      for (let i = 0; i < n; i++) chunkOffsets.push(Number(dv.getBigUint64(co64.start + 8 + i * 8)));
+    }
+
+    // Sample-to-chunk (stsc)
+    const stsc = find(videoTrack.stbl, 'stsc');
+    const stscN = dv.getUint32(stsc.start + 4);
+    const stscRows = [];
+    for (let i = 0; i < stscN; i++) {
+      stscRows.push({
+        firstChunk: dv.getUint32(stsc.start + 8 + i * 12),
+        perChunk: dv.getUint32(stsc.start + 12 + i * 12),
+      });
+    }
+
+    // Sync samples / keyframes (stss)
+    const stss = find(videoTrack.stbl, 'stss');
+    const keySet = new Set();
+    if (stss) {
+      const n = dv.getUint32(stss.start + 4);
+      for (let i = 0; i < n; i++) keySet.add(dv.getUint32(stss.start + 8 + i * 4) - 1);
+    } else {
+      for (let i = 0; i < sampleCount; i++) keySet.add(i);
+    }
+
+    // Build flat sample list
+    const samples = new Array(sampleCount);
+    let sIdx = 0;
+    let pts = 0;
+    let stscIdx = 0;
+    for (let c = 0; c < chunkOffsets.length && sIdx < sampleCount; c++) {
+      while (stscIdx + 1 < stscRows.length && c + 1 >= stscRows[stscIdx + 1].firstChunk) stscIdx++;
+      const per = stscRows[stscIdx].perChunk;
+      let off = chunkOffsets[c];
+      for (let k = 0; k < per && sIdx < sampleCount; k++) {
+        const sz = sizes[sIdx];
+        const del = deltas[sIdx] || deltas[deltas.length - 1] || 1;
+        samples[sIdx] = {
+          idx: sIdx,
+          offset: off,
+          size: sz,
+          key: keySet.has(sIdx),
+          timestamp: Math.round((pts / timescale) * 1e6),
+          duration: Math.round((del / timescale) * 1e6),
+        };
+        off += sz;
+        pts += del;
+        sIdx++;
+      }
+    }
+
+    return { codec, desc, codedWidth, codedHeight, samples, bytes, timescale };
+  }
+
+  // =========================================================================
+  // Method A: WebCodecs VideoDecoder -> <canvas>
+  // =========================================================================
+  const MAX_CACHE = 24;
+  let mp4 = null;
+  let decoder = null;
+  let frameCache = new Map(); // sampleIdx -> VideoFrame
+  let tsToIdx = new Map();
+  let lastDrawnIdx = -1;
+  let wantIdx = 0;
+  let queuedUpTo = -1;
+  let queuedGopStart = -1;
+  let pendingSet = new Set();
+  let canvasCtx = null;
+
+  const evictCache = target => {
+    while (frameCache.size > MAX_CACHE) {
+      let farKey = -1;
+      let farDist = -1;
+      for (const k of frameCache.keys()) {
+        const d = Math.abs(k - target);
+        if (d > farDist) {
+          farDist = d;
+          farKey = k;
+        }
+      }
+      if (farKey === -1) break;
+      const vf = frameCache.get(farKey);
+      frameCache.delete(farKey);
+      try { vf.close(); } catch {}
+    }
+    state.cachedFrames = frameCache.size;
+  };
+
+  const clearCache = () => {
+    for (const vf of frameCache.values()) {
+      try { vf.close(); } catch {}
+    }
+    frameCache.clear();
+    state.cachedFrames = 0;
+  };
+
+  const blitFrame = idx => {
+    if (!canvasCtx || !frameCache.has(idx)) return false;
+    const vf = frameCache.get(idx);
+    if (canvas.width !== mp4.codedWidth || canvas.height !== mp4.codedHeight) {
+      canvas.width = mp4.codedWidth;
+      canvas.height = mp4.codedHeight;
+    }
+    canvasCtx.drawImage(vf, 0, 0, canvas.width, canvas.height);
+    drawCounts.film++;
+    lastDrawnIdx = idx;
+    state.currentFrame = idx;
+    if (!state.ready) {
+      state.ready = true;
+      state.mode = 'webcodecs';
+      canvas.classList.add('is-ready');
+      if (video) video.classList.remove('is-ready');
+    }
+    return true;
+  };
+
+  const findPrevKey = idx => {
+    for (let i = idx; i >= 0; i--) {
+      if (mp4.samples[i].key) return i;
+    }
+    return 0;
+  };
+
+  const findNextKey = idx => {
+    for (let i = idx + 1; i < mp4.samples.length; i++) {
+      if (mp4.samples[i].key) return i;
+    }
+    return mp4.samples.length;
+  };
+
+  const requestDecodeFor = idx => {
+    if (!decoder || !mp4 || decoder.state !== 'configured') return;
+    if (frameCache.has(idx)) {
+      if (idx !== lastDrawnIdx) blitFrame(idx);
       return;
     }
-    // Keep current still updated underneath for seamless swap
-    setFallbackStill(kind, idx);
-    const key = `${kind}-${idx}`;
-    const targetSrc = clipUrls.get(key) || videoUrl(kind, idx);
-    if (video.dataset.clipKey === key) return;
-    video.dataset.clipKey = key;
-    video.src = targetSrc;
-    video.load();
-    const tryPlay = () => {
-      const p = video.play();
-      if (p && typeof p.catch === 'function') p.catch(() => {});
-    };
-    video.oncanplay = () => {
-      video.classList.add('is-ready');
-      tryPlay();
-    };
-    tryPlay();
-    // Warm adjacent clip quietly
-    prefetchClip(kind, idx + 1);
-    prefetchClip(kind, idx - 1);
-  };
+    // Keep decoder queue light so scrolling stays responsive (no flush stalls!)
+    if (decoder.decodeQueueSize > 10) return;
 
-  let rafId = 0;
-  let lastShownClip = -1;
-  const sync = () => {
-    rafId = 0;
-    const p = getProgress();
-    state.progress = p;
-    const idx = partIndexFor(p);
-    updateCaptions(p, idx);
-    if (state.started && idx !== lastShownClip) {
-      lastShownClip = idx;
-      playClip(state.kind, idx);
+    const gStart = findPrevKey(idx);
+    const gEnd = Math.min(mp4.samples.length - 1, findNextKey(idx) - 1);
+    const fromIdx = (queuedGopStart === gStart && queuedUpTo >= gStart && queuedUpTo < gEnd)
+      ? Math.max(gStart, queuedUpTo + 1)
+      : gStart;
+
+    if (pendingSet.has(idx) && queuedGopStart === gStart) return;
+
+    queuedGopStart = gStart;
+    queuedUpTo = gEnd;
+    for (let i = fromIdx; i <= gEnd; i++) {
+      if (frameCache.has(i) || pendingSet.has(i)) continue;
+      const s = mp4.samples[i];
+      tsToIdx.set(s.timestamp, i);
+      pendingSet.add(i);
+      const chunk = new EncodedVideoChunk({
+        type: s.key ? 'key' : 'delta',
+        timestamp: s.timestamp,
+        duration: s.duration,
+        data: mp4.bytes.subarray(s.offset, s.offset + s.size),
+      });
+      try {
+        decoder.decode(chunk);
+        state.decodeCount++;
+      } catch {
+        pendingSet.delete(i);
+        break;
+      }
     }
   };
 
-  const onScroll = () => {
-    if (!rafId) rafId = requestAnimationFrame(sync);
+  const initMethodA = async kind => {
+    if (forcedFilm === 'b') return false;
+    if (!canvas || typeof VideoDecoder === 'undefined' || typeof EncodedVideoChunk === 'undefined') return false;
+    canvasCtx = canvas.getContext('2d', { alpha: false });
+    if (!canvasCtx) return false;
+    try {
+      const resp = await fetch(filmUrl(kind));
+      if (!resp.ok) return false;
+      const buf = await resp.arrayBuffer();
+      mp4 = parseMP4(buf);
+      let cfg = { codec: mp4.codec, description: mp4.desc, hardwareAcceleration: 'prefer-hardware', optimizeForLatency: true };
+      let sup = await VideoDecoder.isConfigSupported(cfg);
+      if (!sup.supported) {
+        cfg = { codec: mp4.codec, description: mp4.desc };
+        sup = await VideoDecoder.isConfigSupported(cfg);
+      }
+      if (!sup.supported) return false;
+
+      state.totalFrames = mp4.samples.length;
+      decoder = new VideoDecoder({
+        output: vf => {
+          const idx = tsToIdx.get(vf.timestamp);
+          if (idx != null) pendingSet.delete(idx);
+          if (idx == null || Math.abs(idx - wantIdx) > 22) {
+            vf.close();
+            return;
+          }
+          if (frameCache.has(idx)) {
+            vf.close();
+          } else {
+            frameCache.set(idx, vf);
+            evictCache(wantIdx);
+          }
+          if (idx === wantIdx || (lastDrawnIdx === -1 && Math.abs(idx - wantIdx) <= 4)) {
+            blitFrame(idx);
+          } else if (Math.abs(idx - wantIdx) < Math.abs(lastDrawnIdx - wantIdx)) {
+            blitFrame(idx);
+          }
+        },
+        error: () => {
+          // Graceful fallback to Method B if hardware/decoder errors mid-session
+          clearCache();
+          activeMethod = 'b';
+          initMethodB(state.kind);
+        },
+      });
+      decoder.configure(cfg);
+      activeMethod = 'a';
+      wantIdx = Math.round(targetP * (mp4.samples.length - 1));
+      requestDecodeFor(wantIdx);
+      return true;
+    } catch {
+      return false;
+    }
   };
 
-  const activate = () => {
+  // =========================================================================
+  // Method B: Single <video> with guarded currentTime seeks (fallback)
+  // =========================================================================
+  let seekingInFlight = false;
+  let pendingSeekTime = null;
+  let videoReady = false;
+
+  const issueSeek = tSec => {
+    if (!video || !videoReady || !Number.isFinite(video.duration)) return;
+    const clamped = Math.max(0, Math.min(video.duration - 0.01, tSec));
+    if (seekingInFlight) {
+      pendingSeekTime = clamped;
+      return;
+    }
+    if (Math.abs(video.currentTime - clamped) < 0.012) return;
+    seekingInFlight = true;
+    pendingSeekTime = null;
+    state.seekCount++;
+    video.currentTime = clamped;
+  };
+
+  const initMethodB = kind => {
+    if (!video) return;
+    activeMethod = 'b';
+    state.mode = 'video-seek';
+    if (canvas) canvas.classList.remove('is-ready');
+    const url = filmUrl(kind);
+    if (video.dataset.srcUrl === url) return;
+    video.dataset.srcUrl = url;
+    videoReady = false;
+    seekingInFlight = false;
+    pendingSeekTime = null;
+
+    video.addEventListener('loadeddata', () => {
+      videoReady = true;
+      state.ready = true;
+      video.classList.add('is-ready');
+      drawCounts.film++;
+      if (Number.isFinite(video.duration)) {
+        issueSeek(currentP * video.duration);
+      }
+    }, { once: true });
+
+    video.addEventListener('seeked', () => {
+      seekingInFlight = false;
+      drawCounts.film++;
+      state.currentFrame = Math.round((video.currentTime / Math.max(0.01, video.duration)) * (state.totalFrames - 1));
+      if (pendingSeekTime !== null) {
+        const next = pendingSeekTime;
+        pendingSeekTime = null;
+        if (Math.abs(video.currentTime - next) > 0.015) issueSeek(next);
+      }
+    });
+
+    video.preload = 'auto';
+    video.src = url;
+    video.load();
+  };
+
+  // =========================================================================
+  // Single scroll hub subscriber + exponential glide
+  // =========================================================================
+  const syncFrame = () => {
+    const idx = Math.max(0, Math.min(state.totalFrames - 1, Math.round(currentP * (state.totalFrames - 1))));
+    const partIdx = partIndexFor(currentP);
+    updateCaptions(currentP, partIdx);
+    state.progress = currentP;
+    state.targetFrame = Math.round(targetP * (state.totalFrames - 1));
+
+    if (stillsOnly || !state.ready) {
+      setFallbackStill(state.kind, partIdx);
+      if (stillsOnly) state.currentFrame = idx;
+    }
+
+    if (activeMethod === 'a' && mp4) {
+      wantIdx = idx;
+      if (frameCache.has(idx)) {
+        if (idx !== lastDrawnIdx) blitFrame(idx);
+      } else {
+        requestDecodeFor(idx);
+      }
+    } else if (activeMethod === 'b' && videoReady && Number.isFinite(video.duration)) {
+      issueSeek(currentP * video.duration);
+    }
+  };
+
+  const onFrame = (now, scrollY) => {
+    targetP = getProgress(scrollY);
+    if (stillsOnly || !onScreen) {
+      currentP = targetP;
+      if (stillsOnly || Math.abs(targetP - currentP) < 0.0001) {
+        updateCaptions(currentP, partIndexFor(currentP));
+        if (stillsOnly) setFallbackStill(state.kind, partIndexFor(currentP));
+      }
+      state.progress = currentP;
+      state.targetFrame = Math.round(targetP * (state.totalFrames - 1));
+      return false;
+    }
+    const dt = lastTickMs ? Math.min(0.08, Math.max(0.004, (now - lastTickMs) / 1000)) : 0.016;
+    lastTickMs = now;
+    // Settle ~99% within 0.28s
+    const k = 1 - Math.exp(-dt / 0.062);
+    const diff = targetP - currentP;
+    if (Math.abs(diff) < 0.0008) {
+      currentP = targetP;
+      syncFrame();
+      lastTickMs = 0;
+      return false;
+    }
+    currentP += diff * k;
+    syncFrame();
+    return true;
+  };
+
+  const activate = async () => {
     if (state.started) return;
     state.started = true;
-    if (!stillsOnly) {
-      prefetchClip(state.kind, 0);
-      prefetchClip(state.kind, 1);
+    measure();
+    currentP = targetP = getProgress(window.scrollY);
+    if (stillsOnly) {
+      setFallbackStill(state.kind, partIndexFor(currentP));
+      updateCaptions(currentP, partIndexFor(currentP));
+      return;
     }
-    lastShownClip = -1;
-    sync();
+    const okA = await initMethodA(state.kind);
+    if (!okA) initMethodB(state.kind);
+    syncFrame();
+    window.__SCROLL_HUB__?.wake();
   };
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', () => {
-    measure();
-    const nextKind = isPhone() ? 'tall' : 'wide';
-    if (nextKind !== state.kind) {
-      state.kind = nextKind;
-      lastShownClip = -1;
-      video.dataset.clipKey = '';
-    }
-    onScroll();
-  });
-
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) {
+    const viewObs = new IntersectionObserver(entries => {
+      onScreen = entries.some(e => e.isIntersecting);
+      if (onScreen) {
         activate();
-        io.disconnect();
+        lastTickMs = 0;
+        window.__SCROLL_HUB__?.wake();
       }
     }, { rootMargin: '120% 0px' });
-    io.observe(section);
+    viewObs.observe(section);
   } else {
+    onScreen = true;
     activate();
   }
 
-  // Initial text sync without fetching any video yet
-  updateCaptions(getProgress(), partIndexFor(getProgress()));
+  window.addEventListener('pagehide', clearCache);
+
+  measure();
+  if (window.__SCROLL_HUB__) {
+    window.__SCROLL_HUB__.register({
+      name: 'film',
+      measure,
+      tick: onFrame,
+    });
+  } else {
+    let raf = 0;
+    const step = now => {
+      raf = 0;
+      if (onFrame(now, window.scrollY)) raf = requestAnimationFrame(step);
+    };
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(step); }, { passive: true });
+    window.addEventListener('resize', () => { measure(); if (!raf) raf = requestAnimationFrame(step); });
+  }
+
+  // Deterministic seek API for tests & verification recordings
+  window.__FILM_SET_PROGRESS__ = p => {
+    targetP = Math.max(0, Math.min(1, Number(p) || 0));
+    currentP = targetP;
+    syncFrame();
+  };
+
+  updateCaptions(getProgress(window.scrollY), partIndexFor(getProgress(window.scrollY)));
 })();

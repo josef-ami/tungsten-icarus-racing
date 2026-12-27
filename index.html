@@ -13,7 +13,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#141619">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
@@ -83,6 +86,7 @@
         <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="img/film/tall/s-start.webp">
         <img class="film-fallback" src="img/film/wide/s-start.webp" alt="Meghnad Formula Student chassis in the dark" loading="lazy" decoding="async">
       </picture>
+      <canvas class="film-canvas" aria-hidden="true"></canvas>
       <video class="film-video" muted playsinline preload="none" aria-hidden="true"></video>
       <div class="film-scrim" aria-hidden="true"></div>
 
@@ -140,7 +144,10 @@
   <!-- Scene 5: Your name on it -->
   <section class="sponsor" id="sponsor" data-sponsor aria-label="Your name on the car">
     <div class="sponsor-media">
-      <img class="sponsor-fallback" src="img/pages/garage.webp" alt="Dark garage concept showing the blank side panel of the race car" width="1952" height="1098" loading="lazy">
+      <picture>
+        <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="img/pages/garage-phone.webp" width="840" height="472">
+        <img class="sponsor-fallback" src="img/pages/garage.webp" alt="Dark garage concept showing the blank side panel of the race car" width="1952" height="1098" loading="lazy">
+      </picture>
       <canvas class="sponsor-canvas" role="img" aria-label="Preview of your company name on the race car side panel. Preview. Not a sponsor."></canvas>
       <p class="media-caption">Concept picture</p>
     </div>
@@ -165,7 +172,7 @@
       <div class="fire-copy">
         <h2>Racing teams keep this to themselves.<br>We don't.</h2>
         <p class="fire-lead">Mach Daemon is the app we're building. It records how hard you brake, corner and accelerate, on any bike or car, with only your phone.</p>
-        <p class="fire-extra">Free. Open source. We'll use it on Meghnad too.</p>
+        <p class="fire-extra">Free. We'll use it on Meghnad too.</p>
         <p class="fire-android">An early version is out now, for Android. <a class="link-quiet" href="https://josef-ami.github.io/mach-daemon-web/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80" target="_blank" rel="noopener noreferrer">Get the app</a></p>
         <p class="fire-limits">For the track and the road. The limits still apply.</p>
       </div>
@@ -194,8 +201,12 @@
   <!-- Scene 6B: Fly with us -->
   <section class="fly" id="fly" aria-label="Fly with us">
     <div class="fly-map-wrap">
-      <img class="fly-fallback" src="img/earth-night.webp" alt="Earth at night from Bangladesh to Japan" width="1600" height="727" loading="lazy">
+      <picture>
+        <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="img/earth-night-phone.webp" width="800" height="364">
+        <img class="fly-fallback" src="img/earth-night.webp" alt="Earth at night from Bangladesh to Japan" width="1600" height="727" loading="lazy">
+      </picture>
       <canvas class="fly-canvas" aria-hidden="true"></canvas>
+      <canvas class="fly-fg-canvas" aria-hidden="true"></canvas>
     </div>
 
     <div class="fly-copy route">
@@ -208,29 +219,73 @@
     </div>
 
     <figure class="hills-wrap">
-      <img class="hills-img" src="img/pages/hills.webp" alt="Motorbikes parked on a hill road in Bangladesh" width="1822" height="1025" loading="lazy">
+      <picture>
+        <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="img/pages/hills-phone.webp" width="780" height="439">
+        <img class="hills-img" src="img/pages/hills.webp" alt="Motorbikes parked on a hill road in Bangladesh" width="1822" height="1025" loading="lazy">
+      </picture>
     </figure>
   </section>
 
   <!-- Scene 7: Crew -->
   <section class="crew" id="crew" aria-label="Crew">
     <div class="crew-inner">
-      <div class="crew-people">
-        <div class="person">
-          <h2>Sholok</h2>
-          <p>Software and design.</p>
-          <p class="uni">MIST</p>
-        </div>
-        <div class="person">
-          <h2>Shanto</h2>
-          <p>Circuits and firmware.</p>
-          <p class="uni">IUT</p>
-        </div>
+      <div class="crew-head">
+        <h2>Two people. The whole car.</h2>
+        <p>For now, the two of us do all of it.</p>
       </div>
-      <figure class="crew-media">
-        <img class="robot-img" src="img/pages/robot.webp" alt="Self-driving robot built by the team" width="1072" height="880" loading="lazy">
-        <figcaption>Our last vehicle. It drove itself.</figcaption>
+
+      <div class="crew-pair">
+        <article class="person">
+          <img class="crew-photo" src="img/crew/sholok.webp" alt="Sholok working on a laptop beside small vehicle parts on a sofa" width="600" height="450" loading="lazy" decoding="async">
+          <h3>Sholok</h3>
+          <p class="uni">MIST</p>
+          <ul class="crew-list">
+            <li>Team lead</li>
+            <li>Vehicle dynamics and simulation</li>
+            <li>Frame and suspension</li>
+            <li>Engine and drivetrain</li>
+            <li>Mach Daemon</li>
+            <li>Sponsors and media</li>
+          </ul>
+        </article>
+
+        <article class="person">
+          <img class="crew-photo" src="img/crew/shanto.webp" alt="Shanto sitting on the floor surrounded by cables and a laptop" width="600" height="450" loading="lazy" decoding="async">
+          <h3>Shanto</h3>
+          <p class="uni">IUT</p>
+          <ul class="crew-list">
+            <li>Electrics and wiring</li>
+            <li>Data logging and controls</li>
+            <li>Circuit boards and firmware</li>
+            <li>CAD and 3D printing</li>
+            <li>Brakes, pedals and cockpit</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="crew-both">
+        <h3>Both</h3>
+        <ul class="crew-list crew-list-both">
+          <li>Building the car</li>
+          <li>Testing and driving</li>
+          <li>Competition paperwork</li>
+        </ul>
+      </div>
+
+      <figure class="crew-together">
+        <img src="img/crew/together.webp" alt="Shanto and Sholok outdoors brushing their teeth in daylight" width="560" height="612" loading="lazy" decoding="async">
       </figure>
+
+      <div class="crew-proof">
+        <figure class="proof-item">
+          <img class="robot-img" src="img/pages/robot.webp" alt="Self-driving robot built by the team" width="1072" height="880" loading="lazy" decoding="async">
+          <figcaption>Our last vehicle. It drove itself.</figcaption>
+        </figure>
+        <figure class="proof-item">
+          <img class="podium-img" src="img/crew/podium.webp" alt="Sholok, Azmain Sheikh Rubayed and Shanto on stage holding the flag of Bangladesh" width="680" height="589" loading="lazy" decoding="async">
+          <figcaption>3rd in Asia-Pacific, 2026. With Azmain Sheikh Rubayed.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -266,13 +321,7 @@
   </div>
 </footer>
 
-<script src="js/shapes.js" defer></script>
 <script src="js/site.js" defer></script>
 <script src="js/wings.js" defer></script>
-<script src="js/film.js" defer></script>
-<script src="js/dawn.js" defer></script>
-<script src="js/sponsor.js" defer></script>
-<script src="js/fly.js" defer></script>
-<script src="js/fire.js" defer></script>
 </body>
 </html>

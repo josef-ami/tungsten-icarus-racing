@@ -16,11 +16,15 @@
       opts.state || {}
     );
 
+    const drawCounts = (window.__DRAW_COUNTS__ = window.__DRAW_COUNTS__ || {});
+    const counterKey = opts.counterKey || (opts.skyOnly ? 'horizon' : 'dawn');
+    drawCounts[counterKey] = drawCounts[counterKey] || 0;
+
     let gl = null;
     try {
       gl =
-        canvas.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true }) ||
-        canvas.getContext('experimental-webgl', { alpha: false, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true });
+        canvas.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false }) ||
+        canvas.getContext('experimental-webgl', { alpha: false, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
     } catch {
       gl = null;
     }
@@ -340,27 +344,37 @@
       return t;
     };
 
+    // Decode off the main thread via createImageBitmap when available (falls back cleanly to Image)
     const loadImg = src =>
-      new Promise((res, rej) => {
-        const im = new Image();
-        im.onload = () => res(im);
-        im.onerror = () => rej(new Error('Failed: ' + src));
-        im.src = src;
-      });
+      typeof createImageBitmap === 'function'
+        ? fetch(src)
+            .then(r => (r.ok ? r.blob() : Promise.reject(r.status)))
+            .then(b => createImageBitmap(b))
+        : new Promise((res, rej) => {
+            const im = new Image();
+            im.onload = () => res(im);
+            im.onerror = () => rej(new Error('Failed: ' + src));
+            im.src = src;
+          });
 
     let curState = { clubAt: 0, ...initState };
     let meta = { width: 1440, height: 900, horizonY: 0.56, dawnScale: 1.0 };
     let ready = false;
+    let onScreen = true;
 
-    const render = () => {
-      if (!ready) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const cw = Math.max(1, Math.round((canvas.clientWidth || meta.width) * dpr));
       const ch = Math.max(1, Math.round((canvas.clientHeight || meta.height) * dpr));
       if (canvas.width !== cw || canvas.height !== ch) {
         canvas.width = cw;
         canvas.height = ch;
       }
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    };
+
+    const render = force => {
+      if (!ready || document.hidden || (!onScreen && !force)) return;
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform1f(loc.pct, curState.pct);
       gl.uniform1f(loc.frameDone, curState.frameDone);
@@ -377,6 +391,7 @@
       gl.uniform1i(loc.skyOnly, opts.skyOnly ? 1 : 0);
       gl.uniform1f(loc.clubAt, curState.clubAt || 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      drawCounts[counterKey]++;
     };
 
     const files = opts.skyOnly
@@ -391,38 +406,61 @@
           loadImg(`${basePath}/tubes.png`),
         ];
 
-    Promise.all(files)
-      .then(res => {
-        meta = res[0];
-        if (!opts.skyOnly) {
-          makeTex(0, res[1], false);
-          makeTex(1, res[2], false);
-          makeTex(2, res[3], false);
-          makeTex(3, res[4], false);
-          makeTex(4, res[5], false);
-          makeTex(5, res[6], true);
-          gl.uniform1i(loc.night, 0);
-          gl.uniform1i(loc.matte, 1);
-          gl.uniform1i(loc.dawn, 2);
-          gl.uniform1i(loc.metal, 3);
-          gl.uniform1i(loc.parts, 4);
-          gl.uniform1i(loc.tubes, 5);
+    // Upload ONE decoded texture per requestAnimationFrame to eliminate main-thread stalls
+    const uploadSequential = async res => {
+      meta = res[0];
+      if (!opts.skyOnly) {
+        const specs = [
+          [0, res[1], false, loc.night],
+          [1, res[2], false, loc.matte],
+          [2, res[3], false, loc.dawn],
+          [3, res[4], false, loc.metal],
+          [4, res[5], false, loc.parts],
+          [5, res[6], true, loc.tubes],
+        ];
+        for (const [unit, img, nearest, uLoc] of specs) {
+          await new Promise(r => requestAnimationFrame(r));
+          makeTex(unit, img, nearest);
+          gl.uniform1i(uLoc, unit);
+          if (typeof img.close === 'function') {
+            try { img.close(); } catch {}
+          }
         }
-        ready = true;
-        render();
-        opts.onReady?.(meta);
-      })
+      }
+      resize();
+      ready = true;
+      render(true);
+      opts.onReady?.(meta);
+    };
+
+    Promise.all(files)
+      .then(uploadSequential)
       .catch(err => {
         console.error(err);
         opts.onError?.(err.message);
       });
 
-    window.addEventListener('resize', render);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        entries => {
+          onScreen = entries.some(e => e.isIntersecting);
+          if (onScreen && ready) render(true);
+        },
+        { rootMargin: '10% 0px' }
+      );
+      io.observe(canvas);
+    }
+
+    window.addEventListener('resize', () => {
+      if (!ready) return;
+      resize();
+      render(true);
+    });
 
     return {
       setState(next) {
         Object.assign(curState, next);
-        render();
+        render(true);
       },
       getState() {
         return { ...curState };
@@ -430,7 +468,7 @@
       getMeta() {
         return meta;
       },
-      render,
+      render: () => render(true),
     };
   };
 })();

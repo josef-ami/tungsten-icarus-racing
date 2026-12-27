@@ -35,7 +35,9 @@
       resolve(true);
     };
     photo.onerror = () => resolve(false);
-    photo.src = 'img/pages/garage.webp';
+    photo.src = window.matchMedia('(max-width: 760px), (max-aspect-ratio: 4/5)').matches
+      ? 'img/pages/garage-phone.webp'
+      : 'img/pages/garage.webp';
   });
 
   const sampleBrightness = (nx, ny) => {

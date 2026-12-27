@@ -47,6 +47,8 @@ await send('Page.addScriptToEvaluateOnNewDocument', {
 });
 await reduce(false);
 await go('?nowebgl=1', 900);
+await js(`document.querySelector('.dawn').scrollIntoView({ behavior: 'instant' })`);
+await sleep(700);
 ok('no WebGL uses static shadow.webp and fallback-0.webp', await js(`
   !document.documentElement.classList.contains('has-webgl') &&
   !document.querySelector('.dawn').classList.contains('has-dawn-gl') &&
@@ -64,8 +66,10 @@ await send('Page.addScriptToEvaluateOnNewDocument', {
 });
 await size(390, 844);
 const sdBytes = await go('?savedata=1', 1200);
+await js(`document.querySelector('#car').scrollIntoView({ behavior: 'instant' })`);
+await sleep(600);
 console.log(`METRIC saveData phone bytes=${Math.round(sdBytes / 1024)}KB`);
-ok('data saving stays stills-only under 2 MB', await js(`window.__FILM_STATE__.mode === 'stills-only'`) && sdBytes < 2 * 1024 * 1024);
+ok('data saving stays stills-only under 2 MB', await js(`window.__FILM_STATE__ && window.__FILM_STATE__.mode === 'stills-only'`) && sdBytes < 2 * 1024 * 1024);
 
 // 5. JavaScript disabled test
 await send('Emulation.setScriptExecutionDisabled', { value: true });

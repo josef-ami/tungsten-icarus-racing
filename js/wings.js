@@ -32,12 +32,15 @@
     return;
   }
 
-  // --- Pure WebGL setup (no library) ---
+  // --- Pure WebGL setup (no library, antialias/preserveDrawingBuffer off for speed) ---
+  const drawCounts = (window.__DRAW_COUNTS__ = window.__DRAW_COUNTS__ || {});
+  drawCounts.wings = drawCounts.wings || 0;
+
   let gl = null;
   try {
     gl =
-      canvas.getContext('webgl', { alpha: false, antialias: true, premultipliedAlpha: false, preserveDrawingBuffer: true }) ||
-      canvas.getContext('experimental-webgl', { alpha: false, antialias: true, premultipliedAlpha: false, preserveDrawingBuffer: true });
+      canvas.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false }) ||
+      canvas.getContext('experimental-webgl', { alpha: false, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
   } catch {
     gl = null;
   }
@@ -166,7 +169,7 @@
 
   const resizeCanvas = () => {
     const rect = wingsBox.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const w = Math.max(1, Math.round(rect.width * dpr));
     const h = Math.max(1, Math.round(rect.height * dpr));
     if (canvas.width !== w || canvas.height !== h) {
@@ -196,17 +199,20 @@
   const FOLD_DEG = 82;
   const FOLD_TIP_DEG = 96;
 
+  let lastLR = 0, lastLT = 0, lastRR = 0, lastRT = 0;
   const drawFrame = (leftRootDeg, leftTipDeg, rightRootDeg, rightTipDeg) => {
     if (!texReady) return;
-    resizeCanvas();
+    lastLR = leftRootDeg; lastLT = leftTipDeg; lastRR = rightRootDeg; lastRT = rightTipDeg;
     gl.uniform1f(locLR, leftRootDeg * DEG);
     gl.uniform1f(locLT, leftTipDeg * DEG);
     gl.uniform1f(locRR, rightRootDeg * DEG);
     gl.uniform1f(locRT, rightTipDeg * DEG);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    drawCounts.wings++;
     state.leftDeg = +leftRootDeg.toFixed(2);
     state.rightDeg = +rightRootDeg.toFixed(2);
   };
+  state.redraw = () => drawFrame(lastLR, lastLT, lastRR, lastRT);
 
   // Compute the opening camera transform so the folded winged shadow fills bare tarmac
   // with ZERO exposed background strip on any edge.
@@ -307,7 +313,7 @@
   };
 
   const startLoop = () => {
-    if (!rafId && texReady && onScreen) {
+    if (!rafId && texReady && onScreen && !document.hidden) {
       state.rafActive = true;
       rafId = requestAnimationFrame(tick);
     }
@@ -339,7 +345,7 @@
 
   const tick = now => {
     rafId = 0;
-    if (!onScreen) {
+    if (!onScreen || document.hidden) {
       state.rafActive = false;
       return;
     }
@@ -413,7 +419,13 @@
     io.observe(wingsBox);
   }
 
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopLoop();
+    else if (onScreen) startLoop();
+  });
+
   window.addEventListener('resize', () => {
+    resizeCanvas();
     if (texReady && mode === 'idle') {
       const { lr, lt, rr, rt } = idleBeat(idleStart ? (performance.now() - idleStart) / 1000 : 0);
       drawFrame(lr, lt, rr, rt);
@@ -462,6 +474,7 @@
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, wingsImg);
     texReady = true;
     state.webgl = true;
+    resizeCanvas();
 
     const loadElapsed = performance.now() - startTime;
     const shouldOpen = !alreadySeen && sceneOk && loadElapsed <= 4000 && window.scrollY < 40;

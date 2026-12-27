@@ -8,31 +8,175 @@
     return e;
   };
 
-  // Header bar darkens after scrolling past top edge
-  const bar = $('.bar');
-  if (bar) {
-    const syncBar = () => bar.classList.toggle('scrolled', window.scrollY > 24);
-    syncBar();
-    window.addEventListener('scroll', syncBar, { passive: true });
+  // Shared draw counters for verifying off-screen scenes do zero drawing
+  window.__DRAW_COUNTS__ = Object.assign(
+    { wings: 0, film: 0, dawn: 0, horizon: 0, fly: 0, fire: 0 },
+    window.__DRAW_COUNTS__ || {}
+  );
+
+  // Shared live state so lazy-loaded scripts immediately sync with fetched data
+  const siteState = (window.__SITE_STATE__ = {
+    buildProg: { pct: 0, ratio: 0, frameDone: 0, susp: 0, steer: 0, seat: 0, wheels: 0 },
+    clubAt: 0,
+  });
+
+  // =========================================================================
+  // Single scroll & rAF coordinator for the whole page
+  // - ONE passive scroll listener (only notes scrollY and wakes one rAF)
+  // - Layout measurements run ONLY at init, resize, fonts ready, or <main> resize
+  // - Stops completely when nothing is moving or tab is hidden
+  // =========================================================================
+  const subscribers = new Set();
+  let hubScrollY = window.scrollY;
+  let hubRaf = 0;
+
+  const measureAll = () => {
+    for (const sub of subscribers) {
+      if (typeof sub.measure === 'function') {
+        try { sub.measure(); } catch {}
+      }
+    }
+  };
+
+  const runTick = now => {
+    hubRaf = 0;
+    if (document.hidden) return;
+    let keepGoing = false;
+    for (const sub of subscribers) {
+      if (typeof sub.tick === 'function') {
+        if (sub.tick(now, hubScrollY)) keepGoing = true;
+      }
+    }
+    if (keepGoing && !document.hidden) {
+      hubRaf = requestAnimationFrame(runTick);
+    }
+  };
+
+  const wakeHub = () => {
+    if (document.hidden || hubRaf) return;
+    hubRaf = requestAnimationFrame(runTick);
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      hubScrollY = window.scrollY;
+      wakeHub();
+    },
+    { passive: true }
+  );
+
+  let resizeTimer = 0;
+  window.addEventListener(
+    'resize',
+    () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        measureAll();
+        hubScrollY = window.scrollY;
+        wakeHub();
+      }, 60);
+    },
+    { passive: true }
+  );
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (hubRaf) {
+        cancelAnimationFrame(hubRaf);
+        hubRaf = 0;
+      }
+    } else {
+      hubScrollY = window.scrollY;
+      wakeHub();
+    }
+  });
+
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      measureAll();
+      wakeHub();
+    });
   }
 
-  // Scene 2: Night falls scroll-linked shadow spread
+  const mainEl = document.querySelector('main');
+  if (mainEl && 'ResizeObserver' in window) {
+    let roTimer = 0;
+    const ro = new ResizeObserver(() => {
+      clearTimeout(roTimer);
+      roTimer = setTimeout(() => {
+        measureAll();
+      }, 80);
+    });
+    ro.observe(mainEl);
+  }
+
+  window.__SCROLL_HUB__ = {
+    register(sub) {
+      subscribers.add(sub);
+      if (typeof sub.measure === 'function') sub.measure();
+      wakeHub();
+      return () => subscribers.delete(sub);
+    },
+    measure: measureAll,
+    wake: wakeHub,
+    getScrollY: () => hubScrollY,
+  };
+
+  // Header bar darkens after scrolling past top edge (via single hub, zero extra listener)
+  const bar = $('.bar');
+  if (bar) {
+    let lastScrolled = null;
+    window.__SCROLL_HUB__.register({
+      name: 'header',
+      tick(_, sy) {
+        const s = sy > 24;
+        if (s !== lastScrolled) {
+          lastScrolled = s;
+          bar.classList.toggle('scrolled', s);
+        }
+        return false;
+      },
+    });
+  }
+
+  // Scene 2: Night falls scroll-linked shadow spread (cached bounds, zero reflow during scroll)
   const nightSec = $('#night');
   const nightShade = $('#night-shade');
   const nightLine = $('.night-line');
-  if (nightSec && nightShade && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const syncNight = () => {
-      const r = nightSec.getBoundingClientRect();
-      const h = window.innerHeight;
-      const p = Math.max(0, Math.min(1, (h * 0.92 - r.top) / (h * 0.85)));
-      nightShade.style.opacity = Math.min(1, p * 1.15).toFixed(3);
-      if (nightLine) nightLine.style.opacity = Math.max(0, Math.min(1, (p - 0.35) / 0.45)).toFixed(3);
-    };
-    window.addEventListener('scroll', syncNight, { passive: true });
-    syncNight();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (nightSec && nightShade && !reducedMotion) {
+    let nightTop = 0;
+    let vh = window.innerHeight;
+    let lastOp = -1;
+    let lastLineOp = -1;
+    window.__SCROLL_HUB__.register({
+      name: 'night',
+      measure() {
+        vh = window.innerHeight;
+        nightTop = nightSec.getBoundingClientRect().top + window.scrollY;
+      },
+      tick(_, sy) {
+        const relTop = nightTop - sy;
+        const p = Math.max(0, Math.min(1, (vh * 0.92 - relTop) / Math.max(1, vh * 0.85)));
+        const op = Math.min(1, p * 1.15);
+        const lop = Math.max(0, Math.min(1, (p - 0.35) / 0.45));
+        if (Math.abs(op - lastOp) > 0.004) {
+          lastOp = op;
+          nightShade.style.opacity = op.toFixed(3);
+        }
+        if (nightLine && Math.abs(lop - lastLineOp) > 0.004) {
+          lastLineOp = lop;
+          nightLine.style.opacity = lop.toFixed(3);
+        }
+        return false;
+      },
+    });
   }
 
-  // Live percentage & Scene 4/9 Dawn WebGL mounting + Scene 3 part lines from data/parts.json
+  // =========================================================================
+  // Live percentage & Scene 4/9 Dawn WebGL mounting + Scene 3 part lines
+  // =========================================================================
   const computeProgress = parts => {
     const countable = parts.filter(p => p.state !== 'none');
     if (!countable.length) return { pct: 0, ratio: 0, frameDone: 0, susp: 0, steer: 0, seat: 0, wheels: 0 };
@@ -70,81 +214,71 @@
 
   let dawnCtrl = null;
   let horizonCtrl = null;
-  let latestClubAt = 0;
-
-  window.__HORIZON_ECHO__ = {
-    setProgress(at) {
-      latestClubAt = Math.max(0, Math.min(1, Number(at) || 0));
-      horizonCtrl?.setState({ clubAt: latestClubAt });
-    },
-  };
+  let partsLoaded = false;
 
   const isPhone = () => window.matchMedia('(max-width: 760px), (max-aspect-ratio: 4/5)').matches;
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   const saveData = Boolean(conn && (conn.saveData || ['slow-2g', '2g'].includes(conn.effectiveType)));
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const mountDawn = prog => {
+  window.__HORIZON_ECHO__ = {
+    setProgress(at) {
+      siteState.clubAt = Math.max(0, Math.min(1, Number(at) || 0));
+      horizonCtrl?.setState({ clubAt: siteState.clubAt });
+    },
+  };
+
+  const makeDawnState = prog => ({
+    pct: prog.ratio,
+    frameDone: prog.frameDone,
+    susp: prog.susp,
+    steer: prog.steer,
+    seat: prog.seat,
+    wheels: prog.wheels,
+    clubAt: siteState.clubAt,
+  });
+
+  const mountDawnMain = () => {
     const dawnCanvas = $('#dawn-canvas');
-    const horizonCanvas = $('#horizon-canvas');
+    if (dawnCtrl || !dawnCanvas || !window.createDawnScene || saveData || !partsLoaded) return;
     const kind = isPhone() ? 'tall' : 'wide';
-    const dawnState = {
-      pct: prog.ratio,
-      frameDone: prog.frameDone,
-      susp: prog.susp,
-      steer: prog.steer,
-      seat: prog.seat,
-      wheels: prog.wheels,
-      clubAt: latestClubAt,
-    };
+    dawnCtrl = window.createDawnScene(dawnCanvas, {
+      basePath: `img/dawn/${kind}`,
+      counterKey: 'dawn',
+      state: makeDawnState(siteState.buildProg),
+      onReady: () => dawnCanvas.closest('.dawn')?.classList.add('has-dawn-gl'),
+      onError: () => dawnCanvas.closest('.dawn')?.classList.remove('has-dawn-gl'),
+    });
+  };
 
-    if (dawnCanvas && window.createDawnScene && !saveData) {
-      const mountMain = () => {
-        if (dawnCtrl) return;
-        dawnCtrl = window.createDawnScene(dawnCanvas, {
-          basePath: `img/dawn/${kind}`,
-          state: dawnState,
-          onReady: () => dawnCanvas.closest('.dawn')?.classList.add('has-dawn-gl'),
-          onError: () => dawnCanvas.closest('.dawn')?.classList.remove('has-dawn-gl'),
-        });
-      };
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(e => {
-          if (e.some(x => x.isIntersecting)) { mountMain(); io.disconnect(); }
-        }, { rootMargin: '15% 0px' });
-        io.observe(dawnCanvas);
-      } else mountMain();
-    }
-    if (horizonCanvas && window.createDawnScene && !saveData) {
-      const mountHoriz = () => {
-        if (horizonCtrl) return;
-        horizonCtrl = window.createDawnScene(horizonCanvas, {
-          basePath: `img/dawn/${kind}`,
-          skyOnly: true,
-          state: dawnState,
-          onReady: () => horizonCanvas.closest('.horizon')?.classList.add('has-horizon-gl'),
-        });
-      };
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(e => {
-          if (e.some(x => x.isIntersecting)) { mountHoriz(); io.disconnect(); }
-        }, { rootMargin: '90% 0px' });
-        io.observe(horizonCanvas);
-      } else mountHoriz();
-    }
-    if (window.__FLY_MAP__) window.__FLY_MAP__.setBuildPct(prog.ratio);
-    void dawnCtrl; void horizonCtrl; void reducedMotion;
+  const mountHorizon = () => {
+    const horizonCanvas = $('#horizon-canvas');
+    if (horizonCtrl || !horizonCanvas || !window.createDawnScene || saveData || !partsLoaded) return;
+    const kind = isPhone() ? 'tall' : 'wide';
+    horizonCtrl = window.createDawnScene(horizonCanvas, {
+      basePath: `img/dawn/${kind}`,
+      counterKey: 'horizon',
+      skyOnly: true,
+      state: makeDawnState(siteState.buildProg),
+      onReady: () => horizonCanvas.closest('.horizon')?.classList.add('has-horizon-gl'),
+    });
+  };
+
+  const syncDawnToLoaded = () => {
+    if (dawnCtrl) dawnCtrl.setState(makeDawnState(siteState.buildProg));
+    if (horizonCtrl) horizonCtrl.setState(makeDawnState(siteState.buildProg));
+    if (window.__FLY_MAP__) window.__FLY_MAP__.setBuildPct(siteState.buildProg.ratio);
   };
 
   fetch('data/parts.json')
     .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
     .then(({ parts }) => {
       const prog = computeProgress(parts);
+      siteState.buildProg = prog;
+      partsLoaded = true;
       document.querySelectorAll('[data-percent]').forEach(el => {
         el.textContent = `${prog.pct}%`;
       });
 
-      // Populate Scene 3 part names, lines, and gold built state (gold ONLY means built)
       parts.forEach(p => {
         const card = document.querySelector(`[data-part="${p.id}"]`);
         if (!card) return;
@@ -153,14 +287,106 @@
         if (line) line.textContent = p.line;
       });
 
-      mountDawn(prog);
+      syncDawnToLoaded();
+      if (dawnRequested) mountDawnMain();
+      if (horizonRequested) mountHorizon();
     })
     .catch(() => {
-      mountDawn({ pct: 0, ratio: 0, frameDone: 0, susp: 0, steer: 0, seat: 0, wheels: 0 });
+      partsLoaded = true;
+      if (dawnRequested) mountDawnMain();
+      if (horizonRequested) mountHorizon();
     });
 
-  // Log: data/log.md. Each entry is "## 2026-12-27", text, optional ![alt](photos/name.jpg) and run: link.
-  // Entry text is inserted strictly as plain text, never as HTML.
+  // =========================================================================
+  // Lazy script loader — loads off-screen scenes 1.5–2 screens before arrival
+  // =========================================================================
+  const loadedScripts = new Map();
+  const loadScript = src => {
+    if (loadedScripts.has(src)) return loadedScripts.get(src);
+    const p = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.defer = true;
+      s.onload = () => resolve(true);
+      s.onerror = () => reject(new Error('Failed script: ' + src));
+      document.head.appendChild(s);
+    });
+    loadedScripts.set(src, p);
+    return p;
+  };
+
+  let dawnRequested = false;
+  let horizonRequested = false;
+
+  const observeLazy = (selector, rootMargin, onNear) => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        entries => {
+          if (entries.some(e => e.isIntersecting)) {
+            io.disconnect();
+            onNear();
+          }
+        },
+        { rootMargin }
+      );
+      io.observe(el);
+    } else {
+      onNear();
+    }
+  };
+
+  // Only lazy-load on the home page where these sections exist
+  if ($('#car')) {
+    observeLazy('#car', '180% 0px', () => {
+      loadScript('js/film.js').catch(() => {});
+    });
+  }
+  if ($('#dawn-canvas')) {
+    observeLazy('.dawn', '200% 0px', () => {
+      dawnRequested = true;
+      loadScript('js/dawn.js')
+        .then(() => {
+          mountDawnMain();
+          if (horizonRequested) mountHorizon();
+        })
+        .catch(() => {});
+    });
+  }
+  if ($('#horizon-canvas')) {
+    observeLazy('.horizon', '160% 0px', () => {
+      horizonRequested = true;
+      loadScript('js/dawn.js')
+        .then(() => mountHorizon())
+        .catch(() => {});
+    });
+  }
+  if ($('#sponsor') && !document.querySelector('script[src="js/sponsor.js"]')) {
+    observeLazy('#sponsor', '150% 0px', () => {
+      loadScript('js/sponsor.js').catch(() => {});
+    });
+  }
+  if ($('#app')) {
+    observeLazy('#app', '150% 0px', () => {
+      loadScript('js/fire.js').catch(() => {});
+    });
+  }
+  if ($('#fly')) {
+    observeLazy('#fly', '180% 0px', () => {
+      loadScript('js/shapes.js')
+        .then(() => loadScript('js/fly.js'))
+        .then(() => {
+          window.__FLY_MAP__?.setBuildPct(siteState.buildProg.ratio);
+          window.__FLY_MAP__?.setProgress(siteState.clubAt);
+        })
+        .catch(() => {});
+    });
+  }
+
+  // =========================================================================
+  // Log: data/log.md (plain text only, Mach Daemon run links only)
+  // =========================================================================
   const log = $('[data-log]');
   if (log) {
     fetch('data/log.md')
@@ -181,7 +407,6 @@
               words: body.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/^run:.*$/m, '').trim(),
             };
           });
-        // Oldest first when numbering, so a second entry on one day never changes the first one's link.
         entries.reverse().forEach(e => {
           const n = (seen[e.date] = (seen[e.date] || 0) + 1);
           e.id = n > 1 ? `${e.date}-${n}` : e.date;
@@ -213,12 +438,6 @@
         if (entries.length > max) {
           log.append(make('p', { className: 'more' }, make('a', { href: 'log.html', textContent: `All ${entries.length} entries` })));
         }
-        // Surface latest log date in any [data-latest-log] element
-        if (entries.length) {
-          document.querySelectorAll('[data-latest-log]').forEach(el => {
-            el.textContent = entries[0].date;
-          });
-        }
         if (max === Infinity && location.hash) {
           document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
         }
@@ -226,8 +445,9 @@
       .catch(() => {});
   }
 
-  // Fly with us: the club opens here once data/club.json has a club id. The Mach Daemon
-  // server then gives one number: the metres of members who chose to share their distance.
+  // =========================================================================
+  // Fly with us: live club distance from Mach Daemon server
+  // =========================================================================
   const count = $('#count');
   if (count) {
     fetch('data/club.json')
@@ -237,6 +457,7 @@
           const safeKm = Math.max(0, Number(km) || 0);
           count.textContent = `${Math.floor(safeKm).toLocaleString('en-GB')} of ${club.goalKm.toLocaleString('en-GB')} km`;
           const at = Math.max(0, Math.min(1, safeKm / club.goalKm));
+          siteState.clubAt = at;
           $('.route')?.style.setProperty('--at', at);
           window.__FLY_MAP__?.setProgress(at);
           window.__HORIZON_ECHO__?.setProgress(at);

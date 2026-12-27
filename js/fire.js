@@ -61,6 +61,9 @@
   let keyVec = { x: 0, y: 0 };
   let keysDown = new Set();
 
+  const drawCounts = (window.__DRAW_COUNTS__ = window.__DRAW_COUNTS__ || {});
+  drawCounts.fire = drawCounts.fire || 0;
+
   let rafId = 0;
 
   const setPrompt = msg => {
@@ -402,26 +405,40 @@
 
     updateAxes(lastPt.lat, lastPt.lon, axisFade);
     drawBridgeEmber(handoff);
+    drawCounts.fire++;
   };
 
-  const computeScrollHandoff = () => {
-    if (disableMotion) return 0;
-    const appRect = section.getBoundingClientRect();
+  // Cached vertical layout bounds — ZERO getBoundingClientRect() during scroll
+  let appBottomDoc = 0;
+  let mapTopDoc = 0;
+  let canvasDocCenterX = 0;
+  let canvasDocCenterY = 0;
+  let vhCached = window.innerHeight;
+  const measureHandoff = () => {
+    vhCached = window.innerHeight;
+    const ar = section.getBoundingClientRect();
+    appBottomDoc = ar.bottom + window.scrollY;
     const mapEl = document.querySelector('.fly-map-wrap');
-    if (!mapEl) return 0;
-    const mapRect = mapEl.getBoundingClientRect();
-    const vh = window.innerHeight;
-    // Start collapsing as sticky hold ends (app bottom enters viewport)
-    // Finish landing on Dhaka once the map top rises comfortably into view
-    if (appRect.bottom > vh * 0.98) return 0;
-    const dist = (vh * 0.98 - appRect.bottom) / Math.max(220, vh * 0.72);
-    // Also ensure handoff reaches 1 when Dhaka is clearly inside viewport
-    const mapBoost = mapRect.top < vh * 0.35 ? 1 : 0;
+    mapTopDoc = mapEl ? mapEl.getBoundingClientRect().top + window.scrollY : appBottomDoc + 400;
+    const cr = canvas.getBoundingClientRect();
+    canvasDocCenterX = cr.left + cr.width * 0.5;
+    canvasDocCenterY = cr.top + cr.height * 0.5 + window.scrollY;
+  };
+  measureHandoff();
+
+  const computeScrollHandoff = scrollY => {
+    if (disableMotion) return 0;
+    const appBottom = appBottomDoc - scrollY;
+    const mapTop = mapTopDoc - scrollY;
+    if (appBottom > vhCached * 0.98) return 0;
+    const dist = (vhCached * 0.98 - appBottom) / Math.max(220, vhCached * 0.72);
+    const mapBoost = mapTop < vhCached * 0.35 ? 1 : 0;
     return clamp(Math.max(dist, mapBoost), 0, 1);
   };
 
-  const syncHandoff = () => {
-    const next = computeScrollHandoff();
+  const syncHandoff = scrollY => {
+    if (!inView && handoff === 0 && (appBottomDoc - scrollY) > vhCached * 1.1) return false;
+    const next = computeScrollHandoff(scrollY);
     if (Math.abs(next - handoff) > 0.002) {
       handoff = next;
       bridgeActive = handoff > 0.001 && handoff < 0.999;
@@ -429,14 +446,17 @@
     } else if (next >= 0.999 && bridge && bridge.style.display !== 'none') {
       handoff = 1;
       bridge.style.display = 'none';
+      lastBridgeDisplay = false;
       window.__FLY_MAP__?.setHandoffEmberAlpha(1);
       window.__FLY_MAP__?.triggerFlight?.();
     } else if (next <= 0.001 && handoff !== 0) {
       handoff = 0;
       if (bridge) bridge.style.display = 'none';
+      lastBridgeDisplay = false;
       window.__FLY_MAP__?.setHandoffEmberAlpha(1);
       drawCanvas();
     }
+    return false;
   };
 
   // --- Section 4b: real gravity sensor + pointer/key fallback ---
@@ -651,14 +671,32 @@
   };
 
   const wake = () => {
-    if (disableMotion || dataState !== 'ready') return;
+    if (disableMotion || dataState !== 'ready' || document.hidden || !inView) return;
     if (!rafId) rafId = requestAnimationFrame(tick);
   };
 
-  window.addEventListener('scroll', syncHandoff, { passive: true });
-  window.addEventListener('resize', () => {
-    drawCanvas();
-    syncHandoff();
+  if (window.__SCROLL_HUB__) {
+    window.__SCROLL_HUB__.register({
+      name: 'fire',
+      measure: measureHandoff,
+      tick: (_, sy) => syncHandoff(sy),
+    });
+  } else {
+    window.addEventListener('scroll', () => syncHandoff(window.scrollY), { passive: true });
+    window.addEventListener('resize', () => {
+      measureHandoff();
+      drawCanvas();
+      syncHandoff(window.scrollY);
+    });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    } else if (!document.hidden && inView) {
+      wake();
+    }
   });
 
   if (disableMotion) {

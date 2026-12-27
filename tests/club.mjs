@@ -17,10 +17,12 @@ await js(`localStorage.removeItem('club-km-${id}')`);mode='ok';await go('?ok',60
 ok('apikey only',hdr.includes('apikey')&&!hdr.includes('authorization'));
 ok('join link',await js(`document.querySelector('#join a').href==='https://josef-ami.github.io/mach-daemon-web/#/club/${id}'&&document.querySelector('#fly').textContent.includes('Android only for now.')`));
 // Smaller number after a larger one moves text and map back calmly
-await js(`window.__CLUB_SHOW__(456)`);await sleep(120);
+await js(`document.querySelector('#fly').scrollIntoView({behavior:'instant'})`);await sleep(500);
+await js(`window.__CLUB_SHOW__(456)`);await sleep(150);
 ok('smaller number after larger one updates count & map back',await js(`document.querySelector('#count').textContent==='456 of 4,620 km'&&Math.abs(window.__FLY_MAP__.getState().targetAt-(456/4620))<0.002`));
 // Above 4,620 km stays clamped at Aichi while showing true total
 await js(`localStorage.removeItem('club-km-${id}')`);mode='over';await go('?over',600);
+await js(`document.querySelector('#fly').scrollIntoView({behavior:'instant'})`);await sleep(500);
 ok('over 4,620 km shows true total and clamps map at 1',await js(`document.querySelector('#count').textContent==='5,123 of 4,620 km'&&window.__FLY_MAP__.getState().targetAt===1`));
 await js(`localStorage.setItem('club-km-${id}',JSON.stringify({at:0,km:1234.5}))`);mode='down';await go('?old',600);ok('old number kept when server fails',(await count())==='1,234 of 4,620 km');
 // Plain link with JavaScript off
