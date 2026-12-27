@@ -9,35 +9,89 @@
 <meta property="og:title" content="Back the car: Tungsten Icarus Racing">
 <meta property="og:description" content="What a sponsor gets, where the build stands and how to ask for the deck.">
 <!-- og:image needs the full public address, so it is set when the site goes online. -->
-<meta property="og:image" content="img/share.png">
-<meta property="og:image:alt" content="The Meghnad race car seen from above, drawn in white lines over its shadow">
+<meta property="og:image" content="img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#141619">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <a class="name" href="./"><span>Tungsten </span>Icarus<span> Racing</span></a>
-  <nav aria-label="Main"><a href="./#car">Car</a><a href="./#fly">Fly with us</a><a href="./#crew">Crew</a><a href="./#log">Log</a></nav>
-  <a class="back" href="#deck">Back the car</a>
+
+<header class="bar scrolled">
+  <a class="brand" href="./" aria-label="Tungsten Icarus Racing">
+    <img class="brand-logo" src="img/logo.svg" alt="Tungsten Icarus Racing" width="150" height="28">
+    <img class="brand-mark" src="img/mark.svg" alt="Tungsten Icarus Racing" width="66" height="26">
+  </a>
+  <nav aria-label="Main">
+    <a href="./#car">Car</a>
+    <a href="./#fly">Fly with us</a>
+    <a href="./#crew">Crew</a>
+    <a href="./#log">Log</a>
+  </nav>
+  <a class="btn-back" href="#deck">Back the car</a>
 </header>
 
-<main id="main">
-<section class="block page">
-  <h1>Back the car</h1>
-  <dl>
-    <div><dt>Who we are</dt><dd>Two students in Bangladesh building a Formula Student race car called Meghnad. Our last vehicle drove itself. 1st in Bangladesh, 3rd in Asia-Pacific.</dd></div>
-    <div><dt>What a sponsor gets</dt><dd>Your name on the car. 12 places open.</dd></div>
-    <div><dt>Where the build stands</dt><dd>Designed. <span data-percent>0%</span> built. The <a href="log.html">log</a> has every step.</dd></div>
-    <div><dt>Target</dt><dd>Formula SAE Japan, August 2027. Entry not confirmed yet.</dd></div>
-    <div id="deck"><dt>The deck</dt><dd>Write to Sholok: syedsubehsadiksholok@gmail.com<br><a class="mail" href="mailto:syedsubehsadiksholok@gmail.com?subject=Meghnad%20deck">Ask for the deck</a></dd></div>
-  </dl>
-</section>
+<main id="main" class="page-main">
+  <section class="sponsor back-sponsor" data-sponsor aria-label="Preview your name on the car">
+    <div class="sponsor-media">
+      <img class="sponsor-fallback" src="img/pages/garage.webp" alt="Dark garage concept showing the blank side panel of the race car" width="1952" height="1098">
+      <canvas class="sponsor-canvas" role="img" aria-label="Preview of your company name on the race car side panel. Preview. Not a sponsor."></canvas>
+      <p class="media-caption">Concept picture</p>
+    </div>
+    <div class="sponsor-copy">
+      <h2>Your name on the car.</h2>
+      <p class="sponsor-places">12 places open.</p>
+      <label class="sr-only" for="sponsor-name-back">Your company or name</label>
+      <div class="sponsor-controls">
+        <input class="sponsor-input" id="sponsor-name-back" type="text" maxlength="24" placeholder="Type a name" autocomplete="off" spellcheck="false">
+        <a class="btn-back" data-deck-mail href="mailto:syedsubehsadiksholok@gmail.com?subject=Meghnad%20deck">Ask for the deck</a>
+      </div>
+      <div class="sponsor-meta">
+        <button class="link-quiet btn-plain" type="button" data-sponsor-save>Save picture</button>
+        <span class="sponsor-note">Not sent or stored.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-block">
+    <h1>Back the car</h1>
+    <dl class="qa-list">
+      <div><dt>Who we are</dt><dd>Two students in Bangladesh building a Formula Student race car called Meghnad. Our last vehicle drove itself. 1st in Bangladesh, 3rd in Asia-Pacific.</dd></div>
+      <div><dt>What a sponsor gets</dt><dd>Your name on the car. 12 places open.</dd></div>
+      <div><dt>Where the build stands</dt><dd>Designed. <span data-percent>0%</span> built. The <a href="log.html">log</a> has every step.</dd></div>
+      <div><dt>Target</dt><dd>Formula SAE Japan, August 2027. Entry not confirmed yet.</dd></div>
+      <div id="deck">
+        <dt>The deck</dt>
+        <dd>
+          <div class="doorway-wrap">
+            <img class="doorway-img" src="img/pages/doorway.webp" alt="Lit workshop doorway at night with parked motorcycles" width="1600" height="900" loading="lazy">
+            <p class="media-caption">Concept picture</p>
+          </div>
+          Write to Sholok: syedsubehsadiksholok@gmail.com<br>
+          <a class="mail" data-deck-mail href="mailto:syedsubehsadiksholok@gmail.com?subject=Meghnad%20deck">Ask for the deck</a>
+        </dd>
+      </div>
+    </dl>
+  </section>
 </main>
 
-<footer class="foot"><p>Tungsten Icarus Racing, Bangladesh</p></footer>
+<footer class="foot">
+  <div class="foot-inner">
+    <p class="foot-team">Tungsten Icarus Racing, Bangladesh</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="./#car">Car</a>
+      <a href="./#fly">Fly with us</a>
+      <a href="./#crew">Crew</a>
+      <a href="./#log">Log</a>
+    </nav>
+    <p class="foot-credit">Night lights map: NASA Earth Observatory Black Marble 2016 (public domain).</p>
+  </div>
+</footer>
+
+<script src="js/sponsor.js" defer></script>
 <script src="js/site.js" defer></script>
 </body>
 </html>

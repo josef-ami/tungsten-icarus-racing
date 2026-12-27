@@ -9,29 +9,51 @@
 <meta property="og:title" content="Log: Tungsten Icarus Racing">
 <meta property="og:description" content="Every step of building Meghnad, newest first.">
 <!-- og:image needs the full public address, so it is set when the site goes online. -->
-<meta property="og:image" content="img/share.png">
-<meta property="og:image:alt" content="The Meghnad race car seen from above, drawn in white lines over its shadow">
+<meta property="og:image" content="img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#141619">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <a class="name" href="./"><span>Tungsten </span>Icarus<span> Racing</span></a>
-  <nav aria-label="Main"><a href="./#car">Car</a><a href="./#fly">Fly with us</a><a href="./#crew">Crew</a><a href="./#log">Log</a></nav>
-  <a class="back" href="back.html">Back the car</a>
+
+<header class="bar scrolled">
+  <a class="brand" href="./" aria-label="Tungsten Icarus Racing">
+    <img class="brand-logo" src="img/logo.svg" alt="Tungsten Icarus Racing" width="150" height="28">
+    <img class="brand-mark" src="img/mark.svg" alt="Tungsten Icarus Racing" width="66" height="26">
+  </a>
+  <nav aria-label="Main">
+    <a href="./#car">Car</a>
+    <a href="./#fly">Fly with us</a>
+    <a href="./#crew">Crew</a>
+    <a href="./#log">Log</a>
+  </nav>
+  <a class="btn-back" href="back.html">Back the car</a>
 </header>
 
-<main id="main">
-<section class="block page">
-  <h1>Log</h1>
-  <div data-log="all"><p>The log could not load. Reload the page to try again.</p></div>
-</section>
+<main id="main" class="page-main">
+  <section class="page-block">
+    <h1>Log</h1>
+    <div data-log="all"><p class="log-empty">The log could not load. Reload the page to try again.</p></div>
+  </section>
 </main>
 
-<footer class="foot"><p>Tungsten Icarus Racing, Bangladesh</p></footer>
+<footer class="foot">
+  <div class="foot-inner">
+    <p class="foot-team">Tungsten Icarus Racing, Bangladesh</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="./#car">Car</a>
+      <a href="./#fly">Fly with us</a>
+      <a href="./#crew">Crew</a>
+      <a href="./#log">Log</a>
+    </nav>
+    <p class="foot-credit">Night lights map: NASA Earth Observatory Black Marble 2016 (public domain).</p>
+  </div>
+</footer>
+
 <script src="js/site.js" defer></script>
 </body>
 </html>

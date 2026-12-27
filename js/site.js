@@ -1,139 +1,265 @@
 (() => {
-  const $ = (s, el = document) => el.querySelector(s);
-  const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-  const svg = (tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-  const root = document.documentElement;
+  'use strict';
 
-  // Opening: the winged shadow crosses the ground and becomes the car's shadow.
-  const shadow = $('#shadow');
-  if (shadow && root.classList.contains('opening')) {
-    const { man, car } = window.SHAPES;
-    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const clamp = t => Math.min(1, Math.max(0, t));
-    const draw = m => {
-      let right = '', left = '';
-      for (let i = 0; i < man.length; i += 2) {
-        const x = (man[i] + (car[i] - man[i]) * m).toFixed(0), y = (man[i + 1] + (car[i + 1] - man[i + 1]) * m).toFixed(0);
-        right += (i ? 'L' : 'M') + x + ' ' + y; left = 'L' + -x + ' ' + y + left;
-      }
-      shadow.setAttribute('d', right + left + 'Z');
-    };
-    document.querySelectorAll('#lines path').forEach((p, i, all) => p.style.setProperty('--wait', (i / all.length * .7).toFixed(2) + 's'));
-    let start;
-    const step = now => {
-      start ??= now;
-      const t = (now - start) / 2000;
-      if (t >= 1) {
-        draw(1); shadow.removeAttribute('transform');
-        root.classList.add('arrived');
-        setTimeout(() => root.classList.remove('opening', 'arrived'), 2200);
-        return;
-      }
-      const move = 1 - Math.pow(1 - clamp(t / .85), 3);
-      shadow.setAttribute('transform', `translate(${(-1500 * (1 - move)).toFixed(0)} ${(1500 * (1 - move)).toFixed(0)}) rotate(${(24 * (1 - move)).toFixed(1)} 0 1150)`);
-      draw(ease(clamp((t - .42) / .58)));
-      requestAnimationFrame(step);
-    };
-    draw(0);
-    shadow.setAttribute('transform', 'translate(-1500 1500) rotate(24 0 1150)');
-    requestAnimationFrame(step);
+  const $ = (s, el = document) => el.querySelector(s);
+  const make = (tag, props = {}, ...kids) => {
+    const e = Object.assign(document.createElement(tag), props);
+    e.append(...kids);
+    return e;
+  };
+
+  // Header bar darkens after scrolling past top edge
+  const bar = $('.bar');
+  if (bar) {
+    const syncBar = () => bar.classList.toggle('scrolled', window.scrollY > 24);
+    syncBar();
+    window.addEventListener('scroll', syncBar, { passive: true });
   }
 
-  // Parts: data/parts.json holds each part's state and line, and sets the percentage.
-  const list = $('#parts');
-  if (list || $('[data-percent]')) fetch('data/parts.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(({ parts }) => {
-    const count = parts.filter(p => p.state !== 'none');
-    const percent = Math.round(count.filter(p => p.state === 'built').length / count.length * 100) + '%';
-    document.querySelectorAll('[data-percent]').forEach(e => e.textContent = percent);
-    if (!list) return;
-    const pick = $('#pick'), views = {}, rows = {};
-    pick.append(svg('path', { class: 'shade', 'fill-rule': 'evenodd', d: $('#detail').getAttribute('d') }));
-    const choose = id => {
-      for (const p of parts) {
-        const on = p.id === id;
-        rows[p.id].button.setAttribute('aria-expanded', on);
-        rows[p.id].line.hidden = !on;
-        views[p.id]?.classList.toggle('on', on);
-      }
-      if (views[id]) pick.append(views[id]);
+  // Scene 2: Night falls scroll-linked shadow spread
+  const nightSec = $('#night');
+  const nightShade = $('#night-shade');
+  const nightLine = $('.night-line');
+  if (nightSec && nightShade && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const syncNight = () => {
+      const r = nightSec.getBoundingClientRect();
+      const h = window.innerHeight;
+      const p = Math.max(0, Math.min(1, (h * 0.92 - r.top) / (h * 0.85)));
+      nightShade.style.opacity = Math.min(1, p * 1.15).toFixed(3);
+      if (nightLine) nightLine.style.opacity = Math.max(0, Math.min(1, (p - 0.35) / 0.45)).toFixed(3);
     };
-    list.textContent = '';
-    for (const p of parts) {
-      const line = make('p', { textContent: p.line, id: 'line-' + p.id, hidden: true });
-      const button = make('button', { type: 'button', textContent: p.name });
-      button.setAttribute('aria-controls', line.id);
-      button.onclick = () => choose(p.id);
-      list.append(make('li', { className: p.state }, button, line));
-      rows[p.id] = { button, line };
-      const source = document.getElementById('p-' + p.id);
-      if (!source) continue;
-      source.classList.add(p.state);
-      const g = svg('g', { class: p.state });
-      for (const path of source.querySelectorAll('path')) {
-        const d = path.getAttribute('d');
-        if (p.state !== 'none') g.append(svg('path', { class: 'hit', d }));
-        g.append(svg('path', { class: 'line', d }));
-      }
-      g.onclick = () => choose(p.id);
-      views[p.id] = g; pick.append(g);
-    }
-    choose(parts[0].id);
-  }).catch(() => {});
+    window.addEventListener('scroll', syncNight, { passive: true });
+    syncNight();
+  }
 
-  // Log: data/log.md. Each entry is "## 2026-12-27", one line of text, and optionally ![what it shows](photos/name.jpg).
-  const log = $('[data-log]');
-  if (log) fetch('data/log.md').then(r => r.ok ? r.text() : Promise.reject(r.status)).then(text => {
-    const seen = {}, entries = text.split(/^##\s+/m).slice(1).map(chunk => {
-      const [date, ...rest] = chunk.trim().split(/\r?\n/), body = rest.join('\n');
-      const photo = body.match(/!\[([^\]]*)\]\(\s*([^)\s]+)\s*\)/);
-      return { date: date.trim(), photo, run: body.match(/^run:\s*(https:\/\/josef-ami\.github\.io\/mach-daemon-web\/#\/run\/[\w-]+)\s*$/m)?.[1],
-        words: body.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/^run:.*$/m, '').trim() };
-    });
-    // Oldest first when numbering, so a second entry on one day never changes the first one's link.
-    entries.reverse().forEach(e => { const n = seen[e.date] = (seen[e.date] || 0) + 1; e.id = n > 1 ? `${e.date}-${n}` : e.date; });
-    entries.reverse().sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
-    const max = +log.dataset.log || Infinity;
-    log.textContent = '';
-    for (const e of entries.slice(0, max)) {
-      const day = new Date(e.date + 'T00:00:00Z');
-      const label = isNaN(day) ? e.date : day.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-      const item = make('article', { className: 'entry' }, make('a', { href: 'log.html#' + e.id, textContent: label }), make('p', { textContent: e.words }));
-      if (max === Infinity) item.id = e.id;
-      if (e.photo && /^photos\//.test(e.photo[2])) item.append(make('img', { src: e.photo[2], alt: e.photo[1], loading: 'lazy' }));
-      if (e.run) item.append(make('a', { className: 'run', href: e.run, textContent: 'See the run' }));
-      log.append(item);
+  // Live percentage & Scene 4/9 Dawn WebGL mounting + Scene 3 part lines from data/parts.json
+  const computeProgress = parts => {
+    const countable = parts.filter(p => p.state !== 'none');
+    if (!countable.length) return { pct: 0, ratio: 0, frameDone: 0, susp: 0, steer: 0, seat: 0, wheels: 0 };
+    const allBuilt = countable.every(p => p.state === 'built');
+    const sum = countable.reduce((acc, p) => {
+      if (p.state === 'built') return acc + 1;
+      if (typeof p.done === 'number' && typeof p.of === 'number' && p.of > 0) {
+        return acc + Math.max(0, Math.min(1, p.done / p.of));
+      }
+      return acc;
+    }, 0);
+    const ratio = allBuilt ? 1 : sum / countable.length;
+    let pct = Math.floor(ratio * 100);
+    if (!allBuilt && pct >= 100) pct = 99;
+    if (allBuilt) pct = 100;
+
+    const byId = Object.fromEntries(parts.map(p => [p.id, p]));
+    const frame = byId.frame || {};
+    let frameDone = 0;
+    if (frame.state === 'built') frameDone = 69;
+    else if (typeof frame.done === 'number' && typeof frame.of === 'number' && frame.of > 0) {
+      frameDone = Math.round(Math.max(0, Math.min(1, frame.done / frame.of)) * 69);
     }
-    if (entries.length > max) log.append(make('p', { className: 'more' }, make('a', { href: 'log.html', textContent: `All ${entries.length} entries` })));
-    if (max === Infinity && location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
-  }).catch(() => {});
+
+    return {
+      pct,
+      ratio,
+      frameDone,
+      susp: byId.suspension?.state === 'built' ? 1 : 0,
+      steer: byId.steering?.state === 'built' ? 1 : 0,
+      seat: byId.seat?.state === 'built' ? 1 : 0,
+      wheels: byId.wheels?.state === 'built' ? 1 : 0,
+    };
+  };
+
+  let dawnCtrl = null;
+  let horizonCtrl = null;
+
+  const isPhone = () => window.matchMedia('(max-width: 760px), (max-aspect-ratio: 4/5)').matches;
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const saveData = Boolean(conn && (conn.saveData || ['slow-2g', '2g'].includes(conn.effectiveType)));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const mountDawn = prog => {
+    const dawnCanvas = $('#dawn-canvas');
+    const horizonCanvas = $('#horizon-canvas');
+    const kind = isPhone() ? 'tall' : 'wide';
+    const dawnState = {
+      pct: prog.ratio,
+      frameDone: prog.frameDone,
+      susp: prog.susp,
+      steer: prog.steer,
+      seat: prog.seat,
+      wheels: prog.wheels,
+    };
+
+    if (dawnCanvas && window.createDawnScene && !saveData) {
+      const mountMain = () => {
+        if (dawnCtrl) return;
+        dawnCtrl = window.createDawnScene(dawnCanvas, {
+          basePath: `img/dawn/${kind}`,
+          state: dawnState,
+          onReady: () => dawnCanvas.closest('.dawn')?.classList.add('has-dawn-gl'),
+          onError: () => dawnCanvas.closest('.dawn')?.classList.remove('has-dawn-gl'),
+        });
+      };
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(e => {
+          if (e.some(x => x.isIntersecting)) { mountMain(); io.disconnect(); }
+        }, { rootMargin: '15% 0px' });
+        io.observe(dawnCanvas);
+      } else mountMain();
+    }
+    if (horizonCanvas && window.createDawnScene && !saveData) {
+      const mountHoriz = () => {
+        if (horizonCtrl) return;
+        horizonCtrl = window.createDawnScene(horizonCanvas, {
+          basePath: `img/dawn/${kind}`,
+          skyOnly: true,
+          state: dawnState,
+          onReady: () => horizonCanvas.closest('.horizon')?.classList.add('has-horizon-gl'),
+        });
+      };
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(e => {
+          if (e.some(x => x.isIntersecting)) { mountHoriz(); io.disconnect(); }
+        }, { rootMargin: '90% 0px' });
+        io.observe(horizonCanvas);
+      } else mountHoriz();
+    }
+    if (window.__FLY_MAP__) window.__FLY_MAP__.setBuildPct(prog.ratio);
+    void dawnCtrl; void horizonCtrl; void reducedMotion;
+  };
+
+  fetch('data/parts.json')
+    .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then(({ parts }) => {
+      const prog = computeProgress(parts);
+      document.querySelectorAll('[data-percent]').forEach(el => {
+        el.textContent = `${prog.pct}%`;
+      });
+
+      // Populate Scene 3 part names, lines, and gold built state (gold ONLY means built)
+      parts.forEach(p => {
+        const card = document.querySelector(`[data-part="${p.id}"]`);
+        if (!card) return;
+        card.classList.toggle('is-built', p.state === 'built');
+        const line = card.querySelector('[data-part-line]');
+        if (line) line.textContent = p.line;
+      });
+
+      mountDawn(prog);
+    })
+    .catch(() => {
+      mountDawn({ pct: 0, ratio: 0, frameDone: 0, susp: 0, steer: 0, seat: 0, wheels: 0 });
+    });
+
+  // Log: data/log.md. Each entry is "## 2026-12-27", text, optional ![alt](photos/name.jpg) and run: link.
+  // Entry text is inserted strictly as plain text, never as HTML.
+  const log = $('[data-log]');
+  if (log) {
+    fetch('data/log.md')
+      .then(r => (r.ok ? r.text() : Promise.reject(r.status)))
+      .then(text => {
+        const seen = {};
+        const entries = text
+          .split(/^##\s+/m)
+          .slice(1)
+          .map(chunk => {
+            const [date, ...rest] = chunk.trim().split(/\r?\n/);
+            const body = rest.join('\n');
+            const photo = body.match(/!\[([^\]]*)\]\(\s*([^)\s]+)\s*\)/);
+            return {
+              date: date.trim(),
+              photo,
+              run: body.match(/^run:\s*(https:\/\/josef-ami\.github\.io\/mach-daemon-web\/#\/run\/[\w-]+)\s*$/m)?.[1],
+              words: body.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/^run:.*$/m, '').trim(),
+            };
+          });
+        // Oldest first when numbering, so a second entry on one day never changes the first one's link.
+        entries.reverse().forEach(e => {
+          const n = (seen[e.date] = (seen[e.date] || 0) + 1);
+          e.id = n > 1 ? `${e.date}-${n}` : e.date;
+        });
+        entries.reverse().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+
+        const max = +log.dataset.log || Infinity;
+        log.textContent = '';
+        for (const e of entries.slice(0, max)) {
+          const day = new Date(e.date + 'T00:00:00Z');
+          const label = isNaN(day)
+            ? e.date
+            : day.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+          const item = make(
+            'article',
+            { className: 'entry' },
+            make('a', { className: 'entry-date', href: 'log.html#' + e.id, textContent: label }),
+            make('p', { className: 'entry-words', textContent: e.words })
+          );
+          if (max === Infinity) item.id = e.id;
+          if (e.photo && /^photos\//.test(e.photo[2])) {
+            item.append(make('img', { src: e.photo[2], alt: e.photo[1], loading: 'lazy' }));
+          }
+          if (e.run) {
+            item.append(make('a', { className: 'run', href: e.run, textContent: 'See the run' }));
+          }
+          log.append(item);
+        }
+        if (entries.length > max) {
+          log.append(make('p', { className: 'more' }, make('a', { href: 'log.html', textContent: `All ${entries.length} entries` })));
+        }
+        // Surface latest log date in any [data-latest-log] element
+        if (entries.length) {
+          document.querySelectorAll('[data-latest-log]').forEach(el => {
+            el.textContent = entries[0].date;
+          });
+        }
+        if (max === Infinity && location.hash) {
+          document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+        }
+      })
+      .catch(() => {});
+  }
 
   // Fly with us: the club opens here once data/club.json has a club id. The Mach Daemon
   // server then gives one number: the metres of members who chose to share their distance.
   const count = $('#count');
-  if (count) fetch('data/club.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(async club => {
-    const show = km => {
-      count.textContent = `${Math.floor(km).toLocaleString('en-GB')} of ${club.goalKm.toLocaleString('en-GB')} km`;
-      $('.route').style.setProperty('--at', Math.min(1, km / club.goalKm));
-    };
-    show(club.lastKm);
-    if (!/^[0-9a-f-]{36}$/i.test(club.clubId)) return;
-    $('#join').replaceChildren(make('a', { className: 'mail', href: club.joinPage + club.clubId, textContent: 'Join the club' }));
-    $('#join').after(make('p', { className: 'small', textContent: 'Android only for now.' }));
-    show(await distance(club));
-  }).catch(() => {});
+  if (count) {
+    fetch('data/club.json')
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(async club => {
+        const show = km => {
+          count.textContent = `${Math.floor(km).toLocaleString('en-GB')} of ${club.goalKm.toLocaleString('en-GB')} km`;
+          const at = Math.min(1, km / club.goalKm);
+          $('.route')?.style.setProperty('--at', at);
+          window.__FLY_MAP__?.setProgress(at);
+        };
+        show(club.lastKm);
+        if (!/^[0-9a-f-]{36}$/i.test(club.clubId)) return;
+        $('#join').replaceChildren(make('a', { className: 'mail', href: club.joinPage + club.clubId, textContent: 'Join the club' }));
+        $('#join').after(make('p', { className: 'small', textContent: 'Android only for now.' }));
+        show(await distance(club));
+      })
+      .catch(() => {});
+  }
 
   async function distance({ clubId, server, key, lastKm }) {
     const slot = 'club-km-' + clubId;
     let old = null;
-    try { old = JSON.parse(localStorage.getItem(slot)); } catch {}
+    try {
+      old = JSON.parse(localStorage.getItem(slot));
+    } catch {}
     if (old && Date.now() - old.at < 600000) return old.km;
     try {
-      const r = await fetch(`${server}/rest/v1/rpc/club_distance?p_club=${clubId}`, { headers: { apikey: key }, signal: AbortSignal.timeout(8000) });
+      const r = await fetch(`${server}/rest/v1/rpc/club_distance?p_club=${clubId}`, {
+        headers: { apikey: key },
+        signal: AbortSignal.timeout(8000),
+      });
       const metres = r.ok ? await r.json() : null;
       if (typeof metres !== 'number' || metres < 0) throw new Error('no distance');
       const km = metres / 1000;
-      try { localStorage.setItem(slot, JSON.stringify({ at: Date.now(), km })); } catch {}
+      try {
+        localStorage.setItem(slot, JSON.stringify({ at: Date.now(), km }));
+      } catch {}
       return km;
-    } catch { return old ? old.km : lastKm; } // the last number we really had
+    } catch {
+      return old ? old.km : lastKm;
+    } // the last number we really had
   }
 })();

@@ -1,12 +1,14 @@
-# Tests
+# Browser tests
 
-They open the site in Google Chrome and print PASS or FAIL. Server replies are made up; nothing real is contacted.
-From the site folder:
+No packages needed. Start a local server in the repo root first:
 
-    python3 -m http.server 8123 --bind 127.0.0.1 &
-    T=$(mktemp -d)
-    node tests/club.mjs $T 9401
-    node tests/parts-and-log.mjs $T 9402
-    node tests/sizes.mjs $T 9403 360,390,768,1440
+    python3 -m http.server 8123 --bind 127.0.0.1
 
-The first value is a folder for screenshots, the second a free port. Different ports can run at the same time.
+Then run:
+
+    node tests/club.mjs /tmp/tir-shots 9401
+    node tests/parts-and-log.mjs /tmp/tir-shots 9402
+    node tests/site-checks.mjs /tmp/tir-shots 9403
+    node tests/sizes.mjs /tmp/tir-shots 9404
+
+`tests/club.mjs` is kept unchanged from `main` to guarantee `distance()` and the club counter stay intact.
