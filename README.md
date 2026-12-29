@@ -39,5 +39,10 @@ To replace it with a real ride exported from Mach Daemon's `recorder` package:
 2. Update `img/fire-still.svg` to match (used when JavaScript or motion is off).
 3. In `index.html`, change the label `Example` inside `#app` to `One real ride.` — only if the data in `data/fire.json` is a real ride.
 
+## SEO, structured data & AI crawler files
+- `data/site.json` holds the single canonical origin (`https://josef-ami.github.io/tungsten-icarus-racing`), team identity, verified press `sameAs` URLs, and contact info. Changing to a custom domain later only requires updating `origin` here and re-running the script.
+- `node scripts/build-seo.mjs` (Node.js built-ins only, zero packages) updates the pre-rendered build log, `car.html` parts table, `<head>` meta/OG/Twitter tags, Schema.org JSON-LD `@graph`, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, and the five `.md` companion pages.
+- `.github/workflows/seo-sync.yml` runs automatically on GitHub whenever `data/log.md`, `data/parts.json`, `data/club.json`, or `data/site.json` is edited on `main` (including from a phone).
+
 ## See it on a computer
 Run `python3 -m http.server` in this folder and open http://localhost:8000.

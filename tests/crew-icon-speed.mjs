@@ -15,13 +15,13 @@ for (const f of ['img/favicon.svg', 'img/crew/sholok.webp', 'img/crew/shanto.web
 }
 ok('img/android.svg uses official Android Green #3DDC84', readFileSync(new URL('../img/android.svg', import.meta.url), 'utf8').includes('#3DDC84'));
 
-// 2. Icons, manifest, meta team line, and Title Case nav/buttons on all 3 pages
-for (const page of ['', 'back.html', 'log.html']) {
+// 2. Icons, manifest, meta team line, and Title Case nav/buttons on all 5 pages
+for (const page of ['', 'car.html', 'mach-daemon.html', 'back.html', 'log.html']) {
   await size(1440, 900);
   await reduce(true);
   await go(page, 600);
   const label = page || 'index.html';
-  ok(`${label} links new icons, manifest & motorsport meta`, await js(`(() => {
+  ok(`${label} links new icons, manifest & SEO meta`, await js(`(() => {
     const svg = document.querySelector('link[rel="icon"][type="image/svg+xml"]')?.getAttribute('href');
     const png = document.querySelector('link[rel="icon"][type="image/png"]')?.getAttribute('href');
     const touch = document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href');
@@ -30,7 +30,8 @@ for (const page of ['', 'back.html', 'log.html']) {
     const nav = [...document.querySelectorAll('.bar nav a')].map(a => a.textContent.trim()).join(',');
     const cta = document.querySelector('.bar .btn-back')?.textContent.trim();
     return svg === 'img/icon.svg' && png === 'img/icon-32.png' && touch === 'img/icon-180.png' && man === 'site.webmanifest' &&
-           document.title.includes('Motorsport and engineering') && desc.includes('Motorsport and engineering. Bangladesh.') &&
+           document.title.includes('Tungsten Icarus Racing') && document.title.length <= 60 &&
+           desc.length >= 115 && desc.length <= 160 &&
            nav === 'Car,Team,Tech,Log' && cta === 'Back the Car' &&
            !!document.querySelector('.foot-contact a[href^="mailto:"]');
   })()`));

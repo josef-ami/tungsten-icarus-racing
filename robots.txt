@@ -1,0 +1,109 @@
+User-agent: *
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: CCBot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Applebot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: MistralAI-Index
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: meta-webindexer
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+Sitemap: https://josef-ami.github.io/tungsten-icarus-racing/sitemap.xml

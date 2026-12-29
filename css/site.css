@@ -711,6 +711,15 @@ span[id] {
   text-shadow: 0 2px 18px rgba(8, 12, 20, 0.40);
 }
 
+.dawn-copy a {
+  pointer-events: auto;
+}
+
+.dawn-link {
+  display: inline-block;
+  margin-top: 1.15em;
+}
+
 .sunset-lead [data-percent],
 .qa-list [data-percent] {
   font-family: var(--mono);
@@ -1386,6 +1395,10 @@ span[id] {
   color: var(--text-dim);
 }
 
+.log-more {
+  margin: 18px 0 0;
+}
+
 /* ===========================
    Scene 9: The horizon
    =========================== */
@@ -1486,12 +1499,6 @@ span[id] {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
-}
-
-@media (min-width: 761px) and (min-aspect-ratio: 4/5) {
-  .foot-nav {
-    display: none;
-  }
 }
 
 .foot-nav a {
@@ -1635,6 +1642,132 @@ span[id] {
 
 .back-sponsor {
   padding-top: clamp(24px, 3vw, 40px);
+}
+
+.page-bluf {
+  margin: 0 0 1.6em;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--text);
+  max-width: 60ch;
+}
+
+.page-bluf a,
+.page-note a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.page-note {
+  margin: 0 0 1.8em;
+  font-size: 0.975rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+  max-width: 60ch;
+}
+
+.page-block h2 {
+  margin: 1.8em 0 0.7em;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.page-media {
+  margin: 24px 0 32px;
+  max-width: 100%;
+}
+
+.page-media img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.page-media-diagram {
+  max-width: 360px;
+}
+
+.page-media figcaption {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: var(--text-dim);
+}
+
+.spec-table-wrap {
+  overflow-x: auto;
+  margin: 24px 0 36px;
+  max-width: 100%;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.spec-table th {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: var(--text-dim);
+  border-bottom: 1px solid rgba(232, 234, 237, 0.22);
+  padding: 10px 14px 10px 0;
+  white-space: nowrap;
+}
+
+.spec-table td {
+  padding: 13px 14px 13px 0;
+  border-bottom: 1px solid rgba(232, 234, 237, 0.12);
+  color: var(--text-soft);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.spec-table td:first-child {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.spec-table .is-built-status {
+  color: var(--gold);
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+.page-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 16px 22px;
+  flex-wrap: wrap;
+  margin: 24px 0 16px;
+}
+
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin: 32px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(232, 234, 237, 0.12);
+}
+
+.page-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--text-soft);
+}
+
+.page-links a:hover {
+  color: var(--text);
 }
 
 /* ===========================

@@ -1,0 +1,36 @@
+name: Sync SEO, static log, sitemap, and llms files
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'scripts/build-seo.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  seo-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run SEO/GEO generator
+        run: node scripts/build-seo.mjs
+      - name: Commit generated files if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html car.html mach-daemon.html back.html log.html index.md car.md mach-daemon.md back.md log.md llms.txt llms-full.txt sitemap.xml robots.txt
+            git commit -m "Sync SEO metadata, static log, sitemap, and llms files [skip ci]"
+            git push
+          else
+            echo "No SEO changes needed."
+          fi

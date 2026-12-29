@@ -273,10 +273,23 @@
 
       parts.forEach(p => {
         const card = document.querySelector(`[data-part="${p.id}"]`);
-        if (!card) return;
-        card.classList.toggle('is-built', p.state === 'built');
-        const line = card.querySelector('[data-part-line]');
-        if (line) line.textContent = p.line;
+        if (card) {
+          card.classList.toggle('is-built', p.state === 'built');
+          const line = card.querySelector('[data-part-line]');
+          if (line) line.textContent = p.line;
+        }
+        const statusCell = document.querySelector(`[data-part-status="${p.id}"]`);
+        if (statusCell) {
+          let label = p.state === 'built' ? 'Built'
+            : p.state === 'none' ? 'None'
+            : p.state === 'open' ? 'Open'
+            : 'Designed';
+          if (p.state !== 'built' && typeof p.done === 'number' && typeof p.of === 'number' && p.of > 0) {
+            label = `${p.done} of ${p.of}`;
+          }
+          statusCell.textContent = label;
+          statusCell.classList.toggle('is-built-status', p.state === 'built');
+        }
       });
 
       syncDawnToLoaded();
@@ -447,16 +460,18 @@
         entries.reverse().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
         const max = +log.dataset.log || Infinity;
+        if (!entries.length) return;
         log.textContent = '';
         for (const e of entries.slice(0, max)) {
           const day = new Date(e.date + 'T00:00:00Z');
           const label = isNaN(day)
             ? e.date
             : day.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+          const timeEl = make('time', { dateTime: e.date, textContent: label });
           const item = make(
             'article',
             { className: 'entry' },
-            make('a', { className: 'entry-date', href: 'log.html#' + e.id, textContent: label }),
+            make('a', { className: 'entry-date', href: 'log.html#' + e.id }, timeEl),
             make('p', { className: 'entry-words', textContent: e.words })
           );
           if (max === Infinity) item.id = e.id;
