@@ -82,8 +82,29 @@ ok('section order, legacy anchors (#app, #fly, #crew), Android icons & attributi
          t.includes('Motorsport and engineering. Bangladesh.') &&
          t.includes('World Robot Olympiad APAC 2026') &&
          t.includes('Not Meghnad.') &&
+         t.includes('Syed Subeh-Sadik Sholok') &&
+         t.includes('Shamman Rahin Shanto') &&
+         t.includes('The Daily Star') &&
+         t.includes('Prothom Alo') &&
+         t.includes('The Business Standard') &&
          t.includes('Android is a trademark of Google LLC.') &&
          t.includes('Creative Commons 3.0 Attribution License');
+})()`));
+ok('verified WRO press links open safely in new tab & no forbidden words on public pages', await js(`(() => {
+  const links = [...document.querySelectorAll('#results .press-link')];
+  const hrefs = links.map(a => a.href);
+  const safe = links.length === 3 && links.every(a => a.target === '_blank' && (a.rel || '').includes('noopener') && (a.rel || '').includes('noreferrer'));
+  const t = document.body.textContent.toLowerCase();
+  const cleanSpeed = t.replace(/speed doesn['’]t count/g, '');
+  const cleanFree = t.replace(/free\. we['’]ll use it on meghnad too\./g, '');
+  return safe &&
+         hrefs.some(h => h.includes('thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001')) &&
+         hrefs.some(h => h.includes('prothomalo.com/lifestyle/n6i0r2gge9')) &&
+         hrefs.some(h => h.includes('tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211')) &&
+         !cleanSpeed.includes('speed') &&
+         !cleanFree.includes('free') &&
+         !t.includes('prometheus') && !t.includes('gods') && !t.includes('stolen') &&
+         !t.includes('tk ') && !t.includes('shares') && !t.includes('equity');
 })()`));
 
 // 4. 9-second Icarus opening beats, accidental-scroll immunity, and Skip button
