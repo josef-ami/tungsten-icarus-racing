@@ -81,9 +81,9 @@ ok('section order, legacy anchors (#results, #crew, #app, #fly), Android icons &
          !t.includes('Software and design.') &&
          !t.includes('Circuits and firmware.') &&
          !t.includes('Open source.') &&
-         !t.includes('World Robotics Olympiad') &&
+         !t.includes('World Robot Olympiad') &&
          t.includes('Motorsport and engineering. Bangladesh.') &&
-         t.includes('World Robot Olympiad APAC 2026') &&
+         t.includes('World Robotics Olympiad APAC 2026') &&
          t.includes('Not Meghnad.') &&
          t.includes('The Daily Star') &&
          t.includes('Prothom Alo') &&

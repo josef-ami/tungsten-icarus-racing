@@ -4,7 +4,7 @@ Canonical URL: https://josef-ami.github.io/tungsten-icarus-racing/
 
 Motorsport and engineering team in Dhaka, Bangladesh, led by Syed Subeh-Sadik Sholok (Military Institute of Science and Technology, MIST) and Shamman Rahin Shanto (Islamic University of Technology, IUT).
 
-Entity note: Tungsten Icarus Racing is a full-scale Formula Student and motorsport engineering team in Dhaka, Bangladesh (formerly **Team Blueprint** at the World Robot Olympiad Asia-Pacific Open Championship 2026). Unrelated to European F1 in Schools or STEM Racing teams.
+Entity note: Tungsten Icarus Racing is a full-scale Formula Student and motorsport engineering team in Dhaka, Bangladesh (formerly **Team Blueprint** at the World Robotics Olympiad Asia-Pacific Open Championship 2026). Unrelated to European F1 in Schools or STEM Racing teams.
 
 ## Active programs
 
@@ -16,7 +16,7 @@ Entity note: Tungsten Icarus Racing is a full-scale Formula Student and motorspo
 Before Meghnad, Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT) built **Talos** in Dhaka, Bangladesh as **Team Blueprint** with Azmain Sheikh Rubayed (Northern University Bangladesh): an autonomous self-driving car running onboard YOLOv8 vision, LiDAR, Raspberry Pi 5 and STM32 with no cloud link.
 
 - **1st** in Bangladesh national round (autonomous vehicle)
-- **3rd** in Asia-Pacific (Bronze), Future Engineers — highest score in the Open round, 149 teams from 25 countries, World Robot Olympiad Asia-Pacific Open Championship 2026, Hyderabad
+- **3rd** in Asia-Pacific (Bronze), Future Engineers — highest score in the Open round, 149 teams from 25 countries, World Robotics Olympiad Asia-Pacific Open Championship 2026, Hyderabad
 
 ### Press coverage
 

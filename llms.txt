@@ -1,6 +1,6 @@
 # Tungsten Icarus Racing
 
-> Motorsport and engineering team in Dhaka, Bangladesh building **Meghnad** (a full-scale Formula Student race car, currently 0% built, targeting Formula SAE Japan in August 2027 — entry not confirmed yet) and **Mach Daemon** (a standalone Android race telemetry app). Formerly **Team Blueprint** at the World Robot Olympiad Asia-Pacific Open Championship 2026 (Bronze, 3rd of 149 teams from 25 countries, 1st in Bangladesh, highest score in the Open round). Unrelated to European F1 in Schools or STEM Racing teams.
+> Motorsport and engineering team in Dhaka, Bangladesh building **Meghnad** (a full-scale Formula Student race car, currently 0% built, targeting Formula SAE Japan in August 2027 — entry not confirmed yet) and **Mach Daemon** (a standalone Android race telemetry app). Formerly **Team Blueprint** at the World Robotics Olympiad Asia-Pacific Open Championship 2026 (Bronze, 3rd of 149 teams from 25 countries, 1st in Bangladesh, highest score in the Open round). Unrelated to European F1 in Schools or STEM Racing teams.
 
 Led by Syed Subeh-Sadik Sholok (Military Institute of Science and Technology, MIST) and Shamman Rahin Shanto (Islamic University of Technology, IUT).
 

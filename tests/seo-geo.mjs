@@ -237,7 +237,7 @@ const bannedPhrases = [
   'open source.',
   'software and design.',
   'circuits and firmware.',
-  'world robotics olympiad',
+  'world robot olympiad',
   'tk ',
 ];
 const bannedWordRegexes = [/\bgods\b/i, /\bshares\b/i, /\bequity\b/i];
