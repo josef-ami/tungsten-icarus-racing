@@ -125,6 +125,19 @@ const permDenied = await js(`
 `);
 ok('Permission refused switches silently to Move it.', permDenied.mode === 'pointer' && permDenied.prompt === 'Move it.', JSON.stringify(permDenied));
 
+// Mobile #app check: scrolling to view Braking / Take It keeps handoff === 0 (no premature collapse)
+await size(390, 844);
+await go('?mobile-fire', 800);
+await js(`(() => {
+  const app = document.querySelector('#app');
+  const r = app.getBoundingClientRect();
+  // Scroll so the bottom of #app (Braking + Take It) sits comfortably inside the 844px viewport
+  scrollTo({ top: Math.max(0, Math.round(r.bottom + scrollY - innerHeight + 24)), behavior: 'instant' });
+})()`);
+await sleep(300);
+const mobHandoff = await js(`window.__FIRE_SCENE__.getState().handoff`);
+ok('Mobile #app keeps handoff === 0 when viewing Braking & Take It', mobHandoff === 0, String(mobHandoff));
+
 const errs = log.filter(l => l.startsWith('EXC') || (l.startsWith('error') && !l.includes('favicon') && !l.includes('404')));
 ok('No unexpected console errors', errs.length === 0, JSON.stringify(errs));
 done();

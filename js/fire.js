@@ -169,7 +169,7 @@
 
     const styleAxis = (el, heat) => {
       if (!el) return;
-      const op = (0.34 + heat * 0.62) * fadeOut;
+      const op = (0.52 + heat * 0.46) * fadeOut;
       const [r, g, b] = warmColor(0.28 + heat * 0.72, true);
       el.style.opacity = op.toFixed(3);
       el.style.color = heat > 0.08 ? `rgb(${r}, ${g}, ${b})` : '';
@@ -430,9 +430,14 @@
     if (disableMotion) return 0;
     const appBottom = appBottomDoc - scrollY;
     const mapTop = mapTopDoc - scrollY;
-    if (appBottom > vhCached * 0.98) return 0;
-    const dist = (vhCached * 0.98 - appBottom) / Math.max(220, vhCached * 0.72);
-    const mapBoost = mapTop < vhCached * 0.35 ? 1 : 0;
+    // On phones/narrow viewports where #app is non-sticky, delay shrink until #app clears
+    // the lower third so users can read "Braking" and tap "Take It" without it collapsing mid-view.
+    const isNarrow = window.innerWidth <= 960;
+    const triggerFrac = isNarrow ? 0.66 : 0.98;
+    if (appBottom > vhCached * triggerFrac) return 0;
+    const span = isNarrow ? Math.max(180, vhCached * 0.56) : Math.max(220, vhCached * 0.72);
+    const dist = (vhCached * triggerFrac - appBottom) / span;
+    const mapBoost = mapTop < vhCached * (isNarrow ? 0.24 : 0.35) ? 1 : 0;
     return clamp(Math.max(dist, mapBoost), 0, 1);
   };
 
@@ -637,9 +642,12 @@
     if (!taking && !hasPlayed && inView) {
       if (!playStart) playStart = now;
       playProgress = clamp((now - playStart) / (PLAY_SECONDS * 1000), 0, 1);
+      // Reveal optional "Take It" button once ~5s of trace has drawn so mobile users see it before scrolling on
+      if (playProgress >= 0.38 && takeWrap && takeWrap.hidden && !disableMotion) {
+        takeWrap.hidden = false;
+      }
       if (playProgress >= 1) {
         hasPlayed = true;
-        if (takeWrap && !disableMotion) takeWrap.hidden = false;
       } else {
         keepGoing = true;
       }

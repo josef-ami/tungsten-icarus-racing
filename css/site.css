@@ -774,7 +774,7 @@ span[id] {
   height: 114svh;
   min-height: 600px;
   overflow-x: clip;
-  background: linear-gradient(to bottom, #06090f 0%, #030406 24%, #05070c 86%, #05070c 100%);
+  background: linear-gradient(to bottom, #141619 0%, #090b0f 14%, #05070c 86%, #05070c 100%);
 }
 
 .fire-sticky {
@@ -866,8 +866,8 @@ span[id] {
   position: absolute;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: rgba(232, 234, 237, 0.72);
-  opacity: 0.34;
+  color: rgba(232, 234, 237, 0.82);
+  opacity: 0.52;
   pointer-events: none;
   transition: opacity 0.15s linear;
 }
@@ -1405,6 +1405,22 @@ span[id] {
   color: var(--text-soft);
 }
 
+.foot-contact {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.foot-contact a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(232, 234, 237, 0.45);
+}
+
+.foot-contact a:hover {
+  text-decoration-color: var(--text);
+}
+
 .foot-nav {
   display: flex;
   gap: 20px;
@@ -1487,6 +1503,23 @@ span[id] {
   text-underline-offset: 4px;
 }
 
+.back-podium {
+  margin: 22px 0 0;
+  max-width: 560px;
+}
+
+.back-podium-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.back-podium figcaption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--text-dim);
+}
+
 .doorway-wrap {
   position: relative;
   margin: 28px 0 22px;
@@ -1498,14 +1531,39 @@ span[id] {
   height: auto;
 }
 
+.deck-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
 .qa-list .mail {
   display: inline-flex;
-  margin-top: 14px;
+  align-items: center;
   padding: 13px 24px;
   background: var(--orange);
   color: #141619;
   font-weight: 600;
   text-decoration: none;
+}
+
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 18px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(232, 234, 237, 0.34);
+  font-family: var(--body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-copy:hover {
+  border-color: var(--text);
 }
 
 .back-sponsor {
@@ -1542,7 +1600,7 @@ span[id] {
     right: 0;
     top: 50%;
     transform: translate(calc(100% + 6px), -50%);
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     writing-mode: vertical-rl;
     text-orientation: mixed;
   }

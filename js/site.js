@@ -467,6 +467,41 @@
       .catch(() => {});
   }
 
+  // One-tap Copy Email helper on back.html (reliable fallback where mailto: isn't configured)
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    const email = btn.getAttribute('data-copy-email') || '';
+    if (!email) return;
+    const orig = btn.textContent;
+    let resetTimer = 0;
+    btn.addEventListener('click', async () => {
+      let ok = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(email);
+          ok = true;
+        }
+      } catch {}
+      if (!ok) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand('copy');
+          ta.remove();
+        } catch {}
+      }
+      if (ok) {
+        btn.textContent = 'Email Copied';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => { btn.textContent = orig; }, 2600);
+      }
+    });
+  });
+
   async function distance({ clubId, server, key, lastKm }) {
     const slot = 'club-km-' + clubId;
     let old = null;

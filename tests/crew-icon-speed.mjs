@@ -31,7 +31,8 @@ for (const page of ['', 'back.html', 'log.html']) {
     const cta = document.querySelector('.bar .btn-back')?.textContent.trim();
     return svg === 'img/icon.svg' && png === 'img/icon-32.png' && touch === 'img/icon-180.png' && man === 'site.webmanifest' &&
            document.title.includes('Motorsport and engineering') && desc.includes('Motorsport and engineering. Bangladesh.') &&
-           nav === 'Car,Tech,Results,Team,Log' && cta === 'Back the Car';
+           nav === 'Car,Results,Tech,Team,Log' && cta === 'Back the Car' &&
+           !!document.querySelector('.foot-contact a[href^="mailto:"]');
   })()`));
   ok(`${label} has no trailing full stop on buttons`, await js(`(() => {
     const btns = [...document.querySelectorAll('button, .btn-back, .btn-app, .qa-list .mail')].map(b => b.textContent.trim());
@@ -57,7 +58,7 @@ ok('Track Record (#results) has prominent 825px podium + track-run + robot loade
 })()`));
 ok('section order, legacy anchors (#app, #fly, #crew), Android icons & attribution', await js(`(() => {
   const t = document.body.textContent;
-  const order = ['#car', '.dawn', '#tech', '#app', '#fly', '#results', '#team', '#log', '#sponsor', '.horizon']
+  const order = ['#car', '.dawn', '#results', '#tech', '#app', '#fly', '#team', '#log', '#sponsor', '.horizon']
     .map(sel => {
       const el = document.querySelector(sel);
       return el ? Math.round(el.getBoundingClientRect().top + scrollY) : -1;
@@ -77,8 +78,9 @@ ok('section order, legacy anchors (#app, #fly, #crew), Android icons & attributi
          !t.includes('Software and design.') &&
          !t.includes('Circuits and firmware.') &&
          !t.includes('Open source.') &&
+         !t.includes('World Robotics Olympiad') &&
          t.includes('Motorsport and engineering. Bangladesh.') &&
-         t.includes('World Robotics Olympiad APAC 2026') &&
+         t.includes('World Robot Olympiad APAC 2026') &&
          t.includes('Not Meghnad.') &&
          t.includes('Android is a trademark of Google LLC.') &&
          t.includes('Creative Commons 3.0 Attribution License');
