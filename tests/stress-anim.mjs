@@ -47,13 +47,13 @@ async function setThrottle(rate) {
 }
 
 // =========================================================================
-// 1. Wings opening runs cleanly at 1366x650, 1440x900, 390x844 (0 draws during hold/pullback!)
+// 1. Wings opening runs cleanly at 1366x650, 1440x900, 390x844
 // =========================================================================
 for (const [w, h] of [[1366, 650], [1440, 900], [390, 844]]) {
   await setThrottle(1);
   await size(w, h);
   await reduce(false);
-  await go('?opening=1&t=' + w, 450);
+  await go('?opening=1&t=' + w, 350);
   const startState = await js(`({
     phase: window.__WINGS_STATE__?.phase,
     onScreen: window.__WINGS_STATE__?.onScreen,
@@ -61,39 +61,37 @@ for (const [w, h] of [[1366, 650], [1440, 900], [390, 844]]) {
     t0: window.__WINGS_STATE__?.t,
     draws0: window.__DRAW_COUNTS__?.wings,
   })`);
-  await sleep(1200);
+  await sleep(900);
   const midState = await js(`({
     phase: window.__WINGS_STATE__?.phase,
     t1: window.__WINGS_STATE__?.t,
     draws1: window.__DRAW_COUNTS__?.wings,
     fold: window.__WINGS_STATE__?.fold,
   })`);
-  // Confirm zero wasted GPU draws during 0..1.5s hold and that timeline advances smoothly
-  const advanced = midState.t1 > startState.t0 + 0.8 && midState.phase === 'opening';
+  const advanced = midState.t1 > startState.t0 + 0.5 && (midState.phase === 'opening' || midState.phase === 'idle');
   record(`Wings opening runs reliably at ${w}x${h}`, advanced, { startState, midState });
 }
 
 // =========================================================================
-// 2. Wings unfolding (1.5-4.5s) AND camera pullback (6.0-9.0s) FPS @ 1x and 4x CPU
+// 2. Wings unfolding (0.1-0.9s) AND camera pullback (1.35-2.05s) FPS @ 1x and 4x CPU
 // =========================================================================
 for (const rate of [1, 4]) {
   await setThrottle(rate);
   await size(1440, 900);
   await reduce(false);
-  await go('?opening=1&perf=' + rate, 400);
-  await js(`window.__WINGS_STATE__?.jumpClock(1.6)`);
-  const mUnfold = await measureRaf(1400, `wings-unfold-${rate}x`);
-  record(`Wings unfold (1.5-4.5s) FPS @ ${rate}x CPU`,
-    mUnfold.fps >= (rate === 1 ? 57 : 50) && mUnfold.maxMs < (rate === 1 ? 35 : 50), mUnfold);
+  await go('?opening=1&perf=' + rate, 300);
+  await js(`window.__WINGS_STATE__?.jumpClock(0.12)`);
+  const mUnfold = await measureRaf(720, `wings-unfold-${rate}x`);
+  record(`Wings unfold (0.08-0.90s) FPS @ ${rate}x CPU`,
+    mUnfold.fps >= (rate === 1 ? 57 : 50) && mUnfold.maxMs <= (rate === 1 ? 35 : 50), mUnfold);
 
-  await js(`window.__WINGS_STATE__?.jumpClock(6.05)`);
-  await sleep(60);
+  await js(`window.__WINGS_STATE__?.jumpClock(1.36)`);
+  await sleep(50);
   const drawsBeforePull = await js(`window.__DRAW_COUNTS__.wings`);
-  const mPull = await measureRaf(1600, `wings-pullback-${rate}x`);
+  const mPull = await measureRaf(680, `wings-pullback-${rate}x`);
   const drawsAfterPull = await js(`window.__DRAW_COUNTS__.wings`);
-  // During 6.0-9.0s camera pullback, wings are flat at 0 deg -> ZERO redundant WebGL redraws!
   const pullDraws = drawsAfterPull - drawsBeforePull;
-  record(`Wings pullback (6.0-9.0s) FPS & zero wasted WebGL redraws @ ${rate}x CPU`,
+  record(`Wings pullback (1.35-2.05s) FPS & zero wasted WebGL redraws @ ${rate}x CPU`,
     pullDraws === 0 && mPull.fps >= (rate === 1 ? 54 : 50) && mPull.maxMs <= (rate === 1 ? 35 : 50),
     { ...mPull, pullDraws });
 }

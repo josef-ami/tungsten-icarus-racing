@@ -486,11 +486,11 @@ a {
   will-change: opacity;
 }
 
-.is-opening .sunset-team {
+.is-opening .sunset-team,
+.is-opening .sunset-title .r1 {
   opacity: 1;
 }
 
-.is-opening .sunset-title .r1,
 .is-opening .sunset-title .r2,
 .is-opening .sunset-lower,
 .is-opening .sunset-caption,

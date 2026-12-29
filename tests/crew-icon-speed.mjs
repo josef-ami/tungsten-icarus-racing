@@ -107,14 +107,14 @@ ok('verified WRO press links open safely in new tab & no forbidden words on publ
          !t.includes('tk ') && !t.includes('shares') && !t.includes('equity');
 })()`));
 
-// 4. 9-second Icarus opening beats, accidental-scroll immunity, and Skip button
+// 4. Research-backed 2.2-second Icarus opening beats, accidental-scroll immunity, and Skip button
 await reduce(false);
-await go('?opening=1', 900);
+await go('?opening=1', 500);
 const openCheck = await js(`(async () => {
   const w = window.__WINGS_STATE__;
   // Tiny accidental wheel tick (deltaY = 20) must NOT abort the opening
   window.dispatchEvent(new WheelEvent('wheel', { deltaY: 20 }));
-  await new Promise(r => setTimeout(r, 120));
+  await new Promise(r => setTimeout(r, 80));
   const stillOpeningAfterTinyWheel = w.phase === 'opening';
 
   const snap = t => {
@@ -131,19 +131,19 @@ const openCheck = await js(`(async () => {
       skipVisible: getComputedStyle(document.querySelector('#opening-skip')).display !== 'none' && op('#opening-skip') > 0.5,
     };
   };
-  const s1 = snap(1.0);
-  const s4 = snap(4.0);
-  const s6 = snap(6.0);
-  const s9 = snap(9.0);
-  return { duration: w.duration, stillOpeningAfterTinyWheel, s1, s4, s6, s9 };
+  const s0 = snap(0.05);
+  const s1 = snap(0.90);
+  const s2 = snap(1.20);
+  const s3 = snap(2.20);
+  return { duration: w.duration, stillOpeningAfterTinyWheel, s0, s1, s2, s3 };
 })()`);
-ok('9s opening beats (1s still+team, 4s Icarus+unfolding, 6s hold, 9s settled) & tiny wheel ignored',
-  openCheck.duration === 9 &&
+ok('2.2s opening beats (0.05s folded+Icarus, 0.9s unfolded, 1.2s hold, 2.2s settled) & tiny wheel ignored',
+  openCheck.duration === 2.2 &&
   openCheck.stillOpeningAfterTinyWheel &&
-  openCheck.s1.teamOp === 1 && openCheck.s1.r1Op === 0 && openCheck.s1.fold === 1 && openCheck.s1.skipVisible &&
-  openCheck.s4.r1Op === 1 && openCheck.s4.fold < 0.25 && openCheck.s4.r2Op === 0 &&
-  openCheck.s6.r1Op === 1 && openCheck.s6.fold === 0 && openCheck.s6.r2Op === 0 &&
-  !openCheck.s9.isOpening && openCheck.s9.r2Op === 1 && openCheck.s9.lowerOp === 1 && !openCheck.s9.skipVisible,
+  openCheck.s0.teamOp === 1 && openCheck.s0.r1Op === 1 && openCheck.s0.fold === 1 && openCheck.s0.r2Op === 0 && openCheck.s0.skipVisible &&
+  openCheck.s1.r1Op === 1 && openCheck.s1.fold === 0 && openCheck.s1.r2Op === 0 &&
+  openCheck.s2.r1Op === 1 && openCheck.s2.fold === 0 && openCheck.s2.r2Op === 0 &&
+  !openCheck.s3.isOpening && openCheck.s3.r2Op === 1 && openCheck.s3.lowerOp === 1 && !openCheck.s3.skipVisible,
   JSON.stringify(openCheck)
 );
 

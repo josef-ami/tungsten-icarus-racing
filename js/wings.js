@@ -25,7 +25,7 @@
     t: 0,
     onScreen: true,
     rafActive: false,
-    duration: 9.0,
+    duration: 2.2,
   });
 
   if (reducedMotion) {
@@ -307,23 +307,25 @@
   const scrimEl = document.querySelector('.sunset-scrim');
   const skipBtn = document.querySelector('#opening-skip');
 
-  // 9-second multi-beat opening timeline:
-  //   0.0 - 1.5 s : still close-up on folded shadow; team line + Skip button readable
-  //   1.5 - 4.5 s : "Round 1: Icarus" fades in while wings open slowly
-  //   4.5 - 6.0 s : hold (nothing new appears)
-  //   6.0 - 9.0 s : camera pulls back, "Round 2: Meghnad" arrives, then rest of copy + menu
-  const OPENING_DURATION = 9.0;
-  const FINISH_DURATION = 0.8;
+  // Research-backed 2.2-second opening timeline (Rayner word fixation ~200-250ms,
+  // Potter/Fei-Fei visual consolidation ~300-500ms, NN/g crisp transition):
+  //   0.00 - 0.08 s : folded shadow on tarmac; team line + "Round 1: Icarus" visible immediately
+  //   0.08 - 0.90 s : wings unfold smoothly (tips lag 0.10s behind roots)
+  //   0.90 - 1.35 s : 450ms consolidation hold so "Icarus" + winged-man silhouette lock in
+  //   1.35 - 2.05 s : camera pulls back, "Round 2: Meghnad" arrives
+  //   1.85 - 2.20 s : lower copy, Back the Car, and top bar arrive; settled at 2.20 s
+  const OPENING_DURATION = 2.2;
+  const FINISH_DURATION = 0.35;
 
-  const openingCameraProgress = t => easeInOutCubic((t - 6.0) / 2.35);
+  const openingCameraProgress = t => easeInOutCubic((t - 1.35) / 0.70);
 
   const openingOpacities = t => ({
-    r1: easeOutCubic((t - 1.5) / 0.7),
-    r2: easeOutCubic((t - 6.45) / 1.0),
-    rest: easeOutCubic((t - 7.55) / 1.25),
-    bar: easeOutCubic((t - 7.75) / 1.1),
-    scrim: 0.82 + 0.18 * easeOutCubic((t - 6.0) / 1.8),
-    skip: 1 - easeOutCubic((t - 7.8) / 0.75),
+    r1: 1,
+    r2: easeOutCubic((t - 1.50) / 0.40),
+    rest: easeOutCubic((t - 1.85) / 0.35),
+    bar: easeOutCubic((t - 1.90) / 0.30),
+    scrim: 0.82 + 0.18 * easeOutCubic((t - 1.35) / 0.55),
+    skip: 1 - easeOutCubic((t - 1.75) / 0.30),
   });
 
   // Dirty-check DOM opacity writes so static holds do ZERO style mutations
@@ -407,8 +409,8 @@
   };
 
   const openingAngles = t => {
-    const pRoot = easeInOutCubic((t - 1.5) / 2.68);
-    const pTip = easeInOutCubic((t - 1.82) / 2.68);
+    const pRoot = easeInOutCubic((t - 0.08) / 0.70);
+    const pTip = easeInOutCubic((t - 0.18) / 0.72);
     const rootFold = (1 - pRoot) * FOLD_DEG;
     const tipFold = (1 - pTip) * FOLD_TIP_DEG;
     return { lr: rootFold, lt: tipFold, rr: -rootFold, rt: -tipFold };
