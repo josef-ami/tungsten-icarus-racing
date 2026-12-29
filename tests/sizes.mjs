@@ -26,17 +26,17 @@ for (const [w, h] of viewports) {
       await js('scrollTo({ top: 0, behavior: "instant" })');
       await sleep(150);
       await shot(`home-${w}x${h}`);
-      // Capture key scenes on desktop 1440 & phone 390, plus #crew at EVERY viewport
-      if (w === 1440 || w === 390) {
-        for (const sel of ['#night', '#car', '.dawn', '#sponsor', '#app', '#fly', '#crew', '#log', '.horizon']) {
+      // Capture every section at 390, 768, and 1440
+      if (w === 1440 || w === 768 || w === 390) {
+        for (const sel of ['#car', '.dawn', '#app', '#fly', '#team', '#log', '#sponsor', '.horizon']) {
           await js(`document.querySelector('${sel}')?.scrollIntoView({ behavior: 'instant' })`);
           await sleep(sel === '.dawn' || sel === '.horizon' ? 500 : 280);
           await shot(`s-${w}-${sel.replace(/[#\.]/g, '')}`);
         }
       } else {
-        await js(`document.querySelector('#crew')?.scrollIntoView({ behavior: 'instant' })`);
+        await js(`document.querySelector('#team')?.scrollIntoView({ behavior: 'instant' })`);
         await sleep(350);
-        await shot(`s-${w}-crew`);
+        await shot(`s-${w}-team`);
       }
     } else if (w === 1440 || w === 390) {
       await js('scrollTo({ top: 0, behavior: "instant" })');

@@ -25,14 +25,18 @@
   const partItems = [...section.querySelectorAll('.film-part')];
   const heroHeading = section.querySelector('.film-start');
 
+  // Ranges match baked part-highlight transitions in car.mp4:
+  //   0.000..0.085 : "The real design." (normal full-car light, no highlight)
+  //   0.085..0.855 : Frame, Suspension, Steering, Seat, Engine, Wheels (highlighted in gold)
+  //   0.855..1.000 : Wings (normal full-car light, matches Scene 4 handoff exactly)
   const PART_RANGES = [
-    [0.00, 0.21], // Frame
-    [0.21, 0.36], // Suspension
-    [0.36, 0.49], // Steering
-    [0.49, 0.61], // Seat
-    [0.61, 0.74], // Engine
-    [0.74, 0.87], // Wheels
-    [0.87, 1.01], // Wings (final frame matches Scene 4 exactly)
+    [0.085, 0.225], // 0: Frame
+    [0.225, 0.370], // 1: Suspension
+    [0.370, 0.455], // 2: Steering
+    [0.455, 0.560], // 3: Seat
+    [0.560, 0.700], // 4: Engine
+    [0.700, 0.855], // 5: Wheels
+    [0.855, 1.010], // 6: Wings (final frame matches Scene 4 exactly)
   ];
 
   const STILL_COUNTS = { wide: 359, tall: 239 };
@@ -43,7 +47,7 @@
     currentFrame: 0,
     targetFrame: 0,
     progress: 0,
-    activeClip: 0,
+    activeClip: -1,
     ready: false,
     started: false,
     cachedFrames: 0,
@@ -54,10 +58,11 @@
   const drawCounts = (window.__DRAW_COUNTS__ = window.__DRAW_COUNTS__ || {});
   drawCounts.film = drawCounts.film || 0;
 
-  const stillUrl = (kind, idx) => `img/film/${kind}/s${idx}.webp`;
+  const stillUrl = (kind, idx) => (idx < 0 ? `img/film/${kind}/s-start.webp` : `img/film/${kind}/s${idx}.webp`);
   const filmUrl = kind => `img/film/${kind}/car.mp4`;
 
   const partIndexFor = p => {
+    if (p < PART_RANGES[0][0]) return -1;
     for (let i = 0; i < PART_RANGES.length; i++) {
       if (p >= PART_RANGES[i][0] && p < PART_RANGES[i][1]) return i;
     }
@@ -66,8 +71,8 @@
 
   let lastPartKey = -99;
   const updateCaptions = (p, activeIdx) => {
-    const showStart = p < 0.085;
-    const key = (showStart ? 100 : 0) + activeIdx;
+    const showStart = activeIdx < 0;
+    const key = activeIdx;
     if (key === lastPartKey) return;
     lastPartKey = key;
     state.activeClip = activeIdx;
@@ -560,7 +565,7 @@
         lastTickMs = 0;
         window.__SCROLL_HUB__?.wake();
       }
-    }, { rootMargin: '120% 0px' });
+    }, { rootMargin: '12% 0px' });
     viewObs.observe(section);
   } else {
     onScreen = true;

@@ -173,6 +173,36 @@ a {
   flex-shrink: 0;
 }
 
+.btn-app {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 20px;
+  background: #1b1f25;
+  color: var(--text);
+  border: 1px solid rgba(232, 234, 237, 0.34);
+  font-family: var(--body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-app:hover {
+  background: #232830;
+  border-color: rgba(232, 234, 237, 0.72);
+  color: #fff;
+}
+
+.android-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
 .link-quiet {
   font-size: 0.975rem;
   font-weight: 500;
@@ -315,6 +345,20 @@ a {
   pointer-events: auto;
 }
 
+.sunset-head {
+  max-width: 44rem;
+}
+
+.sunset-team {
+  margin: 0 0 0.65em;
+  font-family: var(--body);
+  font-size: clamp(0.95rem, 1.25vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+  text-shadow: 0 1px 10px rgba(8, 12, 18, 0.78);
+}
+
 .sunset-title {
   margin: 0;
   font-family: var(--display);
@@ -380,71 +424,65 @@ a {
   pointer-events: none;
 }
 
+.opening-skip {
+  display: none;
+  position: absolute;
+  right: var(--pad-x);
+  bottom: clamp(18px, 3svh, 28px);
+  z-index: 14;
+  padding: 7px 14px;
+  background: rgba(16, 18, 22, 0.76);
+  color: var(--text);
+  border: 1px solid rgba(232, 234, 237, 0.36);
+  font-family: var(--body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.opening-skip:hover {
+  border-color: var(--text);
+  background: rgba(16, 18, 22, 0.92);
+}
+
+.is-opening .opening-skip {
+  display: inline-flex;
+  align-items: center;
+}
+
+.is-opening .sunset-team {
+  opacity: 1;
+}
+
+.is-opening .sunset-title .r1,
 .is-opening .sunset-title .r2,
 .is-opening .sunset-lower,
 .is-opening .sunset-caption,
 .is-opening .bar {
   opacity: 0;
+  transition: none;
 }
 
 .is-opening .sunset-scrim {
-  opacity: 0.72;
-  background: radial-gradient(ellipse 68% 36% at 22% 16%, rgba(12, 14, 18, 0.78) 0%, rgba(12, 14, 18, 0) 100%);
+  opacity: 0.82;
+  transition: none;
+  background: radial-gradient(ellipse 74% 42% at 24% 16%, rgba(12, 14, 18, 0.82) 0%, rgba(12, 14, 18, 0) 100%);
 }
 
-.is-opening .sunset-title .r1 { opacity: 1; }
-
-.sunset-title .r2,
-.sunset-lower,
-.sunset-caption,
-.bar {
-  transition: opacity 0.65s ease;
-}
-
-/* ===========================
-   Scene 2: Night falls
-   =========================== */
-.night {
-  position: relative;
-  min-height: 98svh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 120px var(--pad-x);
-  background: #050608;
-  overflow: hidden;
+/* Short sunset-to-dark fade into The Car */
+.sunset-fade {
+  height: clamp(72px, 14svh, 150px);
+  background: linear-gradient(to bottom, #101216 0%, #030406 100%);
 }
 
 section[id],
-div[id] {
+div[id],
+span[id] {
   scroll-margin-top: 76px;
 }
 
 #car {
   scroll-margin-top: 0;
-}
-
-.night-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, #101216 0%, #050608 42%, #050608 100%);
-  opacity: 1;
-  pointer-events: none;
-}
-
-.night-line {
-  position: relative;
-  z-index: 2;
-  margin: 0;
-  max-width: 28ch;
-  text-wrap: balance;
-  text-align: center;
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: clamp(2.1rem, 5.2vw, 4.75rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: var(--text);
 }
 
 /* ===========================
@@ -540,6 +578,9 @@ div[id] {
 }
 
 .film-part h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
   margin: 0 0 0.18em;
   font-family: var(--display);
   font-weight: 600;
@@ -547,6 +588,14 @@ div[id] {
   line-height: 0.96;
   letter-spacing: -0.02em;
   color: var(--text);
+}
+
+.film-part[data-highlight="true"] h3::before {
+  content: "";
+  width: 0.14em;
+  height: 0.72em;
+  background: var(--gold);
+  flex-shrink: 0;
 }
 
 .film-part.is-built h3 {
@@ -714,14 +763,18 @@ div[id] {
 }
 
 /* ===========================
-   Scene 6A: The fire (Mach Daemon Envelope)
+   Section 3: The Tech (Mach Daemon + Club)
    =========================== */
+.tech-wrap {
+  background: #030406;
+}
+
 .fire {
   position: relative;
   height: 114svh;
   min-height: 600px;
   overflow-x: clip;
-  background: linear-gradient(to bottom, #141619 0%, #090b0e 14%, #05070c 84%, #05070c 100%);
+  background: linear-gradient(to bottom, #06090f 0%, #030406 24%, #05070c 86%, #05070c 100%);
 }
 
 .fire-sticky {
@@ -736,40 +789,43 @@ div[id] {
 }
 
 .fire-copy {
-  max-width: 36rem;
+  max-width: 42rem;
 }
 
 .fire-copy h2 {
-  margin: 0 0 0.45em;
+  margin: 0 0 0.42em;
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(2rem, 3.9vw, 3.6rem);
+  font-size: clamp(2rem, 3.55vw, 3.3rem);
   line-height: 1.04;
   letter-spacing: -0.02em;
 }
 
 .fire-lead {
   margin: 0 0 0.7em;
-  font-size: clamp(1rem, 1.28vw, 1.125rem);
+  font-size: clamp(1rem, 1.28vw, 1.15rem);
   line-height: 1.5;
   color: var(--text-soft);
 }
 
 .fire-extra {
-  margin: 0 0 0.75em;
+  margin: 0 0 1em;
   font-size: 0.975rem;
   color: var(--text);
+}
+
+.fire-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px 20px;
+  flex-wrap: wrap;
+  margin: 0 0 0.95em;
 }
 
 .fire-android {
-  margin: 0 0 0.75em;
-  font-size: 0.975rem;
-  color: var(--text);
-}
-
-.fire-android .link-quiet {
-  margin-left: 0.35em;
-  white-space: nowrap;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-dim);
 }
 
 .fire-limits {
@@ -950,22 +1006,9 @@ div[id] {
 }
 
 .fly-join {
-  margin: 0 0 0.35em;
+  margin: 0 0 0.4em;
   font-size: 1.0625rem;
   color: var(--text);
-}
-
-.fly-join .mail {
-  display: inline-block;
-  padding: 11px 22px;
-  background: var(--text);
-  color: #141619;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.fly-join .mail:hover {
-  background: #fff;
 }
 
 .fly-privacy {
@@ -996,11 +1039,21 @@ div[id] {
 }
 
 /* ===========================
-   Scene 7: Crew
+   Section 4: The Team
    =========================== */
 .crew {
+  position: relative;
   background: var(--bg);
   padding: clamp(56px, 7vw, 96px) var(--pad-x);
+}
+
+.anchor-alias {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
 }
 
 .crew-inner {
@@ -1009,7 +1062,7 @@ div[id] {
 }
 
 .crew-head {
-  margin: 0 0 clamp(28px, 4vw, 48px);
+  margin: 0 0 clamp(24px, 3.5vw, 40px);
   max-width: 58rem;
 }
 
@@ -1028,21 +1081,30 @@ div[id] {
   color: var(--text-soft);
 }
 
-.crew-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 600px));
-  gap: clamp(28px, 4vw, 56px);
-  align-items: start;
+.crew-hero {
+  margin: 0 0 clamp(32px, 4.5vw, 52px);
+  max-width: 920px;
 }
 
-.crew-photo {
+.crew-hero-img {
   width: 100%;
-  max-width: 600px;
+  max-width: 920px;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 22%;
-  margin: 0 0 18px;
+  display: block;
+}
+
+.crew-hero figcaption {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  color: var(--text-dim);
+}
+
+.crew-pair-text {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+  max-width: 56rem;
 }
 
 .person h3,
@@ -1083,19 +1145,8 @@ div[id] {
   gap: 6px 32px;
 }
 
-.crew-together {
-  margin: clamp(36px, 5vw, 60px) auto 0;
-  max-width: 440px;
-}
-
-.crew-together img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
 .crew-proof {
-  margin-top: clamp(44px, 6vw, 72px);
+  margin-top: clamp(40px, 5.5vw, 64px);
   padding-top: clamp(28px, 4vw, 44px);
   border-top: 1px solid rgba(232, 234, 237, 0.12);
   display: grid;
@@ -1478,6 +1529,8 @@ div[id] {
     padding: 76px 20px 44px;
   }
 
+  .sunset-team { font-size: 0.9375rem; margin-bottom: 0.5em; }
+
   .sunset-title {
     font-size: clamp(2.15rem, 9.6vw, 3.1rem);
     line-height: 1.03;
@@ -1490,6 +1543,7 @@ div[id] {
   .sunset-actions { gap: 18px; }
   .sunset-actions .btn-back { padding: 11px 20px; font-size: 0.9375rem; }
   .sunset-caption { right: 20px; bottom: 14px; font-size: 0.75rem; }
+  .opening-skip { right: 20px; bottom: 18px; }
 
   .film {
     height: 380svh;
@@ -1510,14 +1564,10 @@ div[id] {
     gap: 24px;
   }
 
-  .crew-pair,
+  .crew-pair-text,
   .crew-proof {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-
-  .crew-together {
-    max-width: 320px;
   }
 
   .crew-list-both {
@@ -1544,15 +1594,18 @@ div[id] {
     transform: none !important;
     transition: none !important;
   }
+  .sunset-team,
+  .sunset-title .r1,
   .sunset-title .r2,
   .sunset-lower,
   .sunset-caption,
   .sunset-scrim,
-  .bar,
-  .night-shade,
-  .night-line {
+  .bar {
     opacity: 1 !important;
     transition: none !important;
+  }
+  .opening-skip {
+    display: none !important;
   }
   .film-start,
   .film-part,

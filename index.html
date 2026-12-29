@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tungsten Icarus Racing</title>
-<meta name="description" content="Two students in Bangladesh are building Meghnad, a Formula Student race car. Designed. 0% built.">
+<title>Tungsten Icarus Racing — Formula Student race team, Bangladesh</title>
+<meta name="description" content="Formula Student race team. Bangladesh. Two students building Meghnad, a race car designed and 0% built, and the tools to race it.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tungsten Icarus Racing">
-<meta property="og:description" content="Two students in Bangladesh are building Meghnad, a Formula Student race car. Designed. 0% built.">
+<meta property="og:title" content="Tungsten Icarus Racing — Formula Student race team, Bangladesh">
+<meta property="og:description" content="Formula Student race team. Bangladesh. Two students building Meghnad, a race car designed and 0% built, and the tools to race it.">
 <meta property="og:image" content="https://josef-ami.github.io/tungsten-icarus-racing/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to Content</a>
 
 <header class="bar">
   <a class="brand" href="./" aria-label="Tungsten Icarus Racing">
@@ -31,15 +31,15 @@
   </a>
   <nav aria-label="Main">
     <a href="#car">Car</a>
-    <a href="#app">The app</a>
-    <a href="#crew">Crew</a>
+    <a href="#tech">Tech</a>
+    <a href="#team">Team</a>
     <a href="#log">Log</a>
   </nav>
-  <a class="btn-back" href="back.html">Back the car</a>
+  <a class="btn-back" href="back.html">Back the Car</a>
 </header>
 
 <main id="main">
-  <!-- Scene 1: Sunset -->
+  <!-- 1. Hero: Sunset -->
   <section class="sunset" aria-label="Meghnad concept at sunset">
     <div class="sunset-frame">
       <picture class="sunset-pic">
@@ -55,31 +55,32 @@
     <div class="sunset-scrim" aria-hidden="true"></div>
 
     <div class="sunset-copy">
-      <h1 class="sunset-title">
-        <span class="r1">Round 1: Icarus</span>
-        <span class="r2">Round 2: Meghnad</span>
-      </h1>
+      <div class="sunset-head">
+        <p class="sunset-team">Formula Student race team. Bangladesh.</p>
+        <h1 class="sunset-title">
+          <span class="r1">Round 1: Icarus</span>
+          <span class="r2">Round 2: Meghnad</span>
+        </h1>
+      </div>
 
       <div class="sunset-lower">
         <p class="sunset-lead">Two students in Bangladesh are building this race car. Designed. <span data-percent>0%</span> built.</p>
         <p class="sunset-prev">Their last vehicle drove itself. 1st in Bangladesh, 3rd in Asia-Pacific.</p>
         <div class="sunset-actions">
-          <a class="btn-back" href="back.html">Back the car</a>
-          <a class="link-quiet" href="#app">The app</a>
+          <a class="btn-back" href="back.html">Back the Car</a>
+          <a class="link-quiet" href="#tech">The Tech</a>
         </div>
       </div>
 
       <p class="sunset-caption">Concept picture</p>
+      <button class="opening-skip" id="opening-skip" type="button">Skip</button>
     </div>
   </section>
 
-  <!-- Scene 2: Night falls -->
-  <section class="night" id="night" aria-label="Night falls">
-    <div class="night-shade" id="night-shade" aria-hidden="true"></div>
-    <p class="night-line">Then we shall fight in the shade.</p>
-  </section>
+  <!-- Short sunset-to-dark fade into The Car -->
+  <div class="sunset-fade" aria-hidden="true"></div>
 
-  <!-- Scene 3: In the dark (silent per-part videos rendered from the team's own 3D files) -->
+  <!-- 2. The Car: design film (baked part highlights) + live build progress -->
   <section class="film" id="car" aria-label="The real design">
     <div class="film-sticky">
       <picture class="film-fallback-pic">
@@ -93,27 +94,27 @@
       <div class="film-overlay">
         <h2 class="film-start is-on">The real design.</h2>
         <div class="film-parts">
-          <div class="film-part" data-part="frame">
+          <div class="film-part" data-part="frame" data-highlight="true">
             <h3>Frame</h3>
             <p data-part-line>69 steel tubes. Not cut yet.</p>
           </div>
-          <div class="film-part" data-part="suspension">
+          <div class="film-part" data-part="suspension" data-highlight="true">
             <h3>Suspension</h3>
             <p data-part-line>Wishbones at all four corners. Not cut yet.</p>
           </div>
-          <div class="film-part" data-part="steering">
+          <div class="film-part" data-part="steering" data-highlight="true">
             <h3>Steering</h3>
             <p data-part-line>Drawn. Not built yet.</p>
           </div>
-          <div class="film-part" data-part="seat">
+          <div class="film-part" data-part="seat" data-highlight="true">
             <h3>Seat</h3>
             <p data-part-line>Drawn. Not built yet.</p>
           </div>
-          <div class="film-part" data-part="engine">
+          <div class="film-part" data-part="engine" data-highlight="true">
             <h3>Engine</h3>
             <p data-part-line>Not chosen yet.</p>
           </div>
-          <div class="film-part" data-part="wheels">
+          <div class="film-part" data-part="wheels" data-highlight="true">
             <h3>Wheels</h3>
             <p data-part-line>Four 10 inch rims. Not bought yet.</p>
           </div>
@@ -125,10 +126,8 @@
         <p class="film-caption">Rendered from our own 3D files.</p>
       </div>
     </div>
-    <div class="film-track" aria-hidden="true"></div>
   </section>
 
-  <!-- Scene 4: First light (live linear-light sunrise driven strictly by data/parts.json) -->
   <section class="dawn" aria-label="Build progress">
     <picture class="dawn-fallback-pic">
       <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="img/dawn/tall/fallback-0.webp" width="720" height="800">
@@ -141,102 +140,89 @@
     </div>
   </section>
 
-  <!-- Scene 5: Your name on it -->
-  <section class="sponsor" id="sponsor" data-sponsor aria-label="Your name on the car">
-    <div class="sponsor-media">
-      <picture>
-        <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="img/pages/garage-phone.webp" width="840" height="472">
-        <img class="sponsor-fallback" src="img/pages/garage.webp" alt="Dark garage concept showing the blank side panel of the race car" width="1952" height="1098" loading="lazy">
-      </picture>
-      <canvas class="sponsor-canvas" role="img" aria-label="Preview of your company name on the race car side panel. Preview. Not a sponsor."></canvas>
-      <p class="media-caption">Concept picture</p>
-    </div>
-    <div class="sponsor-copy">
-      <h2>Your name on the car.</h2>
-      <p class="sponsor-places">12 places open.</p>
-      <label class="sr-only" for="sponsor-name-home">Your company or name</label>
-      <div class="sponsor-controls">
-        <input class="sponsor-input" id="sponsor-name-home" type="text" maxlength="24" placeholder="Type a name" autocomplete="off" spellcheck="false">
-        <a class="btn-back" data-sponsor-link href="back.html">Back the car</a>
-      </div>
-      <div class="sponsor-meta">
-        <button class="link-quiet btn-plain" type="button" data-sponsor-save>Save picture</button>
-        <span class="sponsor-note">Not sent or stored.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Scene 6A: The fire (Mach Daemon Envelope) -->
-  <section class="fire" id="app" aria-label="Mach Daemon">
-    <div class="fire-sticky">
-      <div class="fire-copy">
-        <h2>Racing teams keep this to themselves.<br>We don't.</h2>
-        <p class="fire-lead">Mach Daemon is the app we're building. It records how hard you brake, corner and accelerate, on any bike or car, with only your phone.</p>
-        <p class="fire-extra">Free. We'll use it on Meghnad too.</p>
-        <p class="fire-android">An early version is out now, for Android. <a class="link-quiet" href="https://josef-ami.github.io/mach-daemon-web/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80" target="_blank" rel="noopener noreferrer">Get the app</a></p>
-        <p class="fire-limits">For the track and the road. The limits still apply.</p>
-      </div>
-
-      <div class="fire-stage">
-        <div class="fire-plot">
-          <span class="fire-axis fire-axis-top" data-axis="acc">Accelerating</span>
-          <span class="fire-axis fire-axis-right" data-axis="cor">Cornering</span>
-          <span class="fire-axis fire-axis-bottom" data-axis="brk">Braking</span>
-          <img class="fire-fallback" src="img/fire-still.svg" alt="Example braking, cornering and accelerating trace from Mach Daemon" width="420" height="420" loading="lazy">
-          <canvas class="fire-canvas" aria-hidden="true"></canvas>
-        </div>
-        <div class="fire-meta">
-          <span class="fire-label">Example</span>
-          <div class="fire-take" id="fire-take" hidden>
-            <button class="fire-btn" type="button" id="fire-take-btn">Take it.</button>
+  <!-- 3. The Tech: race data tools (Mach Daemon) + club and road to Japan -->
+  <div class="tech-wrap" id="tech">
+    <section class="fire" id="app" aria-label="The Tech and Mach Daemon">
+      <div class="fire-sticky">
+        <div class="fire-copy">
+          <h2>We're building the car.<br>And the tools to race it.</h2>
+          <p class="fire-lead">Race teams record braking, cornering and acceleration on every lap. Mach Daemon puts that same race data on your phone, on any bike or car.</p>
+          <p class="fire-extra">Free. We'll use it on Meghnad too.</p>
+          <div class="fire-actions">
+            <a class="btn-app" href="https://josef-ami.github.io/mach-daemon-web/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80" target="_blank" rel="noopener noreferrer"><img class="android-icon" src="img/android.svg" alt="" width="20" height="20" aria-hidden="true">Get the App</a>
+            <p class="fire-android">An early version is out now, for Android.</p>
           </div>
-          <span class="fire-safety" id="fire-safety">Not while riding.</span>
+          <p class="fire-limits">For the track and the road. The limits still apply.</p>
         </div>
-        <p class="fire-prompt" id="fire-prompt" aria-live="polite"></p>
+
+        <div class="fire-stage">
+          <div class="fire-plot">
+            <span class="fire-axis fire-axis-top" data-axis="acc">Accelerating</span>
+            <span class="fire-axis fire-axis-right" data-axis="cor">Cornering</span>
+            <span class="fire-axis fire-axis-bottom" data-axis="brk">Braking</span>
+            <img class="fire-fallback" src="img/fire-still.svg" alt="Example braking, cornering and accelerating race data trace from Mach Daemon" width="420" height="420" loading="lazy">
+            <canvas class="fire-canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="fire-meta">
+            <span class="fire-label">Example</span>
+            <div class="fire-take" id="fire-take" hidden>
+              <button class="fire-btn" type="button" id="fire-take-btn">Take It</button>
+            </div>
+            <span class="fire-safety" id="fire-safety">Not while riding.</span>
+          </div>
+          <p class="fire-prompt" id="fire-prompt" aria-live="polite"></p>
+        </div>
       </div>
-    </div>
-    <canvas class="fire-bridge" id="fire-bridge" aria-hidden="true"></canvas>
-  </section>
+      <canvas class="fire-bridge" id="fire-bridge" aria-hidden="true"></canvas>
+    </section>
 
-  <!-- Scene 6B: Fly with us -->
-  <section class="fly" id="fly" aria-label="Fly with us">
-    <div class="fly-map-wrap">
-      <picture>
-        <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="img/earth-night-phone.webp" width="800" height="364">
-        <img class="fly-fallback" src="img/earth-night.webp" alt="Earth at night from Bangladesh to Japan" width="1600" height="727" loading="lazy">
-      </picture>
-      <canvas class="fly-canvas" aria-hidden="true"></canvas>
-      <canvas class="fly-fg-canvas" aria-hidden="true"></canvas>
-    </div>
+    <section class="fly" id="fly" aria-label="Club and road to Japan">
+      <div class="fly-map-wrap">
+        <picture>
+          <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="img/earth-night-phone.webp" width="800" height="364">
+          <img class="fly-fallback" src="img/earth-night.webp" alt="Earth at night from Bangladesh to Japan" width="1600" height="727" loading="lazy">
+        </picture>
+        <canvas class="fly-canvas" aria-hidden="true"></canvas>
+        <canvas class="fly-fg-canvas" aria-hidden="true"></canvas>
+      </div>
 
-    <div class="fly-copy route">
-      <h2>The car can't move yet. You can.</h2>
-      <p class="fly-lead">Join our club in Mach Daemon and choose to share your distance. Every kilometre lights the way to Japan.</p>
-      <p class="fly-count" id="count">0 of 4,620 km</p>
-      <p class="fly-join" id="join"><a class="mail" href="https://josef-ami.github.io/mach-daemon-web/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80" target="_blank" rel="noopener noreferrer">Join the club</a></p>
-      <p class="small" id="join-note">Android only for now.</p>
-      <p class="fly-privacy">Distance only. Speed doesn't count. Your rides stay private. Only the club's total is shown.</p>
-    </div>
+      <div class="fly-copy route">
+        <h2>The car can't move yet. You can.</h2>
+        <p class="fly-lead">Join our club in Mach Daemon and choose to share your distance. Every kilometre lights the way to Japan.</p>
+        <p class="fly-count" id="count">0 of 4,620 km</p>
+        <p class="fly-join" id="join"><a class="btn-app mail" href="https://josef-ami.github.io/mach-daemon-web/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80" target="_blank" rel="noopener noreferrer"><img class="android-icon" src="img/android.svg" alt="" width="20" height="20" aria-hidden="true">Join the Club</a></p>
+        <p class="small" id="join-note">Android only for now.</p>
+        <p class="fly-privacy">Distance only. Speed doesn't count. Your rides stay private. Only the club's total is shown.</p>
+      </div>
 
-    <figure class="hills-wrap">
-      <picture>
-        <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="img/pages/hills-phone.webp" width="780" height="439">
-        <img class="hills-img" src="img/pages/hills.webp" alt="Motorbikes parked on a hill road in Bangladesh" width="1822" height="1025" loading="lazy">
-      </picture>
-    </figure>
-  </section>
+      <figure class="hills-wrap">
+        <picture>
+          <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="img/pages/hills-phone.webp" width="780" height="439">
+          <img class="hills-img" src="img/pages/hills.webp" alt="Motorbikes parked on a hill road in Bangladesh" width="1822" height="1025" loading="lazy">
+        </picture>
+      </figure>
+    </section>
+  </div>
 
-  <!-- Scene 7: Crew -->
-  <section class="crew" id="crew" aria-label="Crew">
+  <!-- 4. The Team: track photo, work split, self-driving car and results -->
+  <section class="crew" id="team" aria-label="The Team">
+    <span id="crew" class="anchor-alias" aria-hidden="true"></span>
     <div class="crew-inner">
       <div class="crew-head">
         <h2>Two people. The whole car.</h2>
         <p>For now, the two of us do all of it.</p>
       </div>
 
-      <div class="crew-pair">
+      <figure class="crew-hero">
+        <picture>
+          <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="img/crew/track-run-phone.webp" width="780" height="737">
+          <img class="crew-hero-img" src="img/crew/track-run.webp" alt="Shanto, Azmain Sheikh Rubayed and Sholok running their earlier self-driving car on the final track" width="1200" height="819" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Our earlier self-driving car on the final track, 2026. Not Meghnad.</figcaption>
+      </figure>
+
+      <div class="crew-pair-text">
         <article class="person">
-          <img class="crew-photo" src="img/crew/sholok.webp" alt="Sholok working on a laptop beside small vehicle parts on a sofa" width="600" height="450" loading="lazy" decoding="async">
           <h3>Sholok</h3>
           <p class="uni">MIST</p>
           <ul class="crew-list">
@@ -250,7 +236,6 @@
         </article>
 
         <article class="person">
-          <img class="crew-photo" src="img/crew/shanto.webp" alt="Shanto sitting on the floor surrounded by cables and a laptop" width="600" height="450" loading="lazy" decoding="async">
           <h3>Shanto</h3>
           <p class="uni">IUT</p>
           <ul class="crew-list">
@@ -272,10 +257,6 @@
         </ul>
       </div>
 
-      <figure class="crew-together">
-        <img src="img/crew/together.webp" alt="Shanto and Sholok outdoors brushing their teeth in daylight" width="560" height="612" loading="lazy" decoding="async">
-      </figure>
-
       <div class="crew-proof">
         <figure class="proof-item">
           <img class="robot-img" src="img/pages/robot.webp" alt="Self-driving robot built by the team" width="1072" height="880" loading="lazy" decoding="async">
@@ -289,7 +270,7 @@
     </div>
   </section>
 
-  <!-- Scene 8: Log -->
+  <!-- 5. Log -->
   <section class="log-sec" id="log" aria-label="Build log">
     <div class="log-inner">
       <h2>Log</h2>
@@ -297,27 +278,51 @@
     </div>
   </section>
 
-  <!-- Scene 9: The horizon -->
+  <!-- 6. Back the Car: sponsor name preview + Japan horizon -->
+  <section class="sponsor" id="sponsor" data-sponsor aria-label="Your name on the car">
+    <div class="sponsor-media">
+      <picture>
+        <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="img/pages/garage-phone.webp" width="840" height="472">
+        <img class="sponsor-fallback" src="img/pages/garage.webp" alt="Dark garage concept showing the blank side panel of the race car" width="1952" height="1098" loading="lazy">
+      </picture>
+      <canvas class="sponsor-canvas" role="img" aria-label="Preview of your company name on the race car side panel. Preview. Not a sponsor."></canvas>
+      <p class="media-caption">Concept picture</p>
+    </div>
+    <div class="sponsor-copy">
+      <h2>Your name on the car.</h2>
+      <p class="sponsor-places">12 places open.</p>
+      <label class="sr-only" for="sponsor-name-home">Your company or name</label>
+      <div class="sponsor-controls">
+        <input class="sponsor-input" id="sponsor-name-home" type="text" maxlength="24" placeholder="Type a name" autocomplete="off" spellcheck="false">
+        <a class="btn-back" data-sponsor-link href="back.html">Back the Car</a>
+      </div>
+      <div class="sponsor-meta">
+        <button class="link-quiet btn-plain" type="button" data-sponsor-save>Save Picture</button>
+        <span class="sponsor-note">Not sent or stored.</span>
+      </div>
+    </div>
+  </section>
+
   <section class="horizon" aria-label="Japan target">
     <canvas class="horizon-canvas" id="horizon-canvas" aria-hidden="true"></canvas>
     <div class="horizon-copy">
       <h2>Japan. August 2027.</h2>
       <p>Entry not confirmed yet.</p>
-      <a class="btn-back" href="back.html">Back the car</a>
+      <a class="btn-back" href="back.html">Back the Car</a>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="foot-inner">
-    <p class="foot-team">Tungsten Icarus Racing, Bangladesh</p>
+    <p class="foot-team">Tungsten Icarus Racing — Formula Student race team, Bangladesh</p>
     <nav class="foot-nav" aria-label="Footer">
       <a href="#car">Car</a>
-      <a href="#app">The app</a>
-      <a href="#crew">Crew</a>
+      <a href="#tech">Tech</a>
+      <a href="#team">Team</a>
       <a href="#log">Log</a>
     </nav>
-    <p class="foot-credit">Night lights map: NASA Earth Observatory Black Marble 2016 (public domain).</p>
+    <p class="foot-credit">Night lights map: NASA Earth Observatory Black Marble 2016 (public domain). Android is a trademark of Google LLC. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.</p>
   </div>
 </footer>
 

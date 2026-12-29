@@ -140,40 +140,6 @@
     });
   }
 
-  // Scene 2: Night falls scroll-linked shadow spread (cached bounds, zero reflow during scroll)
-  const nightSec = $('#night');
-  const nightShade = $('#night-shade');
-  const nightLine = $('.night-line');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (nightSec && nightShade && !reducedMotion) {
-    let nightTop = 0;
-    let vh = window.innerHeight;
-    let lastOp = -1;
-    let lastLineOp = -1;
-    window.__SCROLL_HUB__.register({
-      name: 'night',
-      measure() {
-        vh = window.innerHeight;
-        nightTop = nightSec.getBoundingClientRect().top + window.scrollY;
-      },
-      tick(_, sy) {
-        const relTop = nightTop - sy;
-        const p = Math.max(0, Math.min(1, (vh * 0.92 - relTop) / Math.max(1, vh * 0.85)));
-        const op = Math.min(1, p * 1.15);
-        const lop = Math.max(0, Math.min(1, (p - 0.35) / 0.45));
-        if (Math.abs(op - lastOp) > 0.004) {
-          lastOp = op;
-          nightShade.style.opacity = op.toFixed(3);
-        }
-        if (nightLine && Math.abs(lop - lastLineOp) > 0.004) {
-          lastLineOp = lop;
-          nightLine.style.opacity = lop.toFixed(3);
-        }
-        return false;
-      },
-    });
-  }
-
   // =========================================================================
   // Live percentage & Scene 4/9 Dawn WebGL mounting + Scene 3 part lines
   // =========================================================================
@@ -339,7 +305,7 @@
 
   // Only lazy-load on the home page where these sections exist
   if ($('#car')) {
-    observeLazy('#car', '180% 0px', () => {
+    observeLazy('#car', '10% 0px', () => {
       loadScript('js/film.js').catch(() => {});
     });
   }
@@ -431,12 +397,12 @@
             item.append(make('img', { src: e.photo[2], alt: e.photo[1], loading: 'lazy' }));
           }
           if (e.run) {
-            item.append(make('a', { className: 'run', href: e.run, textContent: 'See the run' }));
+            item.append(make('a', { className: 'run', href: e.run, textContent: 'See the Run' }));
           }
           log.append(item);
         }
         if (entries.length > max) {
-          log.append(make('p', { className: 'more' }, make('a', { href: 'log.html', textContent: `All ${entries.length} entries` })));
+          log.append(make('p', { className: 'more' }, make('a', { href: 'log.html', textContent: `All ${entries.length} Entries` })));
         }
         if (max === Infinity && location.hash) {
           document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
@@ -471,14 +437,26 @@
           return;
         }
         if (joinEl) {
+          const icon = make('img', {
+            className: 'android-icon',
+            src: 'img/android.svg',
+            alt: '',
+            width: 20,
+            height: 20,
+          });
+          icon.setAttribute('aria-hidden', 'true');
           joinEl.replaceChildren(
-            make('a', {
-              className: 'mail',
-              href: club.joinPage + club.clubId,
-              target: '_blank',
-              rel: 'noopener noreferrer',
-              textContent: 'Join the club',
-            })
+            make(
+              'a',
+              {
+                className: 'btn-app mail',
+                href: club.joinPage + club.clubId,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+              },
+              icon,
+              'Join the Club'
+            )
           );
           if (!$('#join-note')) {
             joinEl.after(make('p', { className: 'small', id: 'join-note', textContent: 'Android only for now.' }));

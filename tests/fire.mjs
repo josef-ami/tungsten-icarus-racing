@@ -14,15 +14,15 @@ const validShape =
   fireRaw.every(p => Array.isArray(p) && p.length === 2 && typeof p[0] === 'number' && typeof p[1] === 'number' && Number.isFinite(p[0]) && Number.isFinite(p[1]));
 ok('data/fire.json under 15 KB and strictly [lat, lon] pairs', fireBytes < 15 * 1024 && validShape, `${fireBytes}B, ${fireRaw.length} pts`);
 
-// 2. Reduced motion: static SVG shown, Take it. hidden, #app and #fly anchors both exist
+// 2. Reduced motion: static SVG shown, Take It hidden, #app and #fly anchors both exist
 await size(1440, 900);
 await reduce(true);
 await go('#app', 1000);
-ok('#app anchor present and reduced motion shows static SVG without Take it.', await js(`
+ok('#app anchor present and reduced motion shows static SVG without Take It', await js(`
   (() => {
     const s = window.__FIRE_SCENE__.getState();
     const takeHidden = getComputedStyle(document.querySelector('#fire-take')).display === 'none' || document.querySelector('#fire-take').hidden;
-    return s.fallbackVisible && takeHidden && document.querySelector('#app').textContent.includes("Racing teams keep this to themselves.");
+    return s.fallbackVisible && takeHidden && document.querySelector('#app').textContent.includes("We're building the car.");
   })()
 `));
 

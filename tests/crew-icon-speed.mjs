@@ -1,52 +1,136 @@
-// Tests for Crew photos/copy, new icon files & manifest, bidirectional film scroll,
+// Tests for Motorsport-First overhaul: Crew photo replacement, Android icon & guidelines,
+// Title Case labels, 9s Icarus opening beats + Skip + accidental-movement guard,
+// removed quote, section order + legacy anchors, new icons/manifest, bidirectional film scroll,
 // and zero off-screen drawing.
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 const { size, reduce, go, js, log, done, sleep } = await import('./chrome.mjs');
 const ok = (n, v, x) => console.log(v ? 'PASS' : 'FAIL', n, x ?? '');
 
-// 1. Icon files exist on disk, old favicon.svg is gone
-for (const f of ['img/icon.svg', 'img/icon-32.png', 'img/icon-180.png', 'img/icon-512.png', 'site.webmanifest']) {
+// 1. Icon files + Android icon exist on disk; old favicon.svg & deleted crew photos are gone
+for (const f of ['img/icon.svg', 'img/icon-32.png', 'img/icon-180.png', 'img/icon-512.png', 'site.webmanifest', 'img/android.svg', 'img/crew/track-run.webp', 'img/crew/track-run-phone.webp', 'img/film/wide/s-start.webp', 'img/film/tall/s-start.webp']) {
   ok(`exists: ${f}`, existsSync(new URL('../' + f, import.meta.url)));
 }
-ok('old img/favicon.svg removed', !existsSync(new URL('../img/favicon.svg', import.meta.url)));
+for (const f of ['img/favicon.svg', 'img/crew/sholok.webp', 'img/crew/shanto.webp', 'img/crew/together.webp']) {
+  ok(`removed: ${f}`, !existsSync(new URL('../' + f, import.meta.url)));
+}
+ok('img/android.svg uses official Android Green #3DDC84', readFileSync(new URL('../img/android.svg', import.meta.url), 'utf8').includes('#3DDC84'));
 
-// 2. Icons & manifest linked on all 3 pages (relative links)
+// 2. Icons, manifest, meta team line, and Title Case nav/buttons on all 3 pages
 for (const page of ['', 'back.html', 'log.html']) {
   await size(1440, 900);
   await reduce(true);
   await go(page, 600);
   const label = page || 'index.html';
-  ok(`${label} links new icons & manifest`, await js(`(() => {
+  ok(`${label} links new icons, manifest & motorsport meta`, await js(`(() => {
     const svg = document.querySelector('link[rel="icon"][type="image/svg+xml"]')?.getAttribute('href');
     const png = document.querySelector('link[rel="icon"][type="image/png"]')?.getAttribute('href');
     const touch = document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href');
     const man = document.querySelector('link[rel="manifest"]')?.getAttribute('href');
-    return svg === 'img/icon.svg' && png === 'img/icon-32.png' && touch === 'img/icon-180.png' && man === 'site.webmanifest';
+    const desc = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+    const nav = [...document.querySelectorAll('.bar nav a')].map(a => a.textContent.trim()).join(',');
+    const cta = document.querySelector('.bar .btn-back')?.textContent.trim();
+    return svg === 'img/icon.svg' && png === 'img/icon-32.png' && touch === 'img/icon-180.png' && man === 'site.webmanifest' &&
+           document.title.includes('Formula Student race team') && desc.includes('Formula Student race team. Bangladesh.') &&
+           nav === 'Car,Tech,Team,Log' && cta === 'Back the Car';
+  })()`));
+  ok(`${label} has no trailing full stop on buttons`, await js(`(() => {
+    const btns = [...document.querySelectorAll('button, .btn-back, .btn-app, .qa-list .mail')].map(b => b.textContent.trim());
+    return btns.length > 0 && btns.every(t => !t.endsWith('.'));
   })()`));
 }
 
-// 3. Crew photos load with descriptive alt text, no obsolete phrases anywhere
+// 3. Home structure, legacy anchors, Android icons, Team photos, removed quote
 await size(1440, 900);
 await reduce(true);
 await go('', 800);
-await js(`document.querySelector('#crew').scrollIntoView({ behavior: 'instant' })`);
+await js(`document.querySelector('#team').scrollIntoView({ behavior: 'instant' })`);
 await sleep(700);
-ok('all crew & proof images load with alt text', await js(`(() => {
-  const imgs = [...document.querySelectorAll('#crew img')];
-  return imgs.length === 5 && imgs.every(i => i.complete && i.naturalWidth > 0 && i.alt.trim().length > 10);
+ok('Team has 3 loaded images with alt text (track-run, robot, podium) & no deleted photos', await js(`(() => {
+  const imgs = [...document.querySelectorAll('#team img')];
+  const srcs = imgs.map(i => i.currentSrc || i.src).join(' ');
+  return imgs.length === 3 &&
+         imgs.every(i => i.complete && i.naturalWidth > 0 && i.alt.trim().length > 10) &&
+         srcs.includes('track-run') && srcs.includes('robot') && srcs.includes('podium') &&
+         !srcs.includes('sholok') && !srcs.includes('shanto') && !srcs.includes('together');
 })()`));
-ok('obsolete lines removed and Free. kept without Open source.', await js(`(() => {
+ok('section order, legacy anchors (#app, #fly, #crew), Android icons & attribution', await js(`(() => {
   const t = document.body.textContent;
-  return !t.includes('Software and design.') &&
+  const order = ['#car', '.dawn', '#tech', '#app', '#fly', '#team', '#log', '#sponsor', '.horizon']
+    .map(sel => {
+      const el = document.querySelector(sel);
+      return el ? Math.round(el.getBoundingClientRect().top + scrollY) : -1;
+    });
+  const monotonic = order.every((y, i) => y >= 0 && (i === 0 || y >= order[i - 1]));
+  const appBtns = [...document.querySelectorAll('.btn-app')];
+  const appIconsOk = appBtns.length === 2 && appBtns.every(b => {
+    const ic = b.querySelector('img.android-icon');
+    return ic && ic.getAttribute('src') === 'img/android.svg' && ic.complete && ic.naturalWidth > 0;
+  });
+  return monotonic &&
+         !!document.querySelector('#crew') &&
+         !!document.querySelector('#app') &&
+         !!document.querySelector('#fly') &&
+         appIconsOk &&
+         !t.includes('Then we shall fight in the shade') &&
+         !t.includes('Software and design.') &&
          !t.includes('Circuits and firmware.') &&
          !t.includes('Open source.') &&
-         t.includes("Free. We'll use it on Meghnad too.") &&
-         t.includes('Two people. The whole car.') &&
-         t.includes('3rd in Asia-Pacific, 2026. With Azmain Sheikh Rubayed.');
+         t.includes('Formula Student race team. Bangladesh.') &&
+         t.includes('Our earlier self-driving car on the final track, 2026. Not Meghnad.') &&
+         t.includes('Android is a trademark of Google LLC.') &&
+         t.includes('Creative Commons 3.0 Attribution License');
 })()`));
 
-// 4. Car film follows scroll forwards AND backwards (no clip src swap)
+// 4. 9-second Icarus opening beats, accidental-scroll immunity, and Skip button
 await reduce(false);
+await go('?opening=1', 900);
+const openCheck = await js(`(async () => {
+  const w = window.__WINGS_STATE__;
+  // Tiny accidental wheel tick (deltaY = 20) must NOT abort the opening
+  window.dispatchEvent(new WheelEvent('wheel', { deltaY: 20 }));
+  await new Promise(r => setTimeout(r, 120));
+  const stillOpeningAfterTinyWheel = w.phase === 'opening';
+
+  const snap = t => {
+    w.seekOpening(t);
+    const op = sel => parseFloat(getComputedStyle(document.querySelector(sel)).opacity);
+    return {
+      t: w.t,
+      fold: w.fold,
+      isOpening: document.documentElement.classList.contains('is-opening'),
+      teamOp: op('.sunset-team'),
+      r1Op: op('.sunset-title .r1'),
+      r2Op: op('.sunset-title .r2'),
+      lowerOp: op('.sunset-lower'),
+      skipVisible: getComputedStyle(document.querySelector('#opening-skip')).display !== 'none' && op('#opening-skip') > 0.5,
+    };
+  };
+  const s1 = snap(1.0);
+  const s4 = snap(4.0);
+  const s6 = snap(6.0);
+  const s9 = snap(9.0);
+  return { duration: w.duration, stillOpeningAfterTinyWheel, s1, s4, s6, s9 };
+})()`);
+ok('9s opening beats (1s still+team, 4s Icarus+unfolding, 6s hold, 9s settled) & tiny wheel ignored',
+  openCheck.duration === 9 &&
+  openCheck.stillOpeningAfterTinyWheel &&
+  openCheck.s1.teamOp === 1 && openCheck.s1.r1Op === 0 && openCheck.s1.fold === 1 && openCheck.s1.skipVisible &&
+  openCheck.s4.r1Op === 1 && openCheck.s4.fold < 0.25 && openCheck.s4.r2Op === 0 &&
+  openCheck.s6.r1Op === 1 && openCheck.s6.fold === 0 && openCheck.s6.r2Op === 0 &&
+  !openCheck.s9.isOpening && openCheck.s9.r2Op === 1 && openCheck.s9.lowerOp === 1 && !openCheck.s9.skipVisible,
+  JSON.stringify(openCheck)
+);
+
+// Fast scroll past hero during opening clears .is-opening so header & Back the Car stay visible
+await go('?opening=1&fastscroll=1', 700);
+await js(`document.querySelector('#car').scrollIntoView({ behavior: 'instant' })`);
+await sleep(350);
+ok('fast scroll past hero during opening immediately restores header & Back the Car', await js(`
+  !document.documentElement.classList.contains('is-opening') &&
+  parseFloat(getComputedStyle(document.querySelector('.bar')).opacity) === 1
+`));
+
+// 5. Car film follows scroll forwards AND backwards + syncs highlighted part captions
 await go('', 900);
 await js(`document.querySelector('#car').scrollIntoView({ behavior: 'instant' })`);
 await sleep(1400);
@@ -58,19 +142,29 @@ const filmCheck = await js(`(async () => {
   const scrollAndWait = async p => {
     scrollTo({ top: Math.round(top + span * p), behavior: 'instant' });
     await new Promise(r => setTimeout(r, 480));
-    return { p: +s.progress.toFixed(2), frame: s.currentFrame, part: s.activeClip, src: document.querySelector('.film-video')?.src || '' };
+    const active = document.querySelector('.film-part.is-on')?.dataset.part || 'start';
+    return { p: +s.progress.toFixed(2), frame: s.currentFrame, part: s.activeClip, name: active, src: document.querySelector('.film-video')?.src || '' };
   };
-  const a = await scrollAndWait(0.10);
-  const b = await scrollAndWait(0.65);
-  const c = await scrollAndWait(0.25);
-  return { mode: s.mode, totalFrames: s.totalFrames, a, b, c };
+  const s0 = await scrollAndWait(0.03);
+  const a  = await scrollAndWait(0.15);
+  const b  = await scrollAndWait(0.63);
+  const c  = await scrollAndWait(0.29);
+  const w  = await scrollAndWait(0.95);
+  return { mode: s.mode, totalFrames: s.totalFrames, s0, a, b, c, w };
 })()`);
-ok('film moves forward and backward with scroll (single source)',
-  filmCheck.b.frame > filmCheck.a.frame && filmCheck.c.frame < filmCheck.b.frame && filmCheck.a.src === filmCheck.b.src && filmCheck.b.src === filmCheck.c.src,
+ok('film moves forward/backward & syncs start + highlighted parts + Wings',
+  filmCheck.s0.name === 'start' &&
+  filmCheck.a.name === 'frame' &&
+  filmCheck.b.name === 'engine' &&
+  filmCheck.c.name === 'suspension' &&
+  filmCheck.w.name === 'wings' &&
+  filmCheck.b.frame > filmCheck.a.frame &&
+  filmCheck.c.frame < filmCheck.b.frame &&
+  filmCheck.a.src === filmCheck.b.src && filmCheck.b.src === filmCheck.c.src,
   JSON.stringify(filmCheck)
 );
 
-// 5. Off-screen scenes do zero drawing
+// 6. Off-screen scenes do zero drawing
 await js(`scrollTo({ top: 0, behavior: 'instant' })`);
 await sleep(500);
 const offStart = await js(`({ ...window.__DRAW_COUNTS__ })`);

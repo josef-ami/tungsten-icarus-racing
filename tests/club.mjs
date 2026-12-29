@@ -29,7 +29,7 @@ await js(`localStorage.setItem('club-km-${id}',JSON.stringify({at:0,km:1234.5}))
 await send('Emulation.setScriptExecutionDisabled',{value:true});await go('?nojs-club',500);
 const htmlDoc=await send('DOM.getDocument',{depth:-1});
 const rawHtml=JSON.stringify(htmlDoc);
-ok('JS off keeps plain Join the club link',rawHtml.includes('Join the club')&&rawHtml.includes(club.clubId));
+ok('JS off keeps plain Join the Club link',rawHtml.includes('Join the Club')&&rawHtml.includes(club.clubId));
 await send('Emulation.setScriptExecutionDisabled',{value:false});
 for(const w of[360,390,768,1440]){await size(w,w<700?800:900);for(const m of['soon','ok']){mode=m;await go('?s'+w+m,500);ok(w+' '+m+' no sideways scroll',await js('document.documentElement.scrollWidth<=innerWidth'));await js(`document.querySelector('#fly').scrollIntoView({behavior:'instant'})`);await sleep(100);await shot('fly-'+w+'-'+m)}}
 done();

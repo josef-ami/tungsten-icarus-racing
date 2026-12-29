@@ -13,7 +13,7 @@ Open the file on github.com, tap the pencil, edit, then tap **Commit changes**. 
 
 Upload the photo to the `photos` folder first (**Add file > Upload files**). Make it under 300 KB.
 
-When the car drives, add its Mach Daemon run on a line of its own. It shows as "See the run":
+When the car drives, add its Mach Daemon run on a line of its own. It shows as "See the Run":
 
     run: https://josef-ami.github.io/mach-daemon-web/#/run/THE-RUN-ID
 

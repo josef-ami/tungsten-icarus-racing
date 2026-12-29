@@ -24,7 +24,8 @@
     rightDeg: 0,
     t: 0,
     onScreen: true,
-    rafActive: false
+    rafActive: false,
+    duration: 9.0
   });
 
   if (reducedMotion) {
@@ -183,7 +184,10 @@
 
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const easeOutCubic = t => 1 - Math.pow(1 - clamp(t), 3);
-  const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeInOutCubic = t => {
+    const c = clamp(t);
+    return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+  };
   const easeOutBack = t => {
     const c = clamp(t);
     const c1 = 0.72;
@@ -266,43 +270,68 @@
     frame.classList.remove('settled');
   };
 
+  const r1El = document.querySelector('.sunset-title .r1');
   const r2El = document.querySelector('.sunset-title .r2');
   const lowerEl = document.querySelector('.sunset-lower');
   const capEl = document.querySelector('.sunset-caption');
   const scrimEl = document.querySelector('.sunset-scrim');
+  const skipBtn = document.querySelector('#opening-skip');
 
-  const applyOpeningOpacity = t => {
-    const r2 = easeOutCubic((t - 1.75) / 0.85);
-    const rest = easeOutCubic((t - 2.85) / 0.95);
-    const barOp = easeOutCubic((t - 2.95) / 0.85);
-    const scrimOp = easeOutCubic((t - 1.6) / 1.1);
-    if (r2El) r2El.style.opacity = r2.toFixed(3);
-    if (lowerEl) lowerEl.style.opacity = rest.toFixed(3);
-    if (capEl) capEl.style.opacity = rest.toFixed(3);
-    if (bar) bar.style.opacity = barOp.toFixed(3);
-    if (scrimEl) scrimEl.style.opacity = scrimOp.toFixed(3);
+  // 9-second multi-beat opening timeline:
+  //   0.0 - 1.5 s : still close-up on folded shadow; team line + Skip button readable
+  //   1.5 - 4.5 s : "Round 1: Icarus" fades in while wings open slowly
+  //   4.5 - 6.0 s : hold (nothing new appears)
+  //   6.0 - 9.0 s : camera pulls back, "Round 2: Meghnad" arrives, then rest of copy + menu
+  const OPENING_DURATION = 9.0;
+  const FINISH_DURATION = 0.8;
+
+  const openingCameraProgress = t => easeInOutCubic((t - 6.0) / 2.35);
+
+  const openingOpacities = t => ({
+    r1: easeOutCubic((t - 1.5) / 0.7),
+    r2: easeOutCubic((t - 6.45) / 1.0),
+    rest: easeOutCubic((t - 7.55) / 1.25),
+    bar: easeOutCubic((t - 7.75) / 1.1),
+    scrim: 0.82 + 0.18 * easeOutCubic((t - 6.0) / 1.8),
+    skip: 1 - easeOutCubic((t - 7.8) / 0.75)
+  });
+
+  const setOpacities = ops => {
+    if (r1El) r1El.style.opacity = ops.r1.toFixed(3);
+    if (r2El) r2El.style.opacity = ops.r2.toFixed(3);
+    if (lowerEl) lowerEl.style.opacity = ops.rest.toFixed(3);
+    if (capEl) capEl.style.opacity = ops.rest.toFixed(3);
+    if (bar) bar.style.opacity = ops.bar.toFixed(3);
+    if (scrimEl) scrimEl.style.opacity = ops.scrim.toFixed(3);
+    if (skipBtn) {
+      skipBtn.style.opacity = ops.skip.toFixed(3);
+      skipBtn.style.pointerEvents = ops.skip > 0.05 ? 'auto' : 'none';
+    }
   };
+
+  const applyOpeningOpacity = t => setOpacities(openingOpacities(t));
 
   const clearOpeningStyles = () => {
     root.classList.remove('is-opening');
-    [r2El, lowerEl, capEl, bar, scrimEl].forEach(el => {
+    [r1El, r2El, lowerEl, capEl, bar, scrimEl, skipBtn].forEach(el => {
       if (el) el.style.opacity = '';
     });
+    if (skipBtn) skipBtn.style.pointerEvents = '';
     frame.style.transform = '';
     frame.classList.add('settled');
   };
 
   // Animation loop state
-  const OPENING_DURATION = 4.0;
   let mode = 'idle'; // 'opening' | 'finishing' | 'idle'
+  let manualSeek = false;
   let openingStart = 0;
   let finishStart = 0;
-  let finishFromT = 0;
-  let finishDuration = 0.36;
+  let finishSnap = null;
   let idleStart = 0;
   let startCam = { tx: 0, ty: 0, scale: 1 };
   let onScreen = true;
   let rafId = 0;
+  let unbindFinish = null;
 
   const stopLoop = () => {
     if (rafId) {
@@ -313,7 +342,7 @@
   };
 
   const startLoop = () => {
-    if (!rafId && texReady && onScreen && !document.hidden) {
+    if (!rafId && !manualSeek && texReady && onScreen && !document.hidden) {
       state.rafActive = true;
       rafId = requestAnimationFrame(tick);
     }
@@ -334,35 +363,32 @@
   };
 
   const openingAngles = t => {
-    // Unfold wings from folded (~75 deg toward feet) to flat (0 deg)
-    // Tips lag ~0.18s behind roots and swing slightly further before settling
-    const pRoot = easeOutBack((t - 0.18) / 1.55);
-    const pTip = easeOutBack((t - 0.36) / 1.62);
+    // 0.0 - 1.5 s: completely folded and still
+    // 1.5 - 4.5 s: slow, deliberate unfold (tips lag ~0.32s behind roots, settling at 4.5 s)
+    // 4.5 - 9.0 s: flat (0 deg) through the hold and camera pullback
+    const pRoot = easeInOutCubic((t - 1.5) / 2.68);
+    const pTip = easeInOutCubic((t - 1.82) / 2.68);
     const rootFold = (1 - pRoot) * FOLD_DEG;
     const tipFold = (1 - pTip) * FOLD_TIP_DEG;
     return { lr: rootFold, lt: tipFold, rr: -rootFold, rt: -tipFold };
   };
 
+  const lerp = (a, b, u) => a + (b - a) * u;
+
   const tick = now => {
     rafId = 0;
-    if (!onScreen || document.hidden) {
+    if (!onScreen || document.hidden || manualSeek) {
       state.rafActive = false;
       return;
     }
 
-    if (mode === 'opening' || mode === 'finishing') {
-      let t;
-      if (mode === 'opening') {
-        if (!openingStart) openingStart = now;
-        t = Math.min(OPENING_DURATION, (now - openingStart) / 1000);
-      } else {
-        const fp = Math.min(1, (now - finishStart) / (finishDuration * 1000));
-        t = finishFromT + (OPENING_DURATION - finishFromT) * easeOutCubic(fp);
-      }
+    if (mode === 'opening') {
+      if (!openingStart) openingStart = now;
+      const t = Math.min(OPENING_DURATION, (now - openingStart) / 1000);
       state.t = +t.toFixed(3);
-      state.phase = mode;
+      state.phase = 'opening';
 
-      const camP = easeInOutCubic((t - 1.05) / 2.25);
+      const camP = openingCameraProgress(t);
       applyCameraTransform(camP);
       applyOpeningOpacity(t);
 
@@ -372,6 +398,39 @@
 
       if (t >= OPENING_DURATION) {
         mode = 'idle';
+        idleStart = now;
+        if (unbindFinish) { unbindFinish(); unbindFinish = null; }
+        clearOpeningStyles();
+        state.phase = 'idle';
+        state.fold = 0;
+      }
+    } else if (mode === 'finishing' && finishSnap) {
+      const fp = Math.min(1, (now - finishStart) / (FINISH_DURATION * 1000));
+      const u = easeOutCubic(fp);
+      const t = lerp(finishSnap.t, OPENING_DURATION, u);
+      state.t = +t.toFixed(3);
+      state.phase = 'finishing';
+
+      applyCameraTransform(lerp(finishSnap.camP, 1, u));
+      setOpacities({
+        r1: lerp(finishSnap.ops.r1, 1, u),
+        r2: lerp(finishSnap.ops.r2, 1, u),
+        rest: lerp(finishSnap.ops.rest, 1, u),
+        bar: lerp(finishSnap.ops.bar, 1, u),
+        scrim: lerp(finishSnap.ops.scrim, 1, u),
+        skip: lerp(finishSnap.ops.skip, 0, Math.min(1, fp * 2.2))
+      });
+
+      const lr = lerp(finishSnap.angles.lr, 0, u);
+      const lt = lerp(finishSnap.angles.lt, 0, u);
+      const rr = lerp(finishSnap.angles.rr, 0, u);
+      const rt = lerp(finishSnap.angles.rt, 0, u);
+      state.fold = +(Math.abs(lr) / FOLD_DEG).toFixed(3);
+      drawFrame(lr, lt, rr, rt);
+
+      if (fp >= 1) {
+        mode = 'idle';
+        finishSnap = null;
         idleStart = now;
         clearOpeningStyles();
         state.phase = 'idle';
@@ -388,31 +447,168 @@
     startLoop();
   };
 
+  const finishImmediately = () => {
+    if (unbindFinish) { unbindFinish(); unbindFinish = null; }
+    mode = 'idle';
+    finishSnap = null;
+    idleStart = performance.now();
+    clearOpeningStyles();
+    state.phase = 'idle';
+    state.fold = 0;
+    if (texReady) drawFrame(0, 0, 0, 0);
+  };
+
   const triggerFinish = () => {
     if (mode !== 'opening') return;
+    if (!onScreen || window.scrollY > window.innerHeight * 0.45) {
+      finishImmediately();
+      return;
+    }
+    if (unbindFinish) { unbindFinish(); unbindFinish = null; }
+    const tNow = state.t;
+    finishSnap = {
+      t: tNow,
+      camP: openingCameraProgress(tNow),
+      ops: openingOpacities(tNow),
+      angles: openingAngles(tNow)
+    };
     mode = 'finishing';
     finishStart = performance.now();
-    finishFromT = state.t;
-    finishDuration = 0.36;
+    startLoop();
   };
+
+  // Expose deterministic seek helper for tests and frame captures (1s, 4s, 6s, 9s)
+  state.seekOpening = tSec => {
+    if (!texReady) return false;
+    manualSeek = true;
+    stopLoop();
+    const t = clamp(Number(tSec) || 0, 0, OPENING_DURATION);
+    startCam = computeStartTransform();
+    state.t = +t.toFixed(3);
+    if (t < OPENING_DURATION) {
+      mode = 'opening';
+      state.phase = 'opening';
+      root.classList.add('is-opening');
+      applyCameraTransform(openingCameraProgress(t));
+      applyOpeningOpacity(t);
+      const { lr, lt, rr, rt } = openingAngles(t);
+      state.fold = +(Math.abs(lr) / FOLD_DEG).toFixed(3);
+      drawFrame(lr, lt, rr, rt);
+    } else {
+      mode = 'idle';
+      state.phase = 'idle';
+      state.fold = 0;
+      clearOpeningStyles();
+      drawFrame(0, 0, 0, 0);
+    }
+    return true;
+  };
+  state.triggerFinish = triggerFinish;
 
   const bindFinishListeners = () => {
-    const events = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'scroll'];
-    const onInteract = () => {
+    let wheelAccum = 0;
+    let lastWheelMs = 0;
+    let touchOrigin = null;
+    let mouseDownPt = null;
+    const ignoredKeys = new Set(['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab', 'Dead', 'Fn']);
+
+    const finish = () => {
       triggerFinish();
-      events.forEach(ev => window.removeEventListener(ev, onInteract));
     };
-    events.forEach(ev => window.addEventListener(ev, onInteract, { passive: true }));
+
+    const onSkipClick = e => {
+      e.stopPropagation();
+      finish();
+    };
+
+    const onWheel = e => {
+      const now = performance.now();
+      if (now - lastWheelMs > 400) wheelAccum = 0;
+      lastWheelMs = now;
+      wheelAccum += Math.abs(e.deltaY) + Math.abs(e.deltaX);
+      if (wheelAccum >= 65) finish();
+    };
+
+    const onScroll = () => {
+      if (window.scrollY >= 45) finish();
+    };
+
+    const onTouchStart = e => {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      touchOrigin = { x: t.clientX, y: t.clientY, time: performance.now(), moved: 0 };
+    };
+
+    const onTouchMove = e => {
+      if (!touchOrigin || !e.touches.length) return;
+      const t = e.touches[0];
+      const d = Math.hypot(t.clientX - touchOrigin.x, t.clientY - touchOrigin.y);
+      if (d > touchOrigin.moved) touchOrigin.moved = d;
+      if (d >= 36) finish();
+    };
+
+    const onTouchEnd = () => {
+      if (!touchOrigin) return;
+      const elapsed = performance.now() - touchOrigin.time;
+      const moved = touchOrigin.moved;
+      touchOrigin = null;
+      // Clear deliberate tap (not an accidental palm rest or tiny wobble)
+      if (elapsed <= 320 && moved < 14) finish();
+    };
+
+    const onPointerDown = e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      mouseDownPt = { x: e.clientX, y: e.clientY, time: performance.now() };
+    };
+
+    const onPointerUp = e => {
+      if (!mouseDownPt || e.pointerType !== 'mouse') return;
+      const d = Math.hypot(e.clientX - mouseDownPt.x, e.clientY - mouseDownPt.y);
+      const elapsed = performance.now() - mouseDownPt.time;
+      mouseDownPt = null;
+      if (d < 16 && elapsed < 500) finish();
+    };
+
+    const onKeyDown = e => {
+      if (ignoredKeys.has(e.key)) return;
+      finish();
+    };
+
+    if (skipBtn) skipBtn.addEventListener('click', onSkipClick);
+    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('pointerup', onPointerUp, { passive: true });
+    window.addEventListener('keydown', onKeyDown, { passive: true });
+
+    unbindFinish = () => {
+      if (skipBtn) skipBtn.removeEventListener('click', onSkipClick);
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   };
 
-  // Pause rendering when wings box leaves viewport
+  // Pause rendering when wings box leaves viewport; if scrolled past during opening, clear opening styles immediately
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       entries => {
         onScreen = entries.some(e => e.isIntersecting);
         state.onScreen = onScreen;
-        if (onScreen) startLoop();
-        else stopLoop();
+        if (onScreen) {
+          startLoop();
+        } else {
+          if (mode === 'opening' || mode === 'finishing') finishImmediately();
+          stopLoop();
+        }
       },
       { threshold: 0 }
     );
