@@ -1039,12 +1039,138 @@ span[id] {
 }
 
 /* ===========================
-   Section 4: The Team
+   Section 4: Track Record (WRO APAC 2026 Bronze)
+   =========================== */
+.results {
+  background: var(--bg);
+  padding: clamp(44px, 5vw, 68px) var(--pad-x) clamp(32px, 4vw, 52px);
+}
+
+.results-inner {
+  max-width: 78rem;
+  margin: 0 auto;
+}
+
+.results-head {
+  margin: 0 0 clamp(20px, 2.6vw, 32px);
+  max-width: 58rem;
+}
+
+.results-head h2 {
+  margin: 0 0 0.2em;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.results-head p {
+  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  color: var(--text-soft);
+}
+
+.results-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+}
+
+.results-podium {
+  margin: 0;
+}
+
+.podium-hero-img {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  display: block;
+}
+
+.results-podium figcaption {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  color: var(--text-dim);
+}
+
+.results-figures {
+  margin: 0 0 clamp(22px, 3vw, 32px);
+  display: grid;
+  gap: 20px;
+}
+
+.results-figures > div {
+  padding-top: 16px;
+  border-top: 1px solid rgba(232, 234, 237, 0.14);
+}
+
+.results-figures dt {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.results-figures dd {
+  margin: 6px 0 0;
+  font-size: 1rem;
+  color: var(--text-soft);
+}
+
+.results-story {
+  margin: 0;
+  font-size: clamp(0.975rem, 1.15vw, 1.0625rem);
+  line-height: 1.55;
+  color: var(--text-soft);
+  max-width: 44ch;
+}
+
+.results-sub {
+  margin-top: clamp(28px, 3.6vw, 44px);
+  padding-top: clamp(24px, 3vw, 34px);
+  border-top: 1px solid rgba(232, 234, 237, 0.12);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: end;
+}
+
+.proof-item {
+  margin: 0;
+}
+
+.track-sub-img {
+  width: 100%;
+  max-width: 660px;
+  height: auto;
+  display: block;
+}
+
+.robot-img {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 52%, #000 36%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 52%, #000 36%, transparent 90%);
+}
+
+.proof-item figcaption {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  color: var(--text-dim);
+}
+
+/* ===========================
+   Section 5: The Team
    =========================== */
 .crew {
   position: relative;
   background: var(--bg);
-  padding: clamp(56px, 7vw, 96px) var(--pad-x);
+  padding: clamp(32px, 4vw, 52px) var(--pad-x) clamp(44px, 5.5vw, 72px);
 }
 
 .anchor-alias {
@@ -1059,10 +1185,12 @@ span[id] {
 .crew-inner {
   max-width: 78rem;
   margin: 0 auto;
+  padding-top: clamp(28px, 3.5vw, 44px);
+  border-top: 1px solid rgba(232, 234, 237, 0.12);
 }
 
 .crew-head {
-  margin: 0 0 clamp(24px, 3.5vw, 40px);
+  margin: 0 0 clamp(22px, 3vw, 34px);
   max-width: 58rem;
 }
 
@@ -1070,7 +1198,7 @@ span[id] {
   margin: 0 0 0.22em;
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+  font-size: clamp(2rem, 4vw, 3.4rem);
   line-height: 1.03;
   letter-spacing: -0.02em;
 }
@@ -1079,24 +1207,6 @@ span[id] {
   margin: 0;
   font-size: clamp(1rem, 1.3vw, 1.15rem);
   color: var(--text-soft);
-}
-
-.crew-hero {
-  margin: 0 0 clamp(32px, 4.5vw, 52px);
-  max-width: 920px;
-}
-
-.crew-hero-img {
-  width: 100%;
-  max-width: 920px;
-  height: auto;
-  display: block;
-}
-
-.crew-hero figcaption {
-  margin-top: 10px;
-  font-size: 0.875rem;
-  color: var(--text-dim);
 }
 
 .crew-pair-text {
@@ -1133,8 +1243,8 @@ span[id] {
 }
 
 .crew-both {
-  margin-top: clamp(28px, 4vw, 44px);
-  padding-top: 24px;
+  margin-top: clamp(24px, 3.2vw, 36px);
+  padding-top: 22px;
   border-top: 1px solid rgba(232, 234, 237, 0.12);
 }
 
@@ -1143,41 +1253,6 @@ span[id] {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 32px;
-}
-
-.crew-proof {
-  margin-top: clamp(40px, 5.5vw, 64px);
-  padding-top: clamp(28px, 4vw, 44px);
-  border-top: 1px solid rgba(232, 234, 237, 0.12);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  gap: clamp(24px, 4vw, 48px);
-  align-items: end;
-  max-width: 60rem;
-}
-
-.proof-item {
-  margin: 0;
-}
-
-.robot-img {
-  width: 100%;
-  max-width: 420px;
-  height: auto;
-  mask-image: radial-gradient(ellipse 72% 70% at 50% 52%, #000 36%, transparent 90%);
-  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 52%, #000 36%, transparent 90%);
-}
-
-.podium-img {
-  width: 100%;
-  max-width: 520px;
-  height: auto;
-}
-
-.proof-item figcaption {
-  margin-top: 10px;
-  font-size: 0.875rem;
-  color: var(--text-dim);
 }
 
 /* ===========================
@@ -1564,10 +1639,11 @@ span[id] {
     gap: 24px;
   }
 
-  .crew-pair-text,
-  .crew-proof {
+  .results-hero,
+  .results-sub,
+  .crew-pair-text {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 28px;
   }
 
   .crew-list-both {

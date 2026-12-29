@@ -30,8 +30,8 @@ for (const page of ['', 'back.html', 'log.html']) {
     const nav = [...document.querySelectorAll('.bar nav a')].map(a => a.textContent.trim()).join(',');
     const cta = document.querySelector('.bar .btn-back')?.textContent.trim();
     return svg === 'img/icon.svg' && png === 'img/icon-32.png' && touch === 'img/icon-180.png' && man === 'site.webmanifest' &&
-           document.title.includes('Formula Student race team') && desc.includes('Formula Student race team. Bangladesh.') &&
-           nav === 'Car,Tech,Team,Log' && cta === 'Back the Car';
+           document.title.includes('Motorsport and engineering') && desc.includes('Motorsport and engineering. Bangladesh.') &&
+           nav === 'Car,Tech,Results,Team,Log' && cta === 'Back the Car';
   })()`));
   ok(`${label} has no trailing full stop on buttons`, await js(`(() => {
     const btns = [...document.querySelectorAll('button, .btn-back, .btn-app, .qa-list .mail')].map(b => b.textContent.trim());
@@ -39,23 +39,25 @@ for (const page of ['', 'back.html', 'log.html']) {
   })()`));
 }
 
-// 3. Home structure, legacy anchors, Android icons, Team photos, removed quote
+// 3. Home structure, legacy anchors, Android icons, prominent WRO APAC 2026 podium, removed quote
 await size(1440, 900);
 await reduce(true);
 await go('', 800);
-await js(`document.querySelector('#team').scrollIntoView({ behavior: 'instant' })`);
+await js(`document.querySelector('#results').scrollIntoView({ behavior: 'instant' })`);
 await sleep(700);
-ok('Team has 3 loaded images with alt text (track-run, robot, podium) & no deleted photos', await js(`(() => {
-  const imgs = [...document.querySelectorAll('#team img')];
+ok('Track Record (#results) has prominent 825px podium + track-run + robot loaded with alt text & no deleted photos', await js(`(() => {
+  const imgs = [...document.querySelectorAll('#results img')];
   const srcs = imgs.map(i => i.currentSrc || i.src).join(' ');
+  const pod = document.querySelector('#results .podium-hero-img');
   return imgs.length === 3 &&
          imgs.every(i => i.complete && i.naturalWidth > 0 && i.alt.trim().length > 10) &&
-         srcs.includes('track-run') && srcs.includes('robot') && srcs.includes('podium') &&
+         pod && pod.naturalWidth === 825 && pod.getBoundingClientRect().width >= 560 &&
+         srcs.includes('podium') && srcs.includes('track-run') && srcs.includes('robot') &&
          !srcs.includes('sholok') && !srcs.includes('shanto') && !srcs.includes('together');
 })()`));
 ok('section order, legacy anchors (#app, #fly, #crew), Android icons & attribution', await js(`(() => {
   const t = document.body.textContent;
-  const order = ['#car', '.dawn', '#tech', '#app', '#fly', '#team', '#log', '#sponsor', '.horizon']
+  const order = ['#car', '.dawn', '#tech', '#app', '#fly', '#results', '#team', '#log', '#sponsor', '.horizon']
     .map(sel => {
       const el = document.querySelector(sel);
       return el ? Math.round(el.getBoundingClientRect().top + scrollY) : -1;
@@ -75,8 +77,9 @@ ok('section order, legacy anchors (#app, #fly, #crew), Android icons & attributi
          !t.includes('Software and design.') &&
          !t.includes('Circuits and firmware.') &&
          !t.includes('Open source.') &&
-         t.includes('Formula Student race team. Bangladesh.') &&
-         t.includes('Our earlier self-driving car on the final track, 2026. Not Meghnad.') &&
+         t.includes('Motorsport and engineering. Bangladesh.') &&
+         t.includes('World Robotics Olympiad APAC 2026') &&
+         t.includes('Not Meghnad.') &&
          t.includes('Android is a trademark of Google LLC.') &&
          t.includes('Creative Commons 3.0 Attribution License');
 })()`));

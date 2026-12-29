@@ -28,15 +28,15 @@ for (const [w, h] of viewports) {
       await shot(`home-${w}x${h}`);
       // Capture every section at 390, 768, and 1440
       if (w === 1440 || w === 768 || w === 390) {
-        for (const sel of ['#car', '.dawn', '#app', '#fly', '#team', '#log', '#sponsor', '.horizon']) {
+        for (const sel of ['#car', '.dawn', '#app', '#fly', '#results', '#team', '#log', '#sponsor', '.horizon']) {
           await js(`document.querySelector('${sel}')?.scrollIntoView({ behavior: 'instant' })`);
           await sleep(sel === '.dawn' || sel === '.horizon' ? 500 : 280);
           await shot(`s-${w}-${sel.replace(/[#\.]/g, '')}`);
         }
       } else {
-        await js(`document.querySelector('#team')?.scrollIntoView({ behavior: 'instant' })`);
+        await js(`document.querySelector('#results')?.scrollIntoView({ behavior: 'instant' })`);
         await sleep(350);
-        await shot(`s-${w}-team`);
+        await shot(`s-${w}-results`);
       }
     } else if (w === 1440 || w === 390) {
       await js('scrollTo({ top: 0, behavior: "instant" })');
