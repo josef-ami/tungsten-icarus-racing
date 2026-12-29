@@ -415,20 +415,21 @@
         <h2>Built Before Meghnad</h2>
         <p>Smaller machines. Same hands.</p>
       </div>
-      <div class="builds-nav" aria-label="Build selector">
+      <div class="builds-nav" aria-label="Category selector">
         <span class="build-counter" data-build-counter aria-live="polite" style="margin:0 6px 0 0;">01 / 03</span>
-        <button class="build-nav-btn" type="button" data-build-prev>Prev<span class="sr-only"> build</span></button>
-        <button class="build-step-btn is-active" type="button" data-build-go="0" aria-pressed="true" aria-label="Show build 01: SCARLETTE, the robot arm">01</button>
-        <button class="build-step-btn" type="button" data-build-go="1" aria-pressed="false" aria-label="Show build 02: The Racers">02</button>
-        <button class="build-step-btn" type="button" data-build-go="2" aria-pressed="false" aria-label="Show build 03: Talos, the self-driving car">03</button>
-        <button class="build-nav-btn" type="button" data-build-next>Next<span class="sr-only"> build</span></button>
+        <button class="build-nav-btn" type="button" data-build-prev>Prev<span class="sr-only"> category</span></button>
+        <button class="build-step-btn is-active" type="button" data-build-go="0" aria-pressed="true" aria-label="Show category 01: SCARLETTE, the robot arm">01</button>
+        <button class="build-step-btn" type="button" data-build-go="1" aria-pressed="false" aria-label="Show category 02: The Racers">02</button>
+        <button class="build-step-btn" type="button" data-build-go="2" aria-pressed="false" aria-label="Show category 03: Self-Driving Cars">03</button>
+        <button class="build-nav-btn" type="button" data-build-next>Next<span class="sr-only"> category</span></button>
       </div>
     </div>
     <div class="builds-stage">
-      <article class="build-slide" data-build-id="scarlette">
+      <article class="build-slide build-slide-scarlette" data-build-id="scarlette">
         <div class="build-media-col">
-          <div class="build-video-box" data-scrub-zone tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="SCARLETTE, the robot arm — drag sideways or use arrow keys to move">
-            <video data-src="img/builds/scarlette-arm.mp4" poster="img/builds/scarlette-arm-still.webp" width="480" height="720" muted loop playsinline preload="none" aria-label="SCARLETTE, a 3D-printed six-joint robot arm moving under motor control"></video>
+          <div class="build-video-box" data-scrub-zone tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="SCARLETTE — drag sideways or use arrow keys to move">
+            <img class="build-video-still" src="img/builds/scarlette-arm-still.webp" alt="SCARLETTE, a 3D-printed six-joint robot arm moving under motor control" width="480" height="720" loading="lazy" decoding="async">
+            <video data-src="img/builds/scarlette-arm.mp4" data-poster="img/builds/scarlette-arm-still.webp" width="480" height="720" muted loop playsinline preload="none" aria-label="SCARLETTE, a 3D-printed six-joint robot arm moving under motor control"></video>
             <span class="build-hint">Drag to move it</span>
           </div>
           <button class="build-play-btn" type="button" aria-pressed="false">Play Video</button>
@@ -440,54 +441,190 @@
           <p class="build-carry">Motors that go exactly where they're told.</p>
         </div>
       </article>
-      <article class="build-slide" data-build-id="racers">
-        <div class="build-media-col">
-          <div class="build-video-box">
-            <video data-src="img/builds/racer-run.mp4" poster="img/builds/racer-run-still.webp" width="480" height="700" muted loop playsinline preload="none" aria-label="Line-following robot running a practice track at real speed"></video>
-          </div>
-          <button class="build-play-btn" type="button" aria-pressed="false">Play Video</button>
-          <p class="build-media-cap">Practice run. Real speed.</p>
-        </div>
-        <div class="build-copy-col">
+      <article class="build-slide build-slide-racers" data-build-id="racers">
+        <div class="build-cat-head">
           <p class="build-counter">02 / 03</p>
           <h3>The Racers</h3>
-          <p class="build-words">The first one was held together with tape. It lost three contests. Shanto kept building.</p>
-          <p class="build-sub">Line-following and sumo robots</p>
-          <div class="build-racers-proof">
-            <ul class="build-wins">
-              <li>Champion, robo sumo. CYBERNAUTS 2026, NSU</li>
-              <li>Champion, line follower. Accelerate 2025, IUT</li>
-              <li>Champion, line follower. IUT Techathon</li>
-              <li data-win-highlight>1st runner-up, line follower. IGNITION 2026, KUET</li>
-            </ul>
-            <figure class="build-proof-fig" data-proof-ignition>
-              <img src="img/builds/shanto-ignition.webp" alt="Shamman Rahin Shanto holding the 1st runner-up cheque from IGNITION 2026 at KUET" width="720" height="900" loading="lazy" decoding="async">
-              <figcaption>IGNITION 2026. 1st runner-up.</figcaption>
-            </figure>
+        <p class="build-cat-line">The first one was held together with tape. It lost three contests. Shanto kept building.</p>
+          <div class="build-project-tabs" role="tablist" aria-label="The Racers projects">
+          <button class="build-project-tab is-active" type="button" role="tab" id="tab-racers-line-follower" aria-selected="true" aria-controls="panel-racers-line-follower" tabindex="0" data-project-go="0">Line Follower</button>
+          <button class="build-project-tab" type="button" role="tab" id="tab-racers-robo-soccer" aria-selected="false" aria-controls="panel-racers-robo-soccer" tabindex="-1" data-project-go="1">Robo Soccer</button>
+          <button class="build-project-tab" type="button" role="tab" id="tab-racers-rc-racing" aria-selected="false" aria-controls="panel-racers-rc-racing" tabindex="-1" data-project-go="2">RC Racing</button>
           </div>
-          <p class="build-credit">Won by Team Blueprint, Shanto's robotics team at IUT.</p>
-          <p class="build-carry">Lose. Fix it. Come back.</p>
+        <p class="build-also">Also: Champion, robo sumo. CYBERNAUTS 2026, NSU</p>
+        </div>
+        <div class="build-projects-stage">
+        <div class="build-project" role="tabpanel" id="panel-racers-line-follower" aria-labelledby="tab-racers-line-follower" data-project-id="line-follower" data-project-idx="0">
+          <h4 class="build-project-heading">Line Follower</h4>
+          <div class="build-project-media">
+            <div class="build-media-pair">
+              <div class="build-media-primary">
+                <div class="build-video-box">
+            <img class="build-video-still" src="img/builds/racer-run-still.webp" alt="Line-following robot running a practice track" width="480" height="700" loading="lazy" decoding="async">
+            <video data-src="img/builds/racer-run.mp4" data-poster="img/builds/racer-run-still.webp" width="480" height="700" muted loop playsinline preload="none" aria-label="Line-following robot running a practice track"></video>
+          </div>
+          <button class="build-play-btn" type="button" aria-pressed="false">Play Video</button>
+              </div>
+              <figure class="build-proof-fig" data-proof-ignition>
+                <img src="img/builds/shanto-ignition.webp" alt="Shamman Rahin Shanto holding the 1st runner-up cheque from IGNITION 2026 at KUET" width="720" height="900" loading="lazy" decoding="async">
+                <figcaption>IGNITION 2026. 1st runner-up.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="build-project-body">
+            <p class="build-project-words">It reads the line and drives itself. Fastest clean run wins.</p>
+            <ul class="build-results">
+            <li>Champion. Accelerate 2025, IUT</li>
+            <li>Champion. IUT Techathon</li>
+            <li data-win-highlight>1st runner-up. IGNITION 2026, KUET</li>
+            <li>2nd runner-up. Traction, BRAC University</li>
+            <li>3rd place. Techatron, UAP</li>
+          </ul>
+            <p class="build-project-cap">Practice run. Real speed.</p>
+          </div>
+        </div>
+        <div class="build-project" role="tabpanel" id="panel-racers-robo-soccer" aria-labelledby="tab-racers-robo-soccer" data-project-id="robo-soccer" data-project-idx="1">
+          <h4 class="build-project-heading">Robo Soccer</h4>
+          <div class="build-project-media">
+            <div class="build-media-pair build-media-pair-soccer">
+              <div class="build-media-primary">
+                <div class="build-video-box">
+            <img class="build-video-still" src="img/builds/soccer-goal-still.webp" alt="Robo soccer match at Traction, BRAC University, with one robot tipped onto its back while the other pushes a yellow ball toward the corner box" width="480" height="600" loading="lazy" decoding="async">
+            <video data-src="img/builds/soccer-goal.mp4" data-poster="img/builds/soccer-goal-still.webp" width="480" height="600" muted loop playsinline preload="none" aria-label="Robo soccer match at Traction, BRAC University, with one robot tipped onto its back while the other pushes a yellow ball toward the corner box"></video>
+          </div>
+          <button class="build-play-btn" type="button" aria-pressed="false">Play Video</button>
+              </div>
+              <figure class="build-secondary-fig">
+                <img src="img/builds/robo-soccer.webp" alt="Two four-wheeled robots facing off on the green Accelerate 2025 soccer pitch with an orange ball near the goal" width="960" height="600" loading="lazy" decoding="async">
+                <figcaption>Accelerate 2025.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="build-project-body">
+            <p class="build-project-words">The other robot is on its back. Shanto's is scoring.</p>
+            <ul class="build-results">
+            <li>Champion. Accelerate 2025, IUT</li>
+          </ul>
+            <p class="build-project-cap">Match at Traction, BRAC University.</p>
+          </div>
+        </div>
+        <div class="build-project" role="tabpanel" id="panel-racers-rc-racing" aria-labelledby="tab-racers-rc-racing" data-project-id="rc-racing" data-project-idx="2">
+          <h4 class="build-project-heading">RC Racing</h4>
+          <div class="build-project-media">
+            <div class="build-photo-box" style="max-width:760px">
+              <img src="img/builds/rc-racing.webp" alt="Two four-wheeled RC cars colliding on a wooden ramp at Accelerate 2025" width="760" height="475" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="build-project-body">
+            <p class="build-project-words">Four motors. One ramp. Full contact.</p>
+            <ul class="build-results">
+            <li>Champion. Accelerate 2025, IUT</li>
+            <li>2nd place, Death Race. IUT Techathon</li>
+          </ul>
+            <p class="build-project-cap">Accelerate 2025.</p>
+          </div>
+        </div>
+        </div>
+        <div class="build-closing-band">
+          <figure class="build-closing-fig">
+            <img src="img/builds/shanto-smoke.webp" alt="Shamman Rahin Shanto grinning while holding a smoking robot in one hand" width="880" height="1100" loading="lazy" decoding="async">
+            <figcaption>Battle damage.</figcaption>
+          </figure>
+          <div class="build-closing-copy">
+        <p class="build-credit">Won by Team Blueprint, Shanto's robotics team at IUT.</p>
+            <p class="build-carry build-carry-closing">Lose. Fix it. Come back.</p>
+          </div>
         </div>
       </article>
-      <article class="build-slide" data-build-id="talos">
-        <div class="build-media-col">
-          <div class="talos-wrap">
-            <img src="img/builds/talos.webp" alt="Talos, the finished red and black self-driving car seen from the side" width="1300" height="812" loading="lazy" decoding="async">
-            <svg class="talos-callouts" viewBox="0 0 1300 812" aria-hidden="true">
-              <line x1="951.6" y1="191.6" x2="1020.5" y2="101.5"/><circle cx="951.6" cy="191.6" r="6"/><text x="1033.5" y="110.5" text-anchor="start">Camera</text>
-              <line x1="938.6" y1="349.2" x2="1079.0" y2="292.3"/><circle cx="938.6" cy="349.2" r="6"/><text x="1092.0" y="301.3" text-anchor="start">LiDAR</text>
-              <line x1="834.6" y1="466.9" x2="1079.0" y2="442.5"/><circle cx="834.6" cy="466.9" r="6"/><text x="1092.0" y="451.5" text-anchor="start">Steering</text>
+      <article class="build-slide build-slide-talos" data-build-id="talos">
+        <div class="build-cat-head">
+          <p class="build-counter">03 / 03</p>
+          <h3>Self-Driving Cars</h3>
+        </div>
+        <div class="build-project talos-project" data-project-id="talos-car" data-project-idx="0">
+          <div class="build-project-media">
+            <div class="talos-stage">
+              <div class="talos-video-wrap">
+                <div class="build-video-box talos-video-box">
+            <img class="build-video-still" src="img/builds/talos-run-still.webp" alt="Talos, the red self-driving car, navigating past coloured pillars on the competition track in Hyderabad" width="624" height="256" loading="lazy" decoding="async">
+            <video data-src="img/builds/talos-run.mp4" data-poster="img/builds/talos-run-still.webp" width="624" height="256" muted loop playsinline preload="none" aria-label="Talos, the red self-driving car, navigating past coloured pillars on the competition track in Hyderabad"></video>
+          </div>
+          <button class="build-play-btn" type="button" aria-pressed="false">Play Video</button>
+              </div>
+              <div class="talos-fallback-wrap">
+                <img src="img/builds/talos-three-quarter.webp" alt="Talos, the red and black self-driving car seen from a front three-quarter angle with camera above and LiDAR below" width="1300" height="882" loading="lazy" decoding="async">
+                <svg class="talos-callouts" viewBox="0 0 1300 882" aria-hidden="true">
+              <line x1="299.0" y1="198.5" x2="182.0" y2="127.9"/><circle cx="299.0" cy="198.5" r="6"/><text x="169.0" y="136.9" text-anchor="end">Camera</text>
+              <line x1="240.5" y1="348.4" x2="182.0" y2="330.8"/><circle cx="240.5" cy="348.4" r="6"/><text x="169.0" y="339.8" text-anchor="end">LiDAR</text>
+              <line x1="309.4" y1="507.1" x2="201.5" y2="762.9"/><circle cx="309.4" cy="507.1" r="6"/><text x="214.5" y="771.9" text-anchor="start">Steering</text>
             </svg>
+              </div>
+            </div>
+            <div class="talos-strip" aria-label="Talos photos">
+          <figure class="talos-thumb">
+            <button type="button" class="talos-thumb-btn" data-lightbox-idx="0" aria-label="View larger: Camera above. LiDAR below">
+              <img src="img/builds/talos-three-quarter.webp" alt="Talos front three-quarter view showing camera above and LiDAR below" width="1300" height="882" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Camera above. LiDAR below.</figcaption>
+          </figure>
+          <figure class="talos-thumb">
+            <button type="button" class="talos-thumb-btn" data-lightbox-idx="1" aria-label="View larger: Rear drive">
+              <img src="img/builds/talos-rear.webp" alt="Rear view of Talos showing rear axle gears and electronics" width="1100" height="1100" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Rear drive.</figcaption>
+          </figure>
+          <figure class="talos-thumb">
+            <button type="button" class="talos-thumb-btn" data-lightbox-idx="2" aria-label="View larger: Underside">
+              <img src="img/builds/talos-underside.webp" alt="Underside of Talos showing black baseplate, colour sensor, steering linkage, and rear drive gear cutout" width="1300" height="813" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Underside.</figcaption>
+          </figure>
+          <figure class="talos-thumb">
+            <button type="button" class="talos-thumb-btn" data-lightbox-idx="3" aria-label="View larger: The wing carries the name">
+              <img src="img/builds/talos-top.webp" alt="Overhead view of Talos showing the red rear wing carrying the Team Blueprint name" width="1000" height="1250" loading="lazy" decoding="async">
+            </button>
+            <figcaption>The wing carries the name.</figcaption>
+          </figure>
+        </div>
+          </div>
+          <div class="build-project-body">
+            <p class="build-project-words">Drives itself. Visa delays left us half a week for a month of work. It still took bronze in Asia-Pacific.</p>
+            <ul class="build-results">
+            <li>Bronze. Asia-Pacific Open Championship 2026, Hyderabad</li>
+            <li>National champion. Bangladesh 2026</li>
+          </ul>
+            <p class="build-project-cap"><span class="talos-cap-video">Hyderabad, September 2026. Nobody is steering.</span><span class="talos-cap-fallback">Camera above. LiDAR below.</span></p>
+            <p class="build-spec-line">Ackermann steering / Locked rear axle / 5:1 gearing</p>
+            <p class="build-credit">Built as Team Blueprint, with Azmain Sheikh Rubayed.</p>
+            <p class="build-carry">Steering that took three designs to get right.</p>
           </div>
         </div>
-        <div class="build-copy-col">
-          <p class="build-counter">03 / 03</p>
-          <h3>Talos, the self-driving car</h3>
-          <p class="build-words">Drives itself. Visa delays left us half a week for a month of work. It still took bronze in Asia-Pacific.</p>
-          <p class="build-spec-line">Ackermann steering / Locked rear axle / 5:1 gearing</p>
-          <p class="build-credit">Built as Team Blueprint, with Azmain Sheikh Rubayed.</p>
-          <p class="build-carry">Steering that took three designs to get right.</p>
+        <div class="talos-other">
+          <p class="talos-other-note">Other self-driving cars from Shanto's teams: 1st runner-up, FastRoboX 2026, BUBT. 3rd, national round, World Robotics Olympiad 2025.</p>
+          <figure class="talos-other-fig">
+            <img src="img/builds/fastrobox-cheque.webp" alt="Cropped photo of hands holding the 1st runner-up cheque from FastRoboX 2026 at BUBT" width="320" height="135" loading="lazy" decoding="async">
+          </figure>
         </div>
+        <script type="application/json" id="talos-gallery-data">[{"src":"img/builds/talos-three-quarter.webp","width":1300,"height":882,"alt":"Talos front three-quarter view showing camera above and LiDAR below","caption":"Camera above. LiDAR below.","callouts":true},{"src":"img/builds/talos-rear.webp","width":1100,"height":1100,"alt":"Rear view of Talos showing rear axle gears and electronics","caption":"Rear drive.","callouts":false},{"src":"img/builds/talos-underside.webp","width":1300,"height":813,"alt":"Underside of Talos showing black baseplate, colour sensor, steering linkage, and rear drive gear cutout","caption":"Underside.","callouts":false},{"src":"img/builds/talos-top.webp","width":1000,"height":1250,"alt":"Overhead view of Talos showing the red rear wing carrying the Team Blueprint name","caption":"The wing carries the name.","callouts":false}]</script>
+        <dialog class="talos-lightbox" id="talos-lightbox" aria-label="Talos photos">
+          <div class="talos-lightbox-bar">
+            <span class="talos-lightbox-count" data-lightbox-count>1 / 4</span>
+            <div class="talos-lightbox-actions">
+              <button type="button" class="build-nav-btn" data-lightbox-prev>Prev<span class="sr-only"> photo</span></button>
+              <button type="button" class="build-nav-btn" data-lightbox-next>Next<span class="sr-only"> photo</span></button>
+              <button type="button" class="build-nav-btn" data-lightbox-close>Close<span class="sr-only"> photo</span></button>
+            </div>
+          </div>
+          <div class="talos-lightbox-stage">
+            <img class="talos-lightbox-img" data-lightbox-img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1300" height="882">
+            <div class="talos-lightbox-callouts" data-lightbox-callouts hidden><svg class="talos-callouts" viewBox="0 0 1300 882" aria-hidden="true">
+              <line x1="299.0" y1="198.5" x2="182.0" y2="127.9"/><circle cx="299.0" cy="198.5" r="6"/><text x="169.0" y="136.9" text-anchor="end">Camera</text>
+              <line x1="240.5" y1="348.4" x2="182.0" y2="330.8"/><circle cx="240.5" cy="348.4" r="6"/><text x="169.0" y="339.8" text-anchor="end">LiDAR</text>
+              <line x1="309.4" y1="507.1" x2="201.5" y2="762.9"/><circle cx="309.4" cy="507.1" r="6"/><text x="214.5" y="771.9" text-anchor="start">Steering</text>
+            </svg></div>
+          </div>
+          <p class="talos-lightbox-cap" data-lightbox-cap></p>
+        </dialog>
       </article>
     </div>
   </div>

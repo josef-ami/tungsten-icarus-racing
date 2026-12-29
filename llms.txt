@@ -20,7 +20,73 @@ Led by Syed Subeh-Sadik Sholok (Military Institute of Science and Technology, MI
 - [Full factual dossier](https://josef-ami.github.io/tungsten-icarus-racing/llms-full.txt): Single-file Markdown reference combining all five pages, spec sheet, previous builds, press citations, and build log entries.
 - [Live parts JSON](https://josef-ami.github.io/tungsten-icarus-racing/data/parts.json): Machine-readable subsystem build status powering the live percentage (0%).
 - [Spec sheet JSON](https://josef-ami.github.io/tungsten-icarus-racing/data/specs.json): Calculated design figures for Meghnad.
-- [Previous builds JSON](https://josef-ami.github.io/tungsten-icarus-racing/data/builds.json): SCARLETTE, The Racers, and Talos.
+- [Previous builds JSON](https://josef-ami.github.io/tungsten-icarus-racing/data/builds.json): SCARLETTE, The Racers, and Self-Driving Cars (Talos).
+
+## Built Before Meghnad
+
+### 01. SCARLETTE, the robot arm
+
+Six joints. 3D-printed. Built by Shanto.
+
+Carries over: Motors that go exactly where they're told.
+
+### 02. The Racers
+
+The first one was held together with tape. It lost three contests. Shanto kept building.
+
+#### Line Follower
+
+It reads the line and drives itself. Fastest clean run wins.
+
+- Champion. Accelerate 2025, IUT
+- Champion. IUT Techathon
+- 1st runner-up. IGNITION 2026, KUET
+- 2nd runner-up. Traction, BRAC University
+- 3rd place. Techatron, UAP
+
+Practice run. Real speed.
+
+#### Robo Soccer
+
+The other robot is on its back. Shanto's is scoring.
+
+- Champion. Accelerate 2025, IUT
+
+Match at Traction, BRAC University.
+
+#### RC Racing
+
+Four motors. One ramp. Full contact.
+
+- Champion. Accelerate 2025, IUT
+- 2nd place, Death Race. IUT Techathon
+
+Accelerate 2025.
+
+Also: Champion, robo sumo. CYBERNAUTS 2026, NSU
+
+Won by Team Blueprint, Shanto's robotics team at IUT.
+
+Carries over: Lose. Fix it. Come back.
+
+### 03. Self-Driving Cars
+
+#### Talos
+
+Drives itself. Visa delays left us half a week for a month of work. It still took bronze in Asia-Pacific.
+
+- Bronze. Asia-Pacific Open Championship 2026, Hyderabad
+- National champion. Bangladesh 2026
+
+Hyderabad, September 2026. Nobody is steering.
+
+Ackermann steering / Locked rear axle / 5:1 gearing
+
+Built as Team Blueprint, with Azmain Sheikh Rubayed.
+
+Carries over: Steering that took three designs to get right.
+
+Other self-driving cars from Shanto's teams: 1st runner-up, FastRoboX 2026, BUBT. 3rd, national round, World Robotics Olympiad 2025.
 
 ## Verified press coverage
 

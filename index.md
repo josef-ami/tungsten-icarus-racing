@@ -39,26 +39,59 @@ Carries over: Motors that go exactly where they're told.
 
 The first one was held together with tape. It lost three contests. Shanto kept building.
 
-Line-following and sumo robots
+#### Line Follower
 
-- Champion, robo sumo. CYBERNAUTS 2026, NSU
-- Champion, line follower. Accelerate 2025, IUT
-- Champion, line follower. IUT Techathon
-- 1st runner-up, line follower. IGNITION 2026, KUET
+It reads the line and drives itself. Fastest clean run wins.
+
+- Champion. Accelerate 2025, IUT
+- Champion. IUT Techathon
+- 1st runner-up. IGNITION 2026, KUET
+- 2nd runner-up. Traction, BRAC University
+- 3rd place. Techatron, UAP
+
+Practice run. Real speed.
+
+#### Robo Soccer
+
+The other robot is on its back. Shanto's is scoring.
+
+- Champion. Accelerate 2025, IUT
+
+Match at Traction, BRAC University.
+
+#### RC Racing
+
+Four motors. One ramp. Full contact.
+
+- Champion. Accelerate 2025, IUT
+- 2nd place, Death Race. IUT Techathon
+
+Accelerate 2025.
+
+Also: Champion, robo sumo. CYBERNAUTS 2026, NSU
 
 Won by Team Blueprint, Shanto's robotics team at IUT.
 
 Carries over: Lose. Fix it. Come back.
 
-### 03. Talos, the self-driving car
+### 03. Self-Driving Cars
+
+#### Talos
 
 Drives itself. Visa delays left us half a week for a month of work. It still took bronze in Asia-Pacific.
+
+- Bronze. Asia-Pacific Open Championship 2026, Hyderabad
+- National champion. Bangladesh 2026
+
+Hyderabad, September 2026. Nobody is steering.
 
 Ackermann steering / Locked rear axle / 5:1 gearing
 
 Built as Team Blueprint, with Azmain Sheikh Rubayed.
 
 Carries over: Steering that took three designs to get right.
+
+Other self-driving cars from Shanto's teams: 1st runner-up, FastRoboX 2026, BUBT. 3rd, national round, World Robotics Olympiad 2025.
 
 ## Why Us
 

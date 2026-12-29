@@ -6,71 +6,194 @@
       "id": "scarlette",
       "num": "01",
       "name": "SCARLETTE, the robot arm",
-      "words": "Six joints. 3D-printed. Built by Shanto.",
       "carryover": "Motors that go exactly where they're told.",
-      "media": {
-        "type": "video",
-        "src": "img/builds/scarlette-arm.mp4",
-        "poster": "img/builds/scarlette-arm-still.webp",
-        "width": 480,
-        "height": 720,
-        "alt": "SCARLETTE, a 3D-printed six-joint robot arm moving under motor control",
-        "scrubbable": true,
-        "hint": "Drag to move it"
-      }
+      "projects": [
+        {
+          "id": "scarlette-arm",
+          "name": "SCARLETTE",
+          "words": "Six joints. 3D-printed. Built by Shanto.",
+          "media": {
+            "type": "video",
+            "src": "img/builds/scarlette-arm.mp4",
+            "poster": "img/builds/scarlette-arm-still.webp",
+            "width": 480,
+            "height": 720,
+            "alt": "SCARLETTE, a 3D-printed six-joint robot arm moving under motor control",
+            "scrubbable": true,
+            "hint": "Drag to move it"
+          }
+        }
+      ]
     },
     {
       "id": "racers",
       "num": "02",
       "name": "The Racers",
-      "words": "The first one was held together with tape. It lost three contests. Shanto kept building.",
-      "subtitle": "Line-following and sumo robots",
-      "wins": [
-        { "text": "Champion, robo sumo. CYBERNAUTS 2026, NSU" },
-        { "text": "Champion, line follower. Accelerate 2025, IUT" },
-        { "text": "Champion, line follower. IUT Techathon" },
-        { "text": "1st runner-up, line follower. IGNITION 2026, KUET", "highlight": true }
-      ],
+      "line": "The first one was held together with tape. It lost three contests. Shanto kept building.",
+      "also": "Also: Champion, robo sumo. CYBERNAUTS 2026, NSU",
       "credit": "Won by Team Blueprint, Shanto's robotics team at IUT.",
       "carryover": "Lose. Fix it. Come back.",
-      "media": {
-        "type": "video",
-        "src": "img/builds/racer-run.mp4",
-        "poster": "img/builds/racer-run-still.webp",
-        "width": 480,
-        "height": 700,
-        "alt": "Line-following robot running a practice track at real speed",
-        "caption": "Practice run. Real speed.",
-        "scrubbable": false
+      "closingPhoto": {
+        "src": "img/builds/shanto-smoke.webp",
+        "width": 880,
+        "height": 1100,
+        "alt": "Shamman Rahin Shanto grinning while holding a smoking robot in one hand",
+        "caption": "Battle damage."
       },
-      "proof": {
-        "src": "img/builds/shanto-ignition.webp",
-        "width": 720,
-        "height": 900,
-        "alt": "Shamman Rahin Shanto holding the 1st runner-up cheque from IGNITION 2026 at KUET",
-        "caption": "IGNITION 2026. 1st runner-up."
-      }
+      "projects": [
+        {
+          "id": "line-follower",
+          "name": "Line Follower",
+          "words": "It reads the line and drives itself. Fastest clean run wins.",
+          "results": [
+            { "text": "Champion. Accelerate 2025, IUT" },
+            { "text": "Champion. IUT Techathon" },
+            { "text": "1st runner-up. IGNITION 2026, KUET", "highlight": true },
+            { "text": "2nd runner-up. Traction, BRAC University" },
+            { "text": "3rd place. Techatron, UAP" }
+          ],
+          "caption": "Practice run. Real speed.",
+          "media": {
+            "type": "video",
+            "src": "img/builds/racer-run.mp4",
+            "poster": "img/builds/racer-run-still.webp",
+            "width": 480,
+            "height": 700,
+            "alt": "Line-following robot running a practice track",
+            "scrubbable": false
+          },
+          "companion": {
+            "src": "img/builds/shanto-ignition.webp",
+            "width": 720,
+            "height": 900,
+            "alt": "Shamman Rahin Shanto holding the 1st runner-up cheque from IGNITION 2026 at KUET",
+            "caption": "IGNITION 2026. 1st runner-up.",
+            "highlightProof": true
+          }
+        },
+        {
+          "id": "robo-soccer",
+          "name": "Robo Soccer",
+          "words": "The other robot is on its back. Shanto's is scoring.",
+          "results": [
+            { "text": "Champion. Accelerate 2025, IUT" }
+          ],
+          "caption": "Match at Traction, BRAC University.",
+          "media": {
+            "type": "video",
+            "src": "img/builds/soccer-goal.mp4",
+            "poster": "img/builds/soccer-goal-still.webp",
+            "width": 480,
+            "height": 600,
+            "alt": "Robo soccer match at Traction, BRAC University, with one robot tipped onto its back while the other pushes a yellow ball toward the corner box",
+            "scrubbable": false
+          },
+          "secondaryPhoto": {
+            "src": "img/builds/robo-soccer.webp",
+            "width": 960,
+            "height": 600,
+            "alt": "Two four-wheeled robots facing off on the green Accelerate 2025 soccer pitch with an orange ball near the goal",
+            "caption": "Accelerate 2025."
+          }
+        },
+        {
+          "id": "rc-racing",
+          "name": "RC Racing",
+          "words": "Four motors. One ramp. Full contact.",
+          "results": [
+            { "text": "Champion. Accelerate 2025, IUT" },
+            { "text": "2nd place, Death Race. IUT Techathon" }
+          ],
+          "caption": "Accelerate 2025.",
+          "media": {
+            "type": "image",
+            "src": "img/builds/rc-racing.webp",
+            "width": 760,
+            "height": 475,
+            "maxWidth": 760,
+            "alt": "Two four-wheeled RC cars colliding on a wooden ramp at Accelerate 2025"
+          }
+        }
+      ]
     },
     {
       "id": "talos",
       "num": "03",
-      "name": "Talos, the self-driving car",
-      "words": "Drives itself. Visa delays left us half a week for a month of work. It still took bronze in Asia-Pacific.",
-      "specLine": "Ackermann steering / Locked rear axle / 5:1 gearing",
+      "name": "Self-Driving Cars",
       "credit": "Built as Team Blueprint, with Azmain Sheikh Rubayed.",
       "carryover": "Steering that took three designs to get right.",
-      "media": {
-        "type": "image",
-        "src": "img/builds/talos.webp",
-        "width": 1300,
-        "height": 812,
-        "alt": "Talos, the finished red and black self-driving car seen from the side",
-        "callouts": [
-          { "label": "Camera",   "tx": 73.2, "ty": 23.6, "ex": 78.5, "ey": 12.5, "lx": 79.5, "ly": 12.5, "anchor": "start" },
-          { "label": "LiDAR",    "tx": 72.2, "ty": 43.0, "ex": 83.0, "ey": 36.0, "lx": 84.0, "ly": 36.0, "anchor": "start" },
-          { "label": "Steering", "tx": 64.2, "ty": 57.5, "ex": 83.0, "ey": 54.5, "lx": 84.0, "ly": 54.5, "anchor": "start" }
-        ]
-      }
+      "otherNote": "Other self-driving cars from Shanto's teams: 1st runner-up, FastRoboX 2026, BUBT. 3rd, national round, World Robotics Olympiad 2025.",
+      "otherPhoto": {
+        "src": "img/builds/fastrobox-cheque.webp",
+        "width": 320,
+        "height": 135,
+        "alt": "Cropped photo of hands holding the 1st runner-up cheque from FastRoboX 2026 at BUBT"
+      },
+      "projects": [
+        {
+          "id": "talos-car",
+          "name": "Talos",
+          "words": "Drives itself. Visa delays left us half a week for a month of work. It still took bronze in Asia-Pacific.",
+          "results": [
+            { "text": "Bronze. Asia-Pacific Open Championship 2026, Hyderabad" },
+            { "text": "National champion. Bangladesh 2026" }
+          ],
+          "caption": "Hyderabad, September 2026. Nobody is steering.",
+          "specLine": "Ackermann steering / Locked rear axle / 5:1 gearing",
+          "media": {
+            "type": "video",
+            "src": "img/builds/talos-run.mp4",
+            "poster": "img/builds/talos-run-still.webp",
+            "width": 624,
+            "height": 256,
+            "alt": "Talos, the red self-driving car, navigating past coloured pillars on the competition track in Hyderabad",
+            "scrubbable": false
+          },
+          "fallbackImage": {
+            "src": "img/builds/talos-three-quarter.webp",
+            "width": 1300,
+            "height": 882,
+            "alt": "Talos, the red and black self-driving car seen from a front three-quarter angle with camera above and LiDAR below",
+            "caption": "Camera above. LiDAR below.",
+            "callouts": [
+              { "label": "Camera",   "tx": 23.0, "ty": 22.5, "ex": 14.0, "ey": 14.5, "lx": 13.0, "ly": 14.5, "anchor": "end" },
+              { "label": "LiDAR",    "tx": 18.5, "ty": 39.5, "ex": 14.0, "ey": 37.5, "lx": 13.0, "ly": 37.5, "anchor": "end" },
+              { "label": "Steering", "tx": 23.8, "ty": 57.5, "ex": 15.5, "ey": 86.5, "lx": 16.5, "ly": 86.5, "anchor": "start" }
+            ]
+          },
+          "gallery": [
+            {
+              "src": "img/builds/talos-three-quarter.webp",
+              "width": 1300,
+              "height": 882,
+              "alt": "Talos front three-quarter view showing camera above and LiDAR below",
+              "caption": "Camera above. LiDAR below.",
+              "callouts": true
+            },
+            {
+              "src": "img/builds/talos-rear.webp",
+              "width": 1100,
+              "height": 1100,
+              "alt": "Rear view of Talos showing rear axle gears and electronics",
+              "caption": "Rear drive."
+            },
+            {
+              "src": "img/builds/talos-underside.webp",
+              "width": 1300,
+              "height": 813,
+              "alt": "Underside of Talos showing black baseplate, colour sensor, steering linkage, and rear drive gear cutout",
+              "caption": "Underside."
+            },
+            {
+              "src": "img/builds/talos-top.webp",
+              "width": 1000,
+              "height": 1250,
+              "alt": "Overhead view of Talos showing the red rear wing carrying the Team Blueprint name",
+              "caption": "The wing carries the name."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

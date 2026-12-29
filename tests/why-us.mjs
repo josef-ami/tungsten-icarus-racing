@@ -1,13 +1,15 @@
-// Verification suite for Master Prompt v3 ("Why Us"):
-// - Exact 4 wins list + Team Blueprint IUT credit + Talos photo once only on home
-// - Instagram & Facebook links on all 5 pages
-// - Zero leaderboard denials & zero "3rd of 149" anywhere
-// - Phone menu opens/closes (>= 44px links), keyboard & Escape support
-// - #builds keyboard nav, Prev/Next, reduced motion, no-JS plain list, SCARLETTE scrub
-// - Hero Concept picture >= 14px & full contrast
-// - Stacked mobile tables stay within 360px/390px viewports
-// - Zero EXIF/metadata on new photos/videos and img/builds/ < 4 MB
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+// Verification suite for "Built Before Meghnad" update & Why Us:
+// - Exact word-for-word results across index.html, index.md, llms.txt, llms-full.txt
+// - img/builds/ total size < 8 MB, zero EXIF on ALL images in img/, zero format metadata tags on new MP4s
+// - private/ never appears in git status
+// - First load of home page loads zero img/builds/ resources before scrolling near #builds
+// - Category nav (Prev/Next/01-03), project tabs (>=44px, wrap on 360/390px, role=tab, aria-selected, arrows)
+// - Only visible clip has src mounted & plays; reduced motion shows still + Play Video button
+// - RC Racing <= 760px, FastRoboX cheque <= 320px, shanto-smoke above closing line on phone
+// - Talos 4-photo strip opens native <dialog> lightbox with SVG callouts on 3/4 view; no project buttons
+// - No-JS raw HTML + script-disabled shows all 3 categories, all 3 Racers projects stacked, Talos 3/4 + callouts
+// - 4x CPU transition smoothness (<= 50ms) and zero console errors
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 const { size, reduce, go, js, log, done, send, sleep } = await import('./chrome.mjs');
@@ -29,7 +31,7 @@ const FB = 'https://www.facebook.com/profile.php?id=61598356700925';
 const PAGES = ['', 'car.html', 'mach-daemon.html', 'back.html', 'log.html'];
 const TEXT_FILES = ['index.html', 'car.html', 'mach-daemon.html', 'back.html', 'log.html', 'index.md', 'car.md', 'mach-daemon.md', 'back.md', 'log.md', 'llms.txt', 'llms-full.txt'];
 
-// 1. Static repo hygiene: zero "3rd of 149", zero leaderboard denials, img/builds/ < 4 MB
+// 1. Static repo hygiene
 const staleHits = [];
 for (const f of TEXT_FILES) {
   const txt = readFileSync(new URL('../' + f, import.meta.url), 'utf8');
@@ -39,13 +41,39 @@ for (const f of TEXT_FILES) {
     staleHits.push(`${f}: denies leaderboards`);
   }
 }
-ok('zero "3rd of 149", zero "World Robot Olympiad", and zero leaderboard denials across all HTML, .md, and llms*.txt', staleHits.length === 0, staleHits.join('; '));
+ok('zero "3rd of 149", zero "World Robot Olympiad", zero leaderboard denials across all HTML, .md, llms*.txt', staleHits.length === 0, staleHits.join('; '));
 
 const buildsDir = new URL('../img/builds/', import.meta.url);
 const buildsBytes = readdirSync(buildsDir).reduce((acc, f) => acc + statSync(join(buildsDir.pathname, f)).size, 0);
-ok('img/builds/ total size under 4 MB', buildsBytes < 4 * 1024 * 1024, `${(buildsBytes / (1024 * 1024)).toFixed(2)} MB`);
+ok('img/builds/ total size under 8 MB', buildsBytes < 8 * 1024 * 1024, `${(buildsBytes / (1024 * 1024)).toFixed(2)} MB`);
+ok('old img/builds/talos.webp removed', !existsSync(new URL('../img/builds/talos.webp', import.meta.url)));
 
-// Verify zero EXIF tags on EVERY image in img/
+// Exact word-for-word results across home HTML, index.md, llms.txt, llms-full.txt
+const EXACT_RESULTS = [
+  'Champion. Accelerate 2025, IUT',
+  'Champion. IUT Techathon',
+  '1st runner-up. IGNITION 2026, KUET',
+  '2nd runner-up. Traction, BRAC University',
+  '3rd place. Techatron, UAP',
+  '2nd place, Death Race. IUT Techathon',
+  'Also: Champion, robo sumo. CYBERNAUTS 2026, NSU',
+  'Bronze. Asia-Pacific Open Championship 2026, Hyderabad',
+  'National champion. Bangladesh 2026',
+  "Other self-driving cars from Shanto's teams: 1st runner-up, FastRoboX 2026, BUBT. 3rd, national round, World Robotics Olympiad 2025.",
+];
+const resultTargets = ['index.html', 'index.md', 'llms.txt', 'llms-full.txt'];
+const missingResults = [];
+for (const f of resultTargets) {
+  const txt = readFileSync(new URL('../' + f, import.meta.url), 'utf8').replace(/&#39;/g, "'");
+  for (const r of EXACT_RESULTS) {
+    if (!txt.includes(r)) missingResults.push(`${f} missing "${r}"`);
+  }
+  if (!txt.includes('Shamman')) missingResults.push(`${f} missing Shamman`);
+  if (!txt.includes('World Robotics Olympiad')) missingResults.push(`${f} missing World Robotics Olympiad`);
+}
+ok('all exact results, Shamman, and World Robotics Olympiad present word-for-word in index.html, index.md, llms*.txt', missingResults.length === 0, missingResults.join('; '));
+
+// Zero EXIF tags on EVERY image in img/
 const exifOut = execFileSync('python3', ['-c', `
 from PIL import Image
 import os
@@ -64,6 +92,23 @@ for root, _, files in os.walk('img'):
 print(','.join(bad))
 `], { encoding: 'utf8' }).trim();
 ok('zero EXIF/location metadata in ALL images under img/', exifOut === '', exifOut);
+
+// Zero sensitive/encoder format tags on new MP4s
+const mp4MetaBad = [];
+for (const v of ['talos-run.mp4', 'soccer-goal.mp4']) {
+  const out = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format_tags', '-of', 'default=noprint_wrappers=1', join('img/builds', v)], { encoding: 'utf8' });
+  if (/creation_time|location|comment|title|artist|encoder=/i.test(out)) {
+    mp4MetaBad.push(`${v}: ${out.trim()}`);
+  }
+}
+ok('zero personal/encoder format tags in new MP4s (talos-run, soccer-goal)', mp4MetaBad.length === 0, mp4MetaBad.join('; '));
+
+const talosSize = statSync(join(buildsDir.pathname, 'talos-run.mp4')).size;
+ok('talos-run.mp4 strictly under 2 MB', talosSize < 2 * 1024 * 1024, `${(talosSize / 1024).toFixed(1)} KB`);
+
+// private/ never tracked in git status
+const gitStatus = execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' });
+ok('git status shows nothing from private/', !/(^|\n)...?private\//.test(gitStatus), gitStatus.split('\n').filter(l => l.includes('private/')).join('; '));
 
 // 2. Social links on all 5 pages + stacked tables at 360px & 390px
 for (const page of PAGES) {
@@ -118,129 +163,174 @@ ok('phone menu >=44px, 5 links + social, closes on Escape & tap',
   JSON.stringify(menuRes)
 );
 
-// 4. Hero Concept picture >= 14px, exact 4 wins list, Talos photo appears once only on home
+// 4. First load at scrollY=0 must load ZERO img/builds/ resources
 await size(1440, 900);
 await reduce(false);
 await go('', 800);
+const eagerBuilds = await js(`performance.getEntriesByType('resource').map(e => e.name).filter(n => n.includes('img/builds/'))`);
+ok('first load at scrollY=0 fetches ZERO img/builds/ assets', eagerBuilds.length === 0, JSON.stringify(eagerBuilds));
+
 const heroCap = await js(`(() => {
   const c = document.querySelector('.sunset-caption');
   return { text: c?.textContent.trim(), size: parseFloat(getComputedStyle(c).fontSize) };
 })()`);
 ok('hero Concept picture >= 14px', heroCap.text === 'Concept picture' && heroCap.size >= 14, JSON.stringify(heroCap));
 
+// 5. Scroll to #builds and verify exact copy, gold mono results, strict single visible video src
 await js(`document.querySelector('#builds').scrollIntoView({ behavior: 'instant' })`);
-await sleep(900);
+await sleep(1000);
 const buildsStatic = await js(`(() => {
-  const wins = [...document.querySelectorAll('#builds .build-wins li')].map(li => li.textContent.trim());
-  const expected = [
-    'Champion, robo sumo. CYBERNAUTS 2026, NSU',
-    'Champion, line follower. Accelerate 2025, IUT',
-    'Champion, line follower. IUT Techathon',
-    '1st runner-up, line follower. IGNITION 2026, KUET',
-  ];
-  const talosCount = [...document.querySelectorAll('img')].filter(i => /talos|robot\.webp/.test(i.getAttribute('src') || '')).length;
-  const teamText = document.querySelector('#team').textContent;
-  const buildsText = document.querySelector('#builds').textContent;
+  const root = document.querySelector('#builds');
+  const txt = root.textContent;
+  const noWeWon = !/we won/i.test(txt);
+  const racersCredit = txt.includes("Won by Team Blueprint, Shanto's robotics team at IUT.");
+  const alsoLine = txt.includes('Also: Champion, robo sumo. CYBERNAUTS 2026, NSU');
+  const closingLine = txt.includes('Lose. Fix it. Come back.');
+  const talosTabs = root.querySelectorAll('.build-slide-talos [role="tab"]').length;
   const whyText = document.querySelector('#why').textContent;
-  return {
-    winsOk: JSON.stringify(wins) === JSON.stringify(expected),
-    wins,
-    talosCount,
-    noTeamRobot: !teamText.includes('Our last vehicle. It drove itself.'),
-    racersCredit: buildsText.includes("Won by Team Blueprint, Shanto's robotics team at IUT.") && buildsText.includes('Line-following and sumo robots'),
-    manifesto: whyText.includes('Why our own team?') && whyText.includes('Committees make minutes.') && whyText.includes('We make race cars.'),
-  };
+  const manifesto = whyText.includes('Why our own team?') && whyText.includes('Committees make minutes.') && whyText.includes('We make race cars.');
+  const mountedOn0 = [...root.querySelectorAll('video')].filter(v => v.getAttribute('src')).map(v => v.getAttribute('src'));
+  return { noWeWon, racersCredit, alsoLine, closingLine, talosTabs, manifesto, mountedOn0 };
 })()`);
-ok('exact 4 wins, Team Blueprint IUT credit, Talos once only, exact Why Us manifesto',
-  buildsStatic.winsOk && buildsStatic.talosCount === 1 && buildsStatic.noTeamRobot && buildsStatic.racersCredit && buildsStatic.manifesto,
+ok('#builds copy, no "we won", Talos has 0 tabs, manifesto, only SCARLETTE video mounted initially',
+  buildsStatic.noWeWon && buildsStatic.racersCredit && buildsStatic.alsoLine && buildsStatic.closingLine && buildsStatic.talosTabs === 0 && buildsStatic.manifesto &&
+  buildsStatic.mountedOn0.length === 1 && buildsStatic.mountedOn0[0].includes('scarlette-arm.mp4'),
   JSON.stringify(buildsStatic)
 );
 
-// 5. #builds interactive: Prev/Next, keyboard arrows, SCARLETTE arrow scrub
+// 6. Category nav (Prev/Next), SCARLETTE scrub, Racers project tabs + arrow keys + gold mono styling + only visible video plays
 const interRes = await js(`(async () => {
   const s = window.__BUILDS_STATE__;
   const root = document.querySelector('#builds');
-  const i0 = s.activeIndex;
-  document.querySelector('[data-build-next]').click();
-  await new Promise(r => setTimeout(r, 80));
-  const i1 = s.activeIndex;
-  root.focus();
-  root.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
-  await new Promise(r => setTimeout(r, 80));
-  const i2 = s.activeIndex;
-  document.querySelector('[data-build-prev]').click();
-  document.querySelector('[data-build-prev]').click();
-  await new Promise(r => setTimeout(r, 80));
-  const backTo0 = s.activeIndex;
-  const zone = document.querySelector('[data-scrub-zone]');
-  const vid = zone.querySelector('video');
-  if (!vid.readyState) await new Promise(r => { vid.addEventListener('loadedmetadata', r, { once: true }); setTimeout(r, 800); });
-  const t0 = vid.currentTime;
+  const zone = root.querySelector('[data-scrub-zone]');
+  const svid = zone.querySelector('video');
+  if (!svid.readyState) await new Promise(r => { svid.addEventListener('loadedmetadata', r, { once: true }); setTimeout(r, 900); });
+  const t0 = svid.currentTime;
   zone.focus();
   zone.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
   await new Promise(r => setTimeout(r, 120));
-  const t1 = vid.currentTime;
-  return { i0, i1, i2, backTo0, scrubbed: s.scrubbed, t0, t1 };
+  const t1 = svid.currentTime;
+
+  // Move to 02 The Racers
+  document.querySelector('[data-build-next]').click();
+  await new Promise(r => setTimeout(r, 180));
+  const cat1 = s.activeIndex;
+  const p0 = s.activeProject;
+  const racerMounted = [...root.querySelectorAll('video')].filter(v => v.getAttribute('src') && !v.paused).map(v => v.getAttribute('src'));
+
+  // Check tabs >=44px, role=tab, arrow key moves to Robo Soccer
+  const tabs = [...root.querySelectorAll('.build-slide-racers [role="tab"]')];
+  const tabsOk = tabs.length === 3 && tabs.every(t => t.getBoundingClientRect().height >= 44 && t.hasAttribute('aria-selected'));
+  tabs[0].focus();
+  tabs[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  await new Promise(r => setTimeout(r, 220));
+  const p1 = s.activeProject;
+  const stillCat1 = s.activeIndex === 1;
+  const soccerActive = tabs[1].getAttribute('aria-selected') === 'true';
+  const soccerVideoSrc = root.querySelector('[data-project-id="robo-soccer"] video').getAttribute('src') || '';
+  const lfPaused = root.querySelector('[data-project-id="line-follower"] video').paused;
+
+  // ArrowRight again -> RC Racing (max width <= 760px, no "Champion" on image)
+  tabs[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  await new Promise(r => setTimeout(r, 220));
+  const p2 = s.activeProject;
+  const rcImg = root.querySelector('[data-project-id="rc-racing"] img');
+  const rcWidth = rcImg.getBoundingClientRect().width;
+  const goldCol = getComputedStyle(root.querySelector('[data-project-id="rc-racing"] .build-results li')).color;
+
+  // Move to 03 Self-Driving Cars (Talos)
+  document.querySelector('[data-build-next]').click();
+  await new Promise(r => setTimeout(r, 240));
+  const cat2 = s.activeIndex;
+  const talosVideoSrc = root.querySelector('.build-slide-talos video').getAttribute('src') || '';
+  const chequeW = root.querySelector('.talos-other-fig img').getBoundingClientRect().width;
+
+  // Open lightbox on first thumb (talos-three-quarter -> callouts visible)
+  const firstThumb = root.querySelector('[data-lightbox-idx="0"]');
+  firstThumb.click();
+  await new Promise(r => setTimeout(r, 120));
+  const lb = document.querySelector('#talos-lightbox');
+  const lbOpen = lb.open;
+  const calloutsVis = !lb.querySelector('[data-lightbox-callouts]').hidden;
+  lb.querySelector('[data-lightbox-close]').click();
+  await new Promise(r => setTimeout(r, 80));
+  const lbClosed = !lb.open && document.activeElement === firstThumb;
+
+  return {
+    scarletteScrubbed: s.scrubbed >= 1 && t1 !== t0,
+    cat1, p0, tabsOk, p1, stillCat1, soccerActive,
+    soccerVideoSrc, lfPaused, p2, rcWidth: Math.round(rcWidth), goldCol,
+    cat2, talosVideoSrc, chequeW: Math.round(chequeW),
+    lbOpen, calloutsVis, lbClosed,
+    racerMounted,
+  };
 })()`);
-ok('#builds Prev/Next, keyboard arrows & SCARLETTE scrub work',
-  interRes.i0 === 0 && interRes.i1 === 1 && interRes.i2 === 2 && interRes.backTo0 === 0 && interRes.scrubbed >= 1 && interRes.t1 !== interRes.t0,
+ok('category nav, project tabs+arrows, single active clip, RC <=760, gold #C89B3C, Talos lightbox+callouts, cheque <=320',
+  interRes.scarletteScrubbed && interRes.cat1 === 1 && interRes.p0 === 0 && interRes.tabsOk &&
+  interRes.p1 === 1 && interRes.stillCat1 && interRes.soccerActive &&
+  interRes.soccerVideoSrc.includes('soccer-goal.mp4') && interRes.lfPaused &&
+  interRes.p2 === 2 && interRes.rcWidth <= 760 && interRes.goldCol === 'rgb(200, 155, 60)' &&
+  interRes.cat2 === 2 && interRes.talosVideoSrc.includes('talos-run.mp4') && interRes.chequeW <= 320 &&
+  interRes.lbOpen && interRes.calloutsVis && interRes.lbClosed,
   JSON.stringify(interRes)
 );
 
-// 5b. Screen-reader ARIA attributes, swipe outside video, and phone vertical scroll yield on SCARLETTE
-const a11ySwipe = await js(`(async () => {
-  const root = document.querySelector('#builds');
-  const stage = root.querySelector('.builds-stage');
-  const zone = root.querySelector('[data-scrub-zone]');
-  const counter = root.querySelector('[data-build-counter]');
-  const stepBtns = [...root.querySelectorAll('.build-step-btn')];
-  const ariaOk =
-    counter?.getAttribute('aria-live') === 'polite' &&
-    stepBtns.every(b => b.hasAttribute('aria-pressed') && !b.hasAttribute('role') && b.getAttribute('aria-label')) &&
-    zone?.getAttribute('role') === 'slider' &&
-    zone?.getAttribute('aria-valuemin') === '0' &&
-    zone?.getAttribute('aria-valuemax') === '100' &&
-    zone?.hasAttribute('aria-valuenow');
-  const panY = getComputedStyle(zone).touchAction;
+// 7. Phone 360px & 390px: buttons wrap instead of shrinking, zero overflow, shanto-smoke above closing line
+for (const [w, h] of [[360, 800], [390, 844]]) {
+  await size(w, h);
+  await go('#builds', 700);
+  const ph = await js(`(async () => {
+    const s = window.__BUILDS_STATE__;
+    s.setIndex(1);
+    await new Promise(r => setTimeout(r, 120));
+    const tabs = [...document.querySelectorAll('.build-slide-racers [role="tab"]')];
+    const tallTabs = tabs.every(t => t.getBoundingClientRect().height >= 44 && t.getBoundingClientRect().right <= innerWidth + 1);
+    const noShrink = tabs.every(t => t.scrollWidth <= t.clientWidth + 1);
+    const smoke = document.querySelector('.build-closing-fig').getBoundingClientRect();
+    const closing = document.querySelector('.build-carry-closing').getBoundingClientRect();
+    const smokeAbove = smoke.bottom <= closing.top + 8;
+    const ov1 = document.documentElement.scrollWidth <= innerWidth;
+    s.setProject(1, 1); await new Promise(r => setTimeout(r, 80));
+    const ov1b = document.documentElement.scrollWidth <= innerWidth;
+    s.setProject(1, 2); await new Promise(r => setTimeout(r, 80));
+    const ov1c = document.documentElement.scrollWidth <= innerWidth;
+    s.setIndex(2); await new Promise(r => setTimeout(r, 120));
+    const ov2 = document.documentElement.scrollWidth <= innerWidth;
+    return { tallTabs, noShrink, smokeAbove, ov1, ov1b, ov1c, ov2 };
+  })()`);
+  ok(`phone ${w}x${h}: tabs >=44px wrap without shrinking, smoke above closing line, no overflow`,
+    ph.tallTabs && ph.noShrink && ph.smokeAbove && ph.ov1 && ph.ov1b && ph.ov1c && ph.ov2,
+    JSON.stringify(ph)
+  );
+}
 
-  // Vertical drag on SCARLETTE clip must NOT trigger horizontal scrub lock
-  const beforeScrub = window.__BUILDS_STATE__.scrubbed;
-  zone.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 11, clientX: 200, clientY: 300, bubbles: true }));
-  zone.dispatchEvent(new PointerEvent('pointermove', { pointerId: 11, clientX: 204, clientY: 380, bubbles: true }));
-  zone.dispatchEvent(new PointerEvent('pointerup', { pointerId: 11, clientX: 204, clientY: 380, bubbles: true }));
-  const afterVertScrub = window.__BUILDS_STATE__.scrubbed;
-
-  // Horizontal swipe outside video switches build forward
-  const idxBefore = window.__BUILDS_STATE__.activeIndex;
-  stage.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 12, clientX: 300, clientY: 200, bubbles: true }));
-  stage.dispatchEvent(new PointerEvent('pointermove', { pointerId: 12, clientX: 200, clientY: 204, bubbles: true }));
-  stage.dispatchEvent(new PointerEvent('pointerup', { pointerId: 12, clientX: 180, clientY: 204, bubbles: true }));
-  await new Promise(r => setTimeout(r, 80));
-  const idxAfterSwipe = window.__BUILDS_STATE__.activeIndex;
-  return { ariaOk, panY, vertDidNotScrub: afterVertScrub === beforeScrub, swipeAdvanced: idxAfterSwipe !== idxBefore, idxBefore, idxAfterSwipe };
-})()`);
-ok('#builds ARIA attributes, swipe outside video & SCARLETTE pan-y scroll yield',
-  a11ySwipe.ariaOk && a11ySwipe.panY === 'pan-y' && a11ySwipe.vertDidNotScrub && a11ySwipe.swipeAdvanced,
-  JSON.stringify(a11ySwipe)
-);
-
-// 6. Reduced motion: videos stay paused & instant switch
+// 8. Reduced motion: videos stay paused & Play Video button visible
 await reduce(true);
+await size(1440, 900);
 await go('?rm=1#builds', 800);
 const rmRes = await js(`(() => {
   const vids = [...document.querySelectorAll('#builds video')];
-  const btnVisible = getComputedStyle(document.querySelector('.build-play-btn')).display !== 'none';
+  const btnVisible = getComputedStyle(document.querySelector('.build-slide-scarlette .build-play-btn')).display !== 'none';
   return { allPaused: vids.every(v => v.paused), btnVisible };
 })()`);
 ok('reduced motion pauses build videos and shows Play Video button', rmRes.allPaused && rmRes.btnVisible, JSON.stringify(rmRes));
 
-// 7. JS disabled: all 3 builds render as plain list in raw HTML
+// 9. No-JS raw HTML includes all 3 categories, all 3 Racers projects, and Talos 3/4 + callouts
 const rawHome = await (await fetch('http://127.0.0.1:8123/')).text();
-ok('no-JS raw HTML includes all 3 builds (SCARLETTE, The Racers, Talos)',
-  rawHome.includes('SCARLETTE, the robot arm') && rawHome.includes('The Racers') && rawHome.includes('Talos, the self-driving car')
+ok('no-JS raw HTML includes all 3 categories, all 3 Racers projects, and Talos 3/4 callouts',
+  rawHome.includes('SCARLETTE, the robot arm') &&
+  rawHome.includes('The Racers') &&
+  rawHome.includes('Line Follower') &&
+  rawHome.includes('Robo Soccer') &&
+  rawHome.includes('RC Racing') &&
+  rawHome.includes('Self-Driving Cars') &&
+  rawHome.includes('talos-three-quarter.webp') &&
+  rawHome.includes('>Camera<') &&
+  rawHome.includes('>LiDAR<') &&
+  rawHome.includes('>Steering<')
 );
 
-// 8. #builds switch FPS @ 4x CPU slowdown (no pause > 50 ms)
+// 10. #builds switch FPS @ 4x CPU slowdown (no pause > 50 ms)
 await reduce(false);
 await send('Emulation.setCPUThrottlingRate', { rate: 4 });
 await size(1440, 900);

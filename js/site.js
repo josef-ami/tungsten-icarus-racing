@@ -447,7 +447,7 @@
     observeLazy('#sponsor', '150% 0px', ensureSponsor);
   }
   if ($('#app')) observeLazy('#app', '180% 0px', ensureFire);
-  if ($('#builds')) ensureBuilds();
+  if ($('#builds')) observeLazy('#builds', '150% 0px', ensureBuilds);
   if ($('#fly')) observeLazy('#fly', '200% 0px', ensureFly);
 
   // Immediately warm target section scripts on direct hash load or nav link click

@@ -1677,6 +1677,13 @@ span[id] {
   border-top: 1px solid rgba(232, 234, 237, 0.12);
 }
 
+.build-slide-racers,
+.build-slide-talos {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 2.4vw, 28px);
+  align-items: stretch;
+}
+
 .builds.is-interactive .build-slide {
   border-top: 1px solid rgba(232, 234, 237, 0.16);
   padding: clamp(20px, 2.8vw, 32px) 0 8px;
@@ -1684,6 +1691,235 @@ span[id] {
 
 .builds.is-interactive .build-slide[hidden] {
   display: none;
+}
+
+.build-cat-head h3 {
+  margin: 0 0 0.35em;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.1vw, 2.65rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.build-cat-line {
+  margin: 0 0 14px;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--text-soft);
+  max-width: 58ch;
+}
+
+.build-project-tabs {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+}
+
+.builds.is-interactive .build-project-tabs {
+  display: flex;
+}
+
+.build-project-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--text-soft);
+  border: 1px solid rgba(232, 234, 237, 0.24);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.build-project-tab:hover {
+  color: var(--text);
+  border-color: rgba(232, 234, 237, 0.68);
+}
+
+.build-project-tab.is-active {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(200, 155, 60, 0.08);
+}
+
+.build-also {
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.build-projects-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.builds.is-interactive .build-projects-stage {
+  gap: 0;
+}
+
+.build-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px 0 0;
+  border-top: 1px solid rgba(232, 234, 237, 0.12);
+}
+
+@media (min-width: 960px) {
+  .build-project {
+    grid-template-columns: minmax(0, 1.32fr) minmax(290px, 0.88fr);
+    gap: clamp(24px, 3.6vw, 48px);
+    align-items: start;
+  }
+  .build-project-heading {
+    grid-column: 1 / -1;
+  }
+  .build-project-body {
+    padding-top: 4px;
+  }
+  .talos-project {
+    grid-template-columns: minmax(0, 1.38fr) minmax(280px, 0.82fr);
+  }
+}
+
+.builds.is-interactive .build-project {
+  padding-top: 18px;
+}
+
+.builds.is-interactive .build-project[hidden] {
+  display: none;
+}
+
+.build-project-heading {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  color: var(--text);
+}
+
+.builds.is-interactive .build-project-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.build-project-media {
+  width: 100%;
+}
+
+.build-media-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(160px, 0.88fr);
+  gap: clamp(14px, 2vw, 24px);
+  align-items: start;
+}
+
+.build-media-pair-soccer {
+  grid-template-columns: minmax(0, 1.08fr) minmax(180px, 1fr);
+}
+
+.build-media-primary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  background: #000;
+  padding: 10px;
+}
+
+.build-secondary-fig {
+  margin: 0;
+}
+
+.build-secondary-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.build-secondary-fig figcaption {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.build-photo-box {
+  width: 100%;
+  max-width: 760px;
+  background: #000;
+}
+
+.build-photo-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.build-project-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 58ch;
+}
+
+.build-project-words {
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.build-results {
+  list-style: none;
+  margin: 2px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.build-results li {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.32vw, 1.18rem);
+  line-height: 1.35;
+  color: var(--gold);
+  padding-left: 12px;
+  border-left: 2px solid rgba(200, 155, 60, 0.48);
+  overflow-wrap: anywhere;
+}
+
+.build-results li.is-lit {
+  border-left-color: var(--gold);
+  color: #e4b855;
+}
+
+.build-project-cap {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: var(--text-dim);
 }
 
 .build-media-col {
@@ -1713,12 +1949,35 @@ span[id] {
   outline-offset: 4px;
 }
 
-.build-video-box video {
+.build-video-still {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 62svh;
   object-fit: contain;
   background: #000;
+  transition: opacity 0.2s ease;
+}
+
+.build-video-box video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.build-video-box.is-playing video {
+  opacity: 1;
+}
+
+.build-video-box.is-playing .build-video-still {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .build-hint {
@@ -1734,6 +1993,7 @@ span[id] {
   color: var(--text);
   pointer-events: none;
   transition: opacity 0.25s ease;
+  z-index: 2;
 }
 
 .build-hint.is-hidden {
@@ -1763,17 +2023,114 @@ span[id] {
   align-self: flex-start;
 }
 
-.talos-wrap {
+/* Closing photo band for 02. The Racers */
+.build-closing-band {
+  display: grid;
+  grid-template-columns: minmax(220px, 380px) minmax(0, 1fr);
+  gap: clamp(20px, 3.6vw, 48px);
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(232, 234, 237, 0.14);
+}
+
+.build-closing-fig {
+  margin: 0;
+}
+
+.build-closing-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.build-closing-fig figcaption {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: var(--text-dim);
+}
+
+.build-closing-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.build-closing-copy .build-carry-closing {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* 03. Self-Driving Cars (Talos) */
+.talos-project {
+  border-top: 0;
+  padding-top: 0;
+  gap: 18px;
+}
+
+.talos-stage {
+  width: 100%;
+  max-width: 780px;
+  background: #000;
+  padding: 10px;
+}
+
+.talos-video-wrap {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.talos-video-box {
+  max-width: 780px;
+}
+
+.talos-fallback-wrap {
   position: relative;
+  display: block;
   width: 100%;
   max-width: 780px;
   margin: 0 auto;
 }
 
-.talos-wrap img {
+.talos-fallback-wrap img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.builds.is-interactive .talos-stage:not(.is-video-fallback) .talos-video-wrap {
+  display: flex;
+}
+
+.builds.is-interactive .talos-stage:not(.is-video-fallback) .talos-fallback-wrap {
+  display: none;
+}
+
+.talos-cap-video {
+  display: none;
+}
+
+.talos-cap-fallback {
+  display: inline;
+}
+
+.builds.is-interactive .build-slide-talos:not(.is-video-fallback) .talos-cap-video {
+  display: inline;
+}
+
+.builds.is-interactive .build-slide-talos:not(.is-video-fallback) .talos-cap-fallback {
+  display: none;
 }
 
 .talos-callouts {
@@ -1786,7 +2143,7 @@ span[id] {
 
 .talos-callouts line {
   stroke: #FF4D00;
-  stroke-width: 1.8;
+  stroke-width: 2.2;
 }
 
 .talos-callouts circle {
@@ -1796,12 +2153,157 @@ span[id] {
 .talos-callouts text {
   font-family: var(--mono);
   font-weight: 500;
-  font-size: 26px;
+  font-size: 28px;
   fill: #E8EAED;
   paint-order: stroke;
-  stroke: rgba(6, 8, 11, 0.92);
-  stroke-width: 6px;
+  stroke: rgba(6, 8, 11, 0.94);
+  stroke-width: 7px;
   stroke-linejoin: round;
+}
+
+.talos-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 780px;
+  margin-top: 14px;
+}
+
+.talos-thumb {
+  margin: 0;
+}
+
+.talos-thumb-btn {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  background: #0c0e11;
+  border: 1px solid rgba(232, 234, 237, 0.22);
+  cursor: pointer;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.talos-thumb-btn:hover,
+.talos-thumb-btn:focus-visible {
+  border-color: var(--gold);
+}
+
+.talos-thumb-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.talos-thumb figcaption {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--text-dim);
+}
+
+.talos-other {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(232, 234, 237, 0.14);
+}
+
+.talos-other-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+  max-width: 56ch;
+}
+
+.talos-other-fig {
+  margin: 0;
+  max-width: 320px;
+  width: 100%;
+}
+
+.talos-other-fig img {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+
+.talos-lightbox {
+  margin: auto;
+  width: min(92vw, 960px);
+  max-height: 92svh;
+  padding: 16px;
+  background: #0a0c10;
+  color: var(--text);
+  border: 1px solid rgba(232, 234, 237, 0.24);
+  overflow: auto;
+}
+
+.talos-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.86);
+}
+
+.talos-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.talos-lightbox-count {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+
+.talos-lightbox-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.talos-lightbox-stage {
+  position: relative;
+  width: 100%;
+  background: #000;
+}
+
+.talos-lightbox-img {
+  display: block;
+  width: 100%;
+  max-height: 70svh;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.talos-lightbox-callouts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.talos-lightbox-callouts[hidden] {
+  display: none;
+}
+
+.talos-lightbox-cap {
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--text-soft);
 }
 
 .build-counter {
@@ -1829,42 +2331,6 @@ span[id] {
   max-width: 44ch;
 }
 
-.build-sub {
-  margin: 0 0 0.7em;
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: 0.8125rem;
-  color: var(--text-dim);
-}
-
-.build-racers-proof {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(130px, 0.65fr);
-  gap: 16px;
-  align-items: start;
-  margin: 12px 0;
-}
-
-.build-wins {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.build-wins li {
-  padding: 7px 0 7px 10px;
-  border-left: 2px solid rgba(232, 234, 237, 0.14);
-  font-size: 0.92rem;
-  line-height: 1.35;
-  color: var(--text-soft);
-  transition: border-color 0.25s ease, color 0.25s ease;
-}
-
-.build-wins li.is-lit {
-  border-left-color: var(--gold);
-  color: var(--text);
-}
-
 .build-proof-fig {
   margin: 0;
 }
@@ -1872,7 +2338,7 @@ span[id] {
 .build-proof-fig img {
   display: block;
   width: 100%;
-  max-width: 210px;
+  max-width: 240px;
   height: auto;
 }
 
@@ -1880,18 +2346,18 @@ span[id] {
   margin-top: 6px;
   font-family: var(--mono);
   font-weight: 500;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: var(--text-dim);
 }
 
 .build-credit {
-  margin: 8px 0;
+  margin: 4px 0 0;
   font-size: 0.85rem;
   color: var(--text-dim);
 }
 
 .build-spec-line {
-  margin: 10px 0 8px;
+  margin: 4px 0 0;
   font-family: var(--mono);
   font-weight: 500;
   font-size: 0.8125rem;
@@ -1899,7 +2365,7 @@ span[id] {
 }
 
 .build-carry {
-  margin: 14px 0 0;
+  margin: 8px 0 0;
   padding-top: 12px;
   border-top: 1px solid rgba(232, 234, 237, 0.14);
   font-family: var(--mono);
@@ -1908,11 +2374,13 @@ span[id] {
   color: var(--text);
 }
 
-.build-slide.is-wiping .build-media-col {
+.build-slide.is-wiping .build-media-col,
+.build-project.is-wiping .build-project-media {
   animation: build-wipe 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.build-slide.is-wiping .build-copy-col {
+.build-slide.is-wiping .build-copy-col,
+.build-project.is-wiping .build-project-body {
   animation: build-fade 0.42s ease 0.12s both;
 }
 
@@ -2638,8 +3106,33 @@ span[id] {
     max-width: 260px;
   }
 
-  .build-video-box video {
+  .build-video-box video,
+  .build-video-still {
     max-height: 44svh;
+  }
+
+  .build-media-pair,
+  .build-media-pair-soccer,
+  .build-closing-band {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .build-closing-fig {
+    order: 1;
+  }
+  .build-closing-copy {
+    order: 2;
+  }
+
+  .talos-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .talos-other {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .hills-img {
@@ -2762,7 +3255,8 @@ span[id] {
   .film { height: 185svh; }
   .dawn { height: 90svh; min-height: 460px; }
   .fire { height: 92svh; min-height: 480px; }
-  .build-video-box video { max-height: 50svh; }
+  .build-video-box video,
+  .build-video-still { max-height: 50svh; }
   .fly-map-wrap { max-height: 34svh; }
   .fly-copy { padding-top: 16px; padding-bottom: 12px; }
   .hills-img { max-height: 30svh; }
@@ -2820,12 +3314,17 @@ span[id] {
     display: none !important;
   }
   .build-slide.is-wiping .build-media-col,
-  .build-slide.is-wiping .build-copy-col {
+  .build-slide.is-wiping .build-copy-col,
+  .build-project.is-wiping .build-project-media,
+  .build-project.is-wiping .build-project-body {
     animation: none !important;
   }
   .build-play-btn {
     display: inline-flex;
     align-items: center;
+  }
+  .build-slide-talos.is-video-fallback .build-play-btn {
+    display: none !important;
   }
   .build-hint {
     display: none !important;

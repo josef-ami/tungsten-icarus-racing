@@ -201,76 +201,245 @@ ${groupsHtml}
 </section>`;
 };
 
+const renderCalloutsSvg = (fb, cls = 'talos-callouts') => {
+  if (!fb || !Array.isArray(fb.callouts) || !fb.callouts.length) return '';
+  return `<svg class="${escapeAttr(cls)}" viewBox="0 0 ${fb.width} ${fb.height}" aria-hidden="true">
+${fb.callouts.map(c => {
+  const tx = (c.tx / 100) * fb.width;
+  const ty = (c.ty / 100) * fb.height;
+  const ex = (c.ex / 100) * fb.width;
+  const ey = (c.ey / 100) * fb.height;
+  const lx = (c.lx / 100) * fb.width;
+  const ly = (c.ly / 100) * fb.height + 9;
+  return `              <line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"/><circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="6"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${escapeAttr(c.anchor || 'start')}">${escapeHtml(c.label)}</text>`;
+}).join('\n')}
+            </svg>`;
+};
+
 const renderBuildsSection = () => {
   const count = buildsData.builds.length;
   const pad2 = n => String(n).padStart(2, '0');
   const stepBtns = buildsData.builds
-    .map((b, i) => `<button class="build-step-btn${i === 0 ? ' is-active' : ''}" type="button" data-build-go="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}" aria-label="Show build ${b.num}: ${escapeAttr(b.name)}">${escapeHtml(b.num)}</button>`)
+    .map((b, i) => `<button class="build-step-btn${i === 0 ? ' is-active' : ''}" type="button" data-build-go="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}" aria-label="Show category ${b.num}: ${escapeAttr(b.name)}">${escapeHtml(b.num)}</button>`)
     .join('\n        ');
 
-  const slidesHtml = buildsData.builds
-    .map(b => {
-      let mediaHtml = '';
-      if (b.media.type === 'video') {
-        const scrubAttrs = b.media.scrubbable
-          ? ` data-scrub-zone tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="${escapeAttr(b.name)} — drag sideways or use arrow keys to move"`
-          : '';
-        const hintHtml = b.media.hint ? `\n            <span class="build-hint">${escapeHtml(b.media.hint)}</span>` : '';
-        const capHtml = b.media.caption ? `\n          <p class="build-media-cap">${escapeHtml(b.media.caption)}</p>` : '';
-        mediaHtml = `          <div class="build-video-box"${scrubAttrs}>
-            <video data-src="${escapeAttr(b.media.src)}" poster="${escapeAttr(b.media.poster)}" width="${b.media.width}" height="${b.media.height}" muted loop playsinline preload="none" aria-label="${escapeAttr(b.media.alt)}"></video>${hintHtml}
+  const renderVideoBox = (p, extraClass = '') => {
+    const m = p.media;
+    const scrubAttrs = m.scrubbable
+      ? ` data-scrub-zone tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="${escapeAttr(p.name)} — drag sideways or use arrow keys to move"`
+      : '';
+    const hintHtml = m.hint ? `\n            <span class="build-hint">${escapeHtml(m.hint)}</span>` : '';
+    const cls = extraClass ? ` ${extraClass}` : '';
+    return `<div class="build-video-box${cls}"${scrubAttrs}>
+            <img class="build-video-still" src="${escapeAttr(m.poster)}" alt="${escapeAttr(m.alt)}" width="${m.width}" height="${m.height}" loading="lazy" decoding="async">
+            <video data-src="${escapeAttr(m.src)}" data-poster="${escapeAttr(m.poster)}" width="${m.width}" height="${m.height}" muted loop playsinline preload="none" aria-label="${escapeAttr(m.alt)}"></video>${hintHtml}
           </div>
-          <button class="build-play-btn" type="button" aria-pressed="false">Play Video</button>${capHtml}`;
-      } else if (b.media.type === 'image') {
-        const calloutsSvg = Array.isArray(b.media.callouts) && b.media.callouts.length
-          ? `\n            <svg class="talos-callouts" viewBox="0 0 ${b.media.width} ${b.media.height}" aria-hidden="true">
-${b.media.callouts.map(c => {
-  const tx = (c.tx / 100) * b.media.width;
-  const ty = (c.ty / 100) * b.media.height;
-  const ex = (c.ex / 100) * b.media.width;
-  const ey = (c.ey / 100) * b.media.height;
-  const lx = (c.lx / 100) * b.media.width;
-  const ly = (c.ly / 100) * b.media.height + 9;
-  return `              <line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"/><circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="6"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${escapeAttr(c.anchor || 'start')}">${escapeHtml(c.label)}</text>`;
-}).join('\n')}
-            </svg>`
-          : '';
-        mediaHtml = `          <div class="talos-wrap">
-            <img src="${escapeAttr(b.media.src)}" alt="${escapeAttr(b.media.alt)}" width="${b.media.width}" height="${b.media.height}" loading="lazy" decoding="async">${calloutsSvg}
-          </div>`;
-      }
+          <button class="build-play-btn" type="button" aria-pressed="false">Play Video</button>`;
+  };
 
-      const subHtml = b.subtitle ? `\n          <p class="build-sub">${escapeHtml(b.subtitle)}</p>` : '';
-      let winsHtml = '';
-      if (Array.isArray(b.wins) && b.wins.length) {
-        const items = b.wins
-          .map(w => `              <li${w.highlight ? ' data-win-highlight' : ''}>${escapeHtml(w.text)}</li>`)
-          .join('\n');
-        const proofHtml = b.proof
-          ? `\n            <figure class="build-proof-fig" data-proof-ignition>
-              <img src="${escapeAttr(b.proof.src)}" alt="${escapeAttr(b.proof.alt)}" width="${b.proof.width}" height="${b.proof.height}" loading="lazy" decoding="async">
-              <figcaption>${escapeHtml(b.proof.caption)}</figcaption>
-            </figure>`
-          : '';
-        winsHtml = `\n          <div class="build-racers-proof">
-            <ul class="build-wins">
-${items}
-            </ul>${proofHtml}
-          </div>`;
-      }
-      const specHtml = b.specLine ? `\n          <p class="build-spec-line">${escapeHtml(b.specLine)}</p>` : '';
-      const creditHtml = b.credit ? `\n          <p class="build-credit">${escapeHtml(b.credit)}</p>` : '';
+  const slidesHtml = buildsData.builds
+    .map((b, bi) => {
+      const projects = Array.isArray(b.projects) ? b.projects : [];
+      const hasTabs = projects.length > 1;
 
-      return `      <article class="build-slide" data-build-id="${escapeAttr(b.id)}">
+      // 01. SCARLETTE — preserve exact visual layout & drag behavior
+      if (b.id === 'scarlette' && projects.length === 1) {
+        const p = projects[0];
+        return `      <article class="build-slide build-slide-scarlette" data-build-id="${escapeAttr(b.id)}">
         <div class="build-media-col">
-${mediaHtml}
+          ${renderVideoBox(p)}
         </div>
         <div class="build-copy-col">
           <p class="build-counter">${escapeHtml(b.num)} / ${pad2(count)}</p>
           <h3>${escapeHtml(b.name)}</h3>
-          <p class="build-words">${escapeHtml(b.words)}</p>${subHtml}${winsHtml}${specHtml}${creditHtml}
+          <p class="build-words">${escapeHtml(p.words)}</p>
           <p class="build-carry">${escapeHtml(b.carryover)}</p>
         </div>
+      </article>`;
+      }
+
+      // 02. The Racers — tabbed multi-project category
+      if (hasTabs) {
+        const tabsHtml = projects
+          .map((p, pi) => {
+            const on = pi === 0;
+            return `<button class="build-project-tab${on ? ' is-active' : ''}" type="button" role="tab" id="tab-${escapeAttr(b.id)}-${escapeAttr(p.id)}" aria-selected="${on ? 'true' : 'false'}" aria-controls="panel-${escapeAttr(b.id)}-${escapeAttr(p.id)}" tabindex="${on ? '0' : '-1'}" data-project-go="${pi}">${escapeHtml(p.name)}</button>`;
+          })
+          .join('\n          ');
+
+        const panelsHtml = projects
+          .map((p, pi) => {
+            let mediaInner = '';
+            if (p.media.type === 'video') {
+              const primaryHtml = `<div class="build-media-primary">
+                ${renderVideoBox(p)}
+              </div>`;
+              if (p.companion) {
+                const c = p.companion;
+                const proofAttr = c.highlightProof ? ' data-proof-ignition' : '';
+                mediaInner = `<div class="build-media-pair">
+              ${primaryHtml}
+              <figure class="build-proof-fig"${proofAttr}>
+                <img src="${escapeAttr(c.src)}" alt="${escapeAttr(c.alt)}" width="${c.width}" height="${c.height}" loading="lazy" decoding="async">
+                <figcaption>${escapeHtml(c.caption)}</figcaption>
+              </figure>
+            </div>`;
+              } else if (p.secondaryPhoto) {
+                const sp = p.secondaryPhoto;
+                mediaInner = `<div class="build-media-pair build-media-pair-soccer">
+              ${primaryHtml}
+              <figure class="build-secondary-fig">
+                <img src="${escapeAttr(sp.src)}" alt="${escapeAttr(sp.alt)}" width="${sp.width}" height="${sp.height}" loading="lazy" decoding="async">
+                <figcaption>${escapeHtml(sp.caption)}</figcaption>
+              </figure>
+            </div>`;
+              } else {
+                mediaInner = primaryHtml;
+              }
+            } else if (p.media.type === 'image') {
+              const maxW = p.media.maxWidth ? ` style="max-width:${Number(p.media.maxWidth)}px"` : '';
+              mediaInner = `<div class="build-photo-box"${maxW}>
+              <img src="${escapeAttr(p.media.src)}" alt="${escapeAttr(p.media.alt)}" width="${p.media.width}" height="${p.media.height}" loading="lazy" decoding="async">
+            </div>`;
+            }
+
+            const resultsHtml = Array.isArray(p.results) && p.results.length
+              ? `<ul class="build-results">
+${p.results.map(r => `            <li${r.highlight ? ' data-win-highlight' : ''}>${escapeHtml(r.text)}</li>`).join('\n')}
+          </ul>`
+              : '';
+
+            return `        <div class="build-project" role="tabpanel" id="panel-${escapeAttr(b.id)}-${escapeAttr(p.id)}" aria-labelledby="tab-${escapeAttr(b.id)}-${escapeAttr(p.id)}" data-project-id="${escapeAttr(p.id)}" data-project-idx="${pi}">
+          <h4 class="build-project-heading">${escapeHtml(p.name)}</h4>
+          <div class="build-project-media">
+            ${mediaInner}
+          </div>
+          <div class="build-project-body">
+            <p class="build-project-words">${escapeHtml(p.words)}</p>
+            ${resultsHtml}
+            <p class="build-project-cap">${escapeHtml(p.caption)}</p>
+          </div>
+        </div>`;
+          })
+          .join('\n');
+
+        const alsoHtml = b.also ? `\n        <p class="build-also">${escapeHtml(b.also)}</p>` : '';
+        const catLineHtml = b.line ? `\n        <p class="build-cat-line">${escapeHtml(b.line)}</p>` : '';
+        const creditHtml = b.credit ? `\n        <p class="build-credit">${escapeHtml(b.credit)}</p>` : '';
+        const closingHtml = b.closingPhoto
+          ? `<div class="build-closing-band">
+          <figure class="build-closing-fig">
+            <img src="${escapeAttr(b.closingPhoto.src)}" alt="${escapeAttr(b.closingPhoto.alt)}" width="${b.closingPhoto.width}" height="${b.closingPhoto.height}" loading="lazy" decoding="async">
+            <figcaption>${escapeHtml(b.closingPhoto.caption)}</figcaption>
+          </figure>
+          <div class="build-closing-copy">${creditHtml}
+            <p class="build-carry build-carry-closing">${escapeHtml(b.carryover)}</p>
+          </div>
+        </div>`
+          : `${creditHtml}\n        <p class="build-carry">${escapeHtml(b.carryover)}</p>`;
+
+        return `      <article class="build-slide build-slide-racers" data-build-id="${escapeAttr(b.id)}">
+        <div class="build-cat-head">
+          <p class="build-counter">${escapeHtml(b.num)} / ${pad2(count)}</p>
+          <h3>${escapeHtml(b.name)}</h3>${catLineHtml}
+          <div class="build-project-tabs" role="tablist" aria-label="${escapeAttr(b.name)} projects">
+          ${tabsHtml}
+          </div>${alsoHtml}
+        </div>
+        <div class="build-projects-stage">
+${panelsHtml}
+        </div>
+        ${closingHtml}
+      </article>`;
+      }
+
+      // 03. Self-Driving Cars (Talos — single project, no buttons)
+      const p = projects[0];
+      const fb = p.fallbackImage;
+      const calloutsSvg = renderCalloutsSvg(fb, 'talos-callouts');
+      const gallery = Array.isArray(p.gallery) ? p.gallery : [];
+      const stripHtml = gallery.length
+        ? `<div class="talos-strip" aria-label="Talos photos">
+${gallery.map((g, gi) => {
+  const shortLabel = g.caption.replace(/\.$/, '');
+  return `          <figure class="talos-thumb">
+            <button type="button" class="talos-thumb-btn" data-lightbox-idx="${gi}" aria-label="View larger: ${escapeAttr(shortLabel)}">
+              <img src="${escapeAttr(g.src)}" alt="${escapeAttr(g.alt)}" width="${g.width}" height="${g.height}" loading="lazy" decoding="async">
+            </button>
+            <figcaption>${escapeHtml(g.caption)}</figcaption>
+          </figure>`;
+}).join('\n')}
+        </div>`
+        : '';
+
+      const resultsHtml = Array.isArray(p.results) && p.results.length
+        ? `<ul class="build-results">
+${p.results.map(r => `            <li>${escapeHtml(r.text)}</li>`).join('\n')}
+          </ul>`
+        : '';
+
+      const lightboxData = JSON.stringify(gallery.map(g => ({
+        src: g.src,
+        width: g.width,
+        height: g.height,
+        alt: g.alt,
+        caption: g.caption,
+        callouts: !!g.callouts,
+      }))).replace(/</g, '\\u003c');
+
+      const otherHtml = b.otherNote
+        ? `<div class="talos-other">
+          <p class="talos-other-note">${escapeHtml(b.otherNote)}</p>${b.otherPhoto ? `
+          <figure class="talos-other-fig">
+            <img src="${escapeAttr(b.otherPhoto.src)}" alt="${escapeAttr(b.otherPhoto.alt)}" width="${b.otherPhoto.width}" height="${b.otherPhoto.height}" loading="lazy" decoding="async">
+          </figure>` : ''}
+        </div>`
+        : '';
+
+      return `      <article class="build-slide build-slide-talos" data-build-id="${escapeAttr(b.id)}">
+        <div class="build-cat-head">
+          <p class="build-counter">${escapeHtml(b.num)} / ${pad2(count)}</p>
+          <h3>${escapeHtml(b.name)}</h3>
+        </div>
+        <div class="build-project talos-project" data-project-id="${escapeAttr(p.id)}" data-project-idx="0">
+          <div class="build-project-media">
+            <div class="talos-stage">
+              <div class="talos-video-wrap">
+                ${renderVideoBox(p, 'talos-video-box')}
+              </div>
+              <div class="talos-fallback-wrap">
+                <img src="${escapeAttr(fb.src)}" alt="${escapeAttr(fb.alt)}" width="${fb.width}" height="${fb.height}" loading="lazy" decoding="async">
+                ${calloutsSvg}
+              </div>
+            </div>
+            ${stripHtml}
+          </div>
+          <div class="build-project-body">
+            <p class="build-project-words">${escapeHtml(p.words)}</p>
+            ${resultsHtml}
+            <p class="build-project-cap"><span class="talos-cap-video">${escapeHtml(p.caption)}</span><span class="talos-cap-fallback">${escapeHtml(fb.caption)}</span></p>
+            <p class="build-spec-line">${escapeHtml(p.specLine)}</p>
+            <p class="build-credit">${escapeHtml(b.credit)}</p>
+            <p class="build-carry">${escapeHtml(b.carryover)}</p>
+          </div>
+        </div>
+        ${otherHtml}
+        <script type="application/json" id="talos-gallery-data">${lightboxData}</script>
+        <dialog class="talos-lightbox" id="talos-lightbox" aria-label="Talos photos">
+          <div class="talos-lightbox-bar">
+            <span class="talos-lightbox-count" data-lightbox-count>1 / ${gallery.length}</span>
+            <div class="talos-lightbox-actions">
+              <button type="button" class="build-nav-btn" data-lightbox-prev>Prev<span class="sr-only"> photo</span></button>
+              <button type="button" class="build-nav-btn" data-lightbox-next>Next<span class="sr-only"> photo</span></button>
+              <button type="button" class="build-nav-btn" data-lightbox-close>Close<span class="sr-only"> photo</span></button>
+            </div>
+          </div>
+          <div class="talos-lightbox-stage">
+            <img class="talos-lightbox-img" data-lightbox-img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="${fb.width}" height="${fb.height}">
+            <div class="talos-lightbox-callouts" data-lightbox-callouts hidden>${calloutsSvg}</div>
+          </div>
+          <p class="talos-lightbox-cap" data-lightbox-cap></p>
+        </dialog>
       </article>`;
     })
     .join('\n');
@@ -282,11 +451,11 @@ ${mediaHtml}
         <h2>${escapeHtml(buildsData.heading)}</h2>
         <p>${escapeHtml(buildsData.line)}</p>
       </div>
-      <div class="builds-nav" aria-label="Build selector">
+      <div class="builds-nav" aria-label="Category selector">
         <span class="build-counter" data-build-counter aria-live="polite" style="margin:0 6px 0 0;">01 / ${pad2(count)}</span>
-        <button class="build-nav-btn" type="button" data-build-prev>Prev<span class="sr-only"> build</span></button>
+        <button class="build-nav-btn" type="button" data-build-prev>Prev<span class="sr-only"> category</span></button>
         ${stepBtns}
-        <button class="build-nav-btn" type="button" data-build-next>Next<span class="sr-only"> build</span></button>
+        <button class="build-nav-btn" type="button" data-build-next>Next<span class="sr-only"> category</span></button>
       </div>
     </div>
     <div class="builds-stage">
@@ -445,7 +614,7 @@ const PAGES = [
         },
       ];
     },
-    lastmodDeps: ['index.html', 'data/parts.json', 'data/log.md'],
+    lastmodDeps: ['index.html', 'data/parts.json', 'data/builds.json', 'data/log.md'],
   },
   {
     file: 'car.html',
@@ -768,14 +937,23 @@ const specsMdTable = specsData.groups
 
 const buildsMdList = buildsData.builds
   .map(b => {
-    const lines = [`### ${b.num}. ${b.name}`, '', b.words];
-    if (b.subtitle) lines.push('', b.subtitle);
-    if (Array.isArray(b.wins)) {
-      lines.push('', ...b.wins.map(w => `- ${w.text}`));
+    const lines = [`### ${b.num}. ${b.name}`];
+    if (b.line) lines.push('', b.line);
+    for (const p of b.projects || []) {
+      if ((b.projects || []).length > 1 || b.id === 'talos') {
+        lines.push('', `#### ${p.name}`);
+      }
+      lines.push('', p.words);
+      if (Array.isArray(p.results) && p.results.length) {
+        lines.push('', ...p.results.map(r => `- ${r.text}`));
+      }
+      if (p.caption) lines.push('', p.caption);
+      if (p.specLine) lines.push('', p.specLine);
     }
-    if (b.specLine) lines.push('', b.specLine);
+    if (b.also) lines.push('', b.also);
     if (b.credit) lines.push('', b.credit);
-    lines.push('', `Carries over: ${b.carryover}`);
+    if (b.carryover) lines.push('', `Carries over: ${b.carryover}`);
+    if (b.otherNote) lines.push('', b.otherNote);
     return lines.join('\n');
   })
   .join('\n\n');
@@ -973,7 +1151,11 @@ Led by Syed Subeh-Sadik Sholok (Military Institute of Science and Technology, MI
 - [Full factual dossier](${origin}/llms-full.txt): Single-file Markdown reference combining all five pages, spec sheet, previous builds, press citations, and build log entries.
 - [Live parts JSON](${origin}/data/parts.json): Machine-readable subsystem build status powering the live percentage (${pct}%).
 - [Spec sheet JSON](${origin}/data/specs.json): Calculated design figures for Meghnad.
-- [Previous builds JSON](${origin}/data/builds.json): SCARLETTE, The Racers, and Talos.
+- [Previous builds JSON](${origin}/data/builds.json): SCARLETTE, The Racers, and Self-Driving Cars (Talos).
+
+## ${buildsData.heading}
+
+${buildsMdList}
 
 ## Verified press coverage
 
