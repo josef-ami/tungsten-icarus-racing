@@ -1,0 +1,85 @@
+{
+  "heading": "Spec Sheet",
+  "note": "Design figures. Calculated, not measured. Each one changes when the real part exists.",
+  "groups": [
+    {
+      "group": "Chassis",
+      "items": [
+        { "label": "Frame", "value": "Steel tube space frame, 69 tubes" },
+        { "label": "Main tube", "value": "25 × 25 × 1.5 mm" },
+        { "label": "Bare frame", "value": "51 kg" },
+        { "label": "Twist stiffness", "value": "About 2,500 Nm per degree" }
+      ]
+    },
+    {
+      "group": "Size",
+      "items": [
+        { "label": "Wheelbase", "value": "1,580 mm" },
+        { "label": "Track, front / rear", "value": "1,250 / 1,200 mm" }
+      ]
+    },
+    {
+      "group": "Weight",
+      "items": [
+        { "label": "Without driver", "value": "About 275 kg" },
+        { "label": "Front / rear, with driver", "value": "50 / 50" }
+      ]
+    },
+    {
+      "group": "Suspension",
+      "items": [
+        { "label": "Type", "value": "Double wishbones, all four corners" },
+        { "label": "Wheel travel", "value": "25 mm up, 25 mm down" },
+        { "label": "Rear anti-roll bar", "value": "Adjustable" }
+      ]
+    },
+    {
+      "group": "Wheels",
+      "items": [
+        { "label": "Tyres", "value": "18 × 6 inch slicks on 10 inch rims" }
+      ]
+    },
+    {
+      "group": "Steering",
+      "items": [
+        { "label": "Full lock, inside / outside wheel", "value": "30° / 22°" }
+      ]
+    },
+    {
+      "group": "Brakes",
+      "items": [
+        { "label": "Front discs", "value": "180 mm" }
+      ]
+    },
+    {
+      "group": "Drive",
+      "items": [
+        { "label": "Final drive", "value": "Chain" }
+      ]
+    },
+    {
+      "group": "Simulated",
+      "items": [
+        { "label": "Cornering", "value": "1.15 g" },
+        { "label": "Braking", "value": "1.4 g" }
+      ]
+    },
+    {
+      "group": "Aero",
+      "items": [
+        { "label": "Wings", "value": "None. Less to break." }
+      ]
+    },
+    {
+      "group": "Engine",
+      "items": [
+        { "label": "Engine", "value": "Not chosen yet" }
+      ]
+    }
+  ],
+  "enginePrompt": {
+    "heading": "Which engine?",
+    "text": "CFMoto 300SR or KTM 390. Tell us on Instagram.",
+    "url": "https://www.instagram.com/tungsten.icarus.racing"
+  }
+}

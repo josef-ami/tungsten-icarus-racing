@@ -15,6 +15,8 @@ const writeText = (rel, body) => writeFileSync(join(ROOT, rel), body.replace(/\r
 
 const site = readJson('data/site.json');
 const partsData = readJson('data/parts.json');
+const specsData = readJson('data/specs.json');
+const buildsData = readJson('data/builds.json');
 const club = readJson('data/club.json');
 const logRaw = readText('data/log.md');
 const origin = site.origin.replace(/\/+$/, '');
@@ -173,6 +175,127 @@ ${rows}
 </table>`;
 };
 
+const renderSpecSheet = () => {
+  const groupsHtml = specsData.groups
+    .map(g => {
+      const rows = g.items
+        .map(it => `      <div class="spec-row"><dt>${escapeHtml(it.label)}</dt><dd>${escapeHtml(it.value)}</dd></div>`)
+        .join('\n');
+      return `    <div class="spec-group">
+      <p class="spec-group-title">${escapeHtml(g.group)}</p>
+      <dl class="spec-rows">
+${rows}
+      </dl>
+    </div>`;
+    })
+    .join('\n');
+  const ep = specsData.enginePrompt;
+  return `<section class="spec-sheet" aria-label="Spec Sheet">
+  <h2>${escapeHtml(specsData.heading)}</h2>
+  <p class="spec-sheet-note">${escapeHtml(specsData.note)}</p>
+${groupsHtml}
+  <div class="engine-prompt">
+    <h3>${escapeHtml(ep.heading)}</h3>
+    <p><a href="${escapeAttr(ep.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ep.text)}</a></p>
+  </div>
+</section>`;
+};
+
+const renderBuildsSection = () => {
+  const count = buildsData.builds.length;
+  const pad2 = n => String(n).padStart(2, '0');
+  const stepBtns = buildsData.builds
+    .map((b, i) => `<button class="build-step-btn${i === 0 ? ' is-active' : ''}" type="button" data-build-go="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}" aria-label="Show build ${b.num}: ${escapeAttr(b.name)}">${escapeHtml(b.num)}</button>`)
+    .join('\n        ');
+
+  const slidesHtml = buildsData.builds
+    .map(b => {
+      let mediaHtml = '';
+      if (b.media.type === 'video') {
+        const scrubAttrs = b.media.scrubbable
+          ? ` data-scrub-zone tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="${escapeAttr(b.name)} — drag sideways or use arrow keys to move"`
+          : '';
+        const hintHtml = b.media.hint ? `\n            <span class="build-hint">${escapeHtml(b.media.hint)}</span>` : '';
+        const capHtml = b.media.caption ? `\n          <p class="build-media-cap">${escapeHtml(b.media.caption)}</p>` : '';
+        mediaHtml = `          <div class="build-video-box"${scrubAttrs}>
+            <video data-src="${escapeAttr(b.media.src)}" poster="${escapeAttr(b.media.poster)}" width="${b.media.width}" height="${b.media.height}" muted loop playsinline preload="none" aria-label="${escapeAttr(b.media.alt)}"></video>${hintHtml}
+          </div>
+          <button class="build-play-btn" type="button" aria-pressed="false">Play Video</button>${capHtml}`;
+      } else if (b.media.type === 'image') {
+        const calloutsSvg = Array.isArray(b.media.callouts) && b.media.callouts.length
+          ? `\n            <svg class="talos-callouts" viewBox="0 0 ${b.media.width} ${b.media.height}" aria-hidden="true">
+${b.media.callouts.map(c => {
+  const tx = (c.tx / 100) * b.media.width;
+  const ty = (c.ty / 100) * b.media.height;
+  const ex = (c.ex / 100) * b.media.width;
+  const ey = (c.ey / 100) * b.media.height;
+  const lx = (c.lx / 100) * b.media.width;
+  const ly = (c.ly / 100) * b.media.height + 9;
+  return `              <line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"/><circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="6"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${escapeAttr(c.anchor || 'start')}">${escapeHtml(c.label)}</text>`;
+}).join('\n')}
+            </svg>`
+          : '';
+        mediaHtml = `          <div class="talos-wrap">
+            <img src="${escapeAttr(b.media.src)}" alt="${escapeAttr(b.media.alt)}" width="${b.media.width}" height="${b.media.height}" loading="lazy" decoding="async">${calloutsSvg}
+          </div>`;
+      }
+
+      const subHtml = b.subtitle ? `\n          <p class="build-sub">${escapeHtml(b.subtitle)}</p>` : '';
+      let winsHtml = '';
+      if (Array.isArray(b.wins) && b.wins.length) {
+        const items = b.wins
+          .map(w => `              <li${w.highlight ? ' data-win-highlight' : ''}>${escapeHtml(w.text)}</li>`)
+          .join('\n');
+        const proofHtml = b.proof
+          ? `\n            <figure class="build-proof-fig" data-proof-ignition>
+              <img src="${escapeAttr(b.proof.src)}" alt="${escapeAttr(b.proof.alt)}" width="${b.proof.width}" height="${b.proof.height}" loading="lazy" decoding="async">
+              <figcaption>${escapeHtml(b.proof.caption)}</figcaption>
+            </figure>`
+          : '';
+        winsHtml = `\n          <div class="build-racers-proof">
+            <ul class="build-wins">
+${items}
+            </ul>${proofHtml}
+          </div>`;
+      }
+      const specHtml = b.specLine ? `\n          <p class="build-spec-line">${escapeHtml(b.specLine)}</p>` : '';
+      const creditHtml = b.credit ? `\n          <p class="build-credit">${escapeHtml(b.credit)}</p>` : '';
+
+      return `      <article class="build-slide" data-build-id="${escapeAttr(b.id)}">
+        <div class="build-media-col">
+${mediaHtml}
+        </div>
+        <div class="build-copy-col">
+          <p class="build-counter">${escapeHtml(b.num)} / ${pad2(count)}</p>
+          <h3>${escapeHtml(b.name)}</h3>
+          <p class="build-words">${escapeHtml(b.words)}</p>${subHtml}${winsHtml}${specHtml}${creditHtml}
+          <p class="build-carry">${escapeHtml(b.carryover)}</p>
+        </div>
+      </article>`;
+    })
+    .join('\n');
+
+  return `<section class="builds" id="builds" tabindex="-1" aria-label="${escapeAttr(buildsData.heading)}">
+  <div class="builds-inner">
+    <div class="builds-top">
+      <div class="builds-head">
+        <h2>${escapeHtml(buildsData.heading)}</h2>
+        <p>${escapeHtml(buildsData.line)}</p>
+      </div>
+      <div class="builds-nav" aria-label="Build selector">
+        <span class="build-counter" data-build-counter aria-live="polite" style="margin:0 6px 0 0;">01 / ${pad2(count)}</span>
+        <button class="build-nav-btn" type="button" data-build-prev>Prev<span class="sr-only"> build</span></button>
+        ${stepBtns}
+        <button class="build-nav-btn" type="button" data-build-next>Next<span class="sr-only"> build</span></button>
+      </div>
+    </div>
+    <div class="builds-stage">
+${slidesHtml}
+    </div>
+  </div>
+</section>`;
+};
+
 // =========================================================================
 // 4. Unified Schema.org JSON-LD @graph builder
 // =========================================================================
@@ -264,7 +387,7 @@ const meghnadNode = {
   name: 'Meghnad',
   vehicleConfiguration: 'Formula Student race car',
   manufacturer: { '@id': ORG_ID },
-  description: `Full-scale Formula Student race car designed in Dhaka, Bangladesh: 69-tube steel spaceframe, wishbone suspension at all four corners, four 10-inch rims, steering and seat drawn, engine not chosen yet, no wings. Currently ${pct}% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).`,
+  description: `Full-scale Formula Student race car designed in Dhaka, Bangladesh: 69-tube steel spaceframe (51 kg bare frame), double wishbones at all four corners, 10-inch rims with 18-inch slicks, steering (30°/22°) and seat drawn, engine not chosen yet, no wings. Currently ${pct}% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).`,
   image: `${origin}/img/dawn/wide/fallback-0.webp`,
   url: `${origin}/car.html`,
 };
@@ -277,7 +400,7 @@ const machDaemonNode = {
   operatingSystem: 'Android',
   installUrl: site.clubUrl,
   url: `${origin}/mach-daemon.html`,
-  description: 'Standalone Android race telemetry app recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone, alongside a private distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad.',
+  description: 'Standalone Android race telemetry app recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone, with optional leaderboards by vehicle class and a separate distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad.',
   author: { '@id': ORG_ID },
   publisher: { '@id': ORG_ID },
 };
@@ -553,10 +676,12 @@ for (const page of PAGES) {
   let html = readText(page.file);
   html = replaceBlock(html, 'HEAD-META', renderHeadMeta(page));
   if (page.file === 'index.html') {
+    html = replaceBlock(html, 'BUILDS', renderBuildsSection());
     html = replaceBlock(html, 'LOG-HOME', renderLogArticles(logEntries.slice(0, 3), false));
   } else if (page.file === 'log.html') {
     html = replaceBlock(html, 'LOG-ALL', renderLogArticles(logEntries, true));
   } else if (page.file === 'car.html') {
+    html = replaceBlock(html, 'SPEC-SHEET', renderSpecSheet());
     html = replaceBlock(html, 'PARTS-TABLE', renderPartsTable());
   }
   // Sync visible <span data-percent>...</span> placeholders for non-JS crawlers
@@ -637,6 +762,35 @@ const pressMdList = [
   '- Also covered by Bigganchinta, Kishor Alo and RTV.',
 ].join('\n');
 
+const specsMdTable = specsData.groups
+  .flatMap(g => g.items.map(it => `| ${g.group} | ${it.label} | ${it.value} |`))
+  .join('\n');
+
+const buildsMdList = buildsData.builds
+  .map(b => {
+    const lines = [`### ${b.num}. ${b.name}`, '', b.words];
+    if (b.subtitle) lines.push('', b.subtitle);
+    if (Array.isArray(b.wins)) {
+      lines.push('', ...b.wins.map(w => `- ${w.text}`));
+    }
+    if (b.specLine) lines.push('', b.specLine);
+    if (b.credit) lines.push('', b.credit);
+    lines.push('', `Carries over: ${b.carryover}`);
+    return lines.join('\n');
+  })
+  .join('\n\n');
+
+const whyUsMd = `## Why Us
+
+- **We've done this at a smaller scale.** We designed, built and programmed a self-driving car. It took bronze in Asia-Pacific.
+- **You back a car and an app.** The car races at events. Mach Daemon is for riders and drivers all year.
+- **You won't be a small logo in a crowd.** Two people. 12 places. You deal with the people who build the car.
+- **You see where it goes.** Every step is in the public log. Sponsors get a spending report every month.
+
+**Why our own team?**
+Committees make minutes.
+We make race cars.`;
+
 const indexMd = `# Tungsten Icarus Racing
 
 Canonical URL: ${origin}/
@@ -647,8 +801,8 @@ Entity note: Tungsten Icarus Racing is a full-scale Formula Student and motorspo
 
 ## Active programs
 
-- **Meghnad** — Full-scale Formula Student race car. Fully designed (handling, brakes and cooling simulated), currently ${pct}% built. 69-tube steel spaceframe, wishbone suspension at all four corners, four 10-inch rims, steering and seat drawn, engine not chosen yet, no wings. Target: Formula SAE Japan, August 2027 (entry not confirmed yet). Details: [Car Specs](car.md)
-- **Mach Daemon** — Standalone Android race telemetry app recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone, alongside a private distance-only club tracking ${club.goalKm.toLocaleString('en-GB')} km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad. Details: [Mach Daemon](mach-daemon.md)
+- **Meghnad** — Full-scale Formula Student race car. Fully designed (handling, brakes and cooling simulated), currently ${pct}% built. 69-tube steel spaceframe (51 kg bare frame), double wishbones at all four corners, 10-inch rims with 18-inch slicks, steering (30°/22°) and seat drawn, engine not chosen yet, no wings. Target: Formula SAE Japan, August 2027 (entry not confirmed yet). Details: [Car Specs](car.md)
+- **Mach Daemon** — Standalone Android race telemetry app recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone. Optional leaderboards by vehicle class; separate distance-only club tracking ${club.goalKm.toLocaleString('en-GB')} km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad. Details: [Mach Daemon](mach-daemon.md)
 
 ## Track record
 
@@ -661,12 +815,22 @@ Before Meghnad, Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT) bu
 
 ${pressMdList}
 
+## ${buildsData.heading}
+
+${buildsData.line}
+
+${buildsMdList}
+
+${whyUsMd}
+
 ## Build log (latest)
 
 ${logMdEntries}
 
-## Sponsorship and contact
+## Social and contact
 
+- Instagram: ${site.instagram}
+- Facebook: ${site.facebook}
 - 12 sponsor places open on Meghnad. Preview and deck request: [Back the Car](back.md)
 - Contact: ${site.email}
 - Full log: [Log](log.md)
@@ -678,6 +842,16 @@ Canonical URL: ${origin}/car.html
 
 Meghnad is a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh. The car is fully designed — handling, brakes and cooling are simulated — and stands at ${pct}% built, with 69 steel spaceframe tubes and no wings, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).
 
+## ${specsData.heading}
+
+${specsData.note}
+
+| Group | Item | Value |
+| --- | --- | --- |
+${specsMdTable}
+
+**${specsData.enginePrompt.heading}** [${specsData.enginePrompt.text}](${specsData.enginePrompt.url})
+
 ## Subsystem specifications and build status
 
 ${partsMdTable}
@@ -685,7 +859,7 @@ ${partsMdTable}
 ## Questions and engineering facts
 
 - **Competition target:** Formula SAE Japan, August 2027 — an international university race-car engineering competition. Entry not confirmed yet.
-- **Why Meghnad has no wings:** None. Less to break. The engineering focus stays on a stiff 69-tube steel spaceframe, wishbone suspension at all four corners, reliable brakes and cooling.
+- **Why Meghnad has no wings:** None. Less to break. The engineering focus stays on a stiff 69-tube steel spaceframe, double wishbone suspension at all four corners, reliable brakes and cooling.
 - **Who builds Meghnad:** Tungsten Icarus Racing, a full-scale Formula Student and motorsport engineering team in Dhaka, Bangladesh led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT). Unrelated to European F1 in Schools or STEM Racing teams.
 - **Prior engineering track record:** Formerly Team Blueprint with Azmain Sheikh Rubayed (Northern University Bangladesh), builders of Talos — an autonomous self-driving car (onboard YOLOv8 vision, LiDAR, Raspberry Pi 5, STM32, no cloud link) that placed 1st in Bangladesh and 3rd in Asia-Pacific (Bronze, highest score in the Open round, 149 teams from 25 countries) at the World Robotics Olympiad Asia-Pacific Open Championship 2026 in Hyderabad.
 - **Telemetry and build log:** Planned to run [Mach Daemon](mach-daemon.md). Follow progress in the [build log](log.md), return to the [overview](index.md), or request sponsorship details on [Back the Car](back.md).
@@ -713,14 +887,15 @@ Android only for now. For the track and the road. The limits still apply.
 | Platform | Android — early version out now |
 | Hardware required | Phone sensors only, no external logger needed |
 | Compatible vehicles | Any motorcycle or car |
-| Privacy and club | Distance only. Speed doesn't count. Your rides stay private; only the club's ${club.goalKm.toLocaleString('en-GB')} km total from Dhaka to Tokoname, Aichi, Japan is shown. No lap-time rankings or leaderboards. |
+| Leaderboards | By vehicle class, for bikes and cars. Runs start private. You choose what goes public. |
+| Privacy and club | The club counts distance only, and shows only its total. Leaderboards are separate. |
 | Race car integration | Planned for use on Meghnad |
 
 ## Questions and answers
 
 - **What a g-g diagram (Envelope) shows:** Sideways cornering force across, braking down and acceleration up — the same style of corner-by-corner record racing teams review, recorded directly on your phone.
 - **Bike and car compatibility:** Works on any motorcycle or car with only an Android phone. An early version is out now through the club page.
-- **Privacy and road safety:** Distance only. Speed doesn't count. Your rides stay private, only the club's combined distance is shown, and there are no rankings or leaderboards. For the track and the road. The limits still apply.
+- **Privacy and road safety:** Runs start private. You choose what goes public. The club counts distance only. For the track and the road.
 - **Who builds Mach Daemon:** Built by Tungsten Icarus Racing in Dhaka, Bangladesh — Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT), World Robotics Olympiad Asia-Pacific 2026 bronze medallists (as Team Blueprint).
 
 Related: [Home](index.md) · [Car Specs](car.md) · [Log](log.md) · [Back the Car](back.md)
@@ -730,14 +905,16 @@ const backMd = `# Sponsor Meghnad — Tungsten Icarus Racing
 
 Canonical URL: ${origin}/back.html
 
-Tungsten Icarus Racing in Dhaka, Bangladesh has 12 sponsor places open on Meghnad, a designed Formula Student race car (${pct}% built) targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Built by the World Robotics Olympiad Asia-Pacific 2026 bronze medallists (3rd of 149 teams from 25 countries).
+Tungsten Icarus Racing in Dhaka, Bangladesh has 12 sponsor places open on Meghnad, a designed Formula Student race car (${pct}% built) targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Built by the World Robotics Olympiad Asia-Pacific 2026 bronze medallists (3rd in Asia-Pacific, Future Engineers — 149 teams from 25 countries).
+
+${whyUsMd}
 
 ## At a glance
 
 | Item | Verified detail |
 | --- | --- |
 | Sponsor places | 12 places open on the car |
-| Track record | World Robotics Olympiad Asia-Pacific Open Championship 2026 Bronze — 3rd of 149 teams from 25 countries, 1st in Bangladesh, highest score in the Open round (as Team Blueprint) |
+| Track record | World Robotics Olympiad Asia-Pacific Open Championship 2026 Bronze — 3rd in Asia-Pacific (Future Engineers), 149 teams from 25 countries, 1st in Bangladesh, highest score in the Open round (as Team Blueprint) |
 | National press | The Daily Star, Prothom Alo, The Business Standard, plus Bigganchinta, Kishor Alo and RTV |
 | Car status | Designed — handling, brakes and cooling simulated — ${pct}% built |
 | Competition target | Formula SAE Japan, August 2027 — entry not confirmed yet |
@@ -745,7 +922,7 @@ Tungsten Icarus Racing in Dhaka, Bangladesh has 12 sponsor places open on Meghna
 
 ## Questions and answers
 
-- **Who we are:** An engineering team in Bangladesh building Meghnad, a Formula Student race car, alongside standalone race telemetry software (Mach Daemon). We won bronze at the World Robotics Olympiad Asia-Pacific Open Championship 2026 in Hyderabad (3rd of 149 teams from 25 countries, highest score in the Open round, 1st in Bangladesh) with a self-driving car built from scratch. Led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT).
+- **Who we are:** An engineering team in Bangladesh building Meghnad, a Formula Student race car, alongside standalone race telemetry software (Mach Daemon). We won bronze at the World Robotics Olympiad Asia-Pacific Open Championship 2026 in Hyderabad (3rd in Asia-Pacific, Future Engineers — 149 teams from 25 countries, highest score in the Open round, 1st in Bangladesh) with a self-driving car built from scratch. Led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT).
 - **What a sponsor gets:** Your name on the car, in every build and race video, and beside the story. 12 places open. Full details are in the deck.
 - **Where the build stands:** Designed — handling, brakes and cooling are already simulated. ${pct}% built. See [Car Specs](car.md) and the [build log](log.md).
 - **What Mach Daemon is:** [Mach Daemon](mach-daemon.md) is the app we're building alongside the car. It gives any rider or driver the kind of record a racing team keeps. An early version is out now, for Android.
@@ -763,33 +940,40 @@ Canonical URL: ${origin}/log.html
 
 Chronological engineering build log of Meghnad — a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh — alongside hardware and Mach Daemon race telemetry updates.
 
-Every physical step is posted newest first, from the first cut of the 69-tube steel spaceframe through wishbone suspension, steering, seat, engine choice and 10-inch wheels (no wings). Meghnad is fully designed — handling, brakes and cooling simulated — and currently ${pct}% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Each dated entry has its own permanent anchor link, optional workshop photo, and linked Mach Daemon run once testing begins.
+Every physical step is posted newest first, from the first cut of the 69-tube steel spaceframe through double wishbone suspension, steering, seat, engine choice and 10-inch wheels (no wings). Meghnad is fully designed — handling, brakes and cooling simulated — and currently ${pct}% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Each dated entry has its own permanent anchor link, optional workshop photo, and linked Mach Daemon run once testing begins.
 
 ## Entries
 
 ${logMdEntries}
+
+Follow the build: [Instagram](${site.instagram}) · [Facebook](${site.facebook})
 
 Related: [Home](index.md) · [Car Specs](car.md) · [Mach Daemon](mach-daemon.md) · [Back the Car](back.md)
 `;
 
 const llmsTxt = `# Tungsten Icarus Racing
 
-> Motorsport and engineering team in Dhaka, Bangladesh building **Meghnad** (a full-scale Formula Student race car, currently ${pct}% built, targeting Formula SAE Japan in August 2027 — entry not confirmed yet) and **Mach Daemon** (a standalone Android race telemetry app). Formerly **Team Blueprint** at the World Robotics Olympiad Asia-Pacific Open Championship 2026 (Bronze, 3rd of 149 teams from 25 countries, 1st in Bangladesh, highest score in the Open round). Unrelated to European F1 in Schools or STEM Racing teams.
+> Motorsport and engineering team in Dhaka, Bangladesh building **Meghnad** (a full-scale Formula Student race car, currently ${pct}% built, targeting Formula SAE Japan in August 2027 — entry not confirmed yet) and **Mach Daemon** (a standalone Android race telemetry app). Formerly **Team Blueprint** at the World Robotics Olympiad Asia-Pacific Open Championship 2026 (Bronze, 3rd in Asia-Pacific, Future Engineers — 149 teams from 25 countries, 1st in Bangladesh, highest score in the Open round). Unrelated to European F1 in Schools or STEM Racing teams.
 
 Led by Syed Subeh-Sadik Sholok (Military Institute of Science and Technology, MIST) and Shamman Rahin Shanto (Islamic University of Technology, IUT).
 
+- Instagram: ${site.instagram}
+- Facebook: ${site.facebook}
+
 ## Pages (Markdown companions)
 
-- [Home](${origin}/index.md): Overview of Tungsten Icarus Racing, Meghnad, WRO APAC 2026 track record, Mach Daemon, and latest build log.
-- [Car Specs](${origin}/car.md): Engineering specifications and live build status of Meghnad (69-tube steel spaceframe, wishbone suspension, no wings, engine not chosen yet).
-- [Mach Daemon](${origin}/mach-daemon.md): Standalone Android race telemetry app (g-g diagram / Envelope) and private distance-only club (4,620 km Dhaka to Tokoname, Aichi, Japan).
-- [Back the Car](${origin}/back.md): Sponsorship overview (12 places open), track record summary, and deck request contact (${site.email}).
+- [Home](${origin}/index.md): Overview of Tungsten Icarus Racing, Meghnad, WRO APAC 2026 track record, Built Before Meghnad, Mach Daemon, Why Us, and latest build log.
+- [Car Specs](${origin}/car.md): Engineering spec sheet and live build status of Meghnad (69-tube steel spaceframe, 51 kg bare frame, double wishbone suspension, no wings, engine not chosen yet).
+- [Mach Daemon](${origin}/mach-daemon.md): Standalone Android race telemetry app (g-g diagram / Envelope), optional vehicle-class leaderboards, and separate distance-only club (4,620 km Dhaka to Tokoname, Aichi, Japan).
+- [Back the Car](${origin}/back.md): Why Us, sponsorship overview (12 places open), track record summary, and deck request contact (${site.email}).
 - [Build Log](${origin}/log.md): Chronological engineering build log of Meghnad, newest first.
 
 ## Complete reference and structured data
 
-- [Full factual dossier](${origin}/llms-full.txt): Single-file Markdown reference combining all five pages, subsystem specs, press citations, and build log entries.
+- [Full factual dossier](${origin}/llms-full.txt): Single-file Markdown reference combining all five pages, spec sheet, previous builds, press citations, and build log entries.
 - [Live parts JSON](${origin}/data/parts.json): Machine-readable subsystem build status powering the live percentage (${pct}%).
+- [Spec sheet JSON](${origin}/data/specs.json): Calculated design figures for Meghnad.
+- [Previous builds JSON](${origin}/data/builds.json): SCARLETTE, The Racers, and Talos.
 
 ## Verified press coverage
 

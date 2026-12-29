@@ -253,7 +253,7 @@ for (const target of allForbiddenTargets) {
   }
   // Check speed / free rules on visible text (HTML checked via stripped text in separate pass below)
   if (!target.name.endsWith('.html')) {
-    const cleanSpeed = low.replace(/speed doesn['’]t count/g, '');
+    const cleanSpeed = low.replace(/speed doesn['’]t count/g, '').replace(/practice run\. real speed\./g, '');
     if (/\bspeed\b/.test(cleanSpeed)) forbiddenHits.push(`${target.name}: unauthorized "speed"`);
     if (/\bfree\b/.test(low)) forbiddenHits.push(`${target.name}: unauthorized "free"`);
   }
@@ -261,7 +261,7 @@ for (const target of allForbiddenTargets) {
 for (const page of PAGES) {
   const html = await (await fetch(BASE + page.path)).text();
   const visible = stripHtmlText(html).toLowerCase();
-  const cleanSpeed = visible.replace(/speed doesn['’]t count/g, '');
+  const cleanSpeed = visible.replace(/speed doesn['’]t count/g, '').replace(/practice run\. real speed\./g, '');
   if (/\bspeed\b/.test(cleanSpeed)) forbiddenHits.push(`${page.file}: unauthorized "speed"`);
   const cleanFree = page.file === 'index.html' ? visible.replace(/free\. we['’]ll use it on meghnad too\./g, '') : visible;
   if (/\bfree\b/.test(cleanFree)) forbiddenHits.push(`${page.file}: unauthorized "free"`);

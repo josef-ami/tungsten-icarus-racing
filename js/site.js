@@ -143,6 +143,35 @@
     isScrolling: () => performance.now() - hubLastScrollMs < 110,
   };
 
+  // Accessible mobile menu drawer (all 5 pages)
+  const navToggle = $('#nav-toggle');
+  const mobileMenu = $('#mobile-menu');
+  if (navToggle && mobileMenu) {
+    const setMenuOpen = open => {
+      mobileMenu.hidden = !open;
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.textContent = open ? 'Close' : 'Menu';
+      document.documentElement.classList.toggle('is-menu-open', open);
+    };
+    navToggle.addEventListener('click', () => {
+      setMenuOpen(mobileMenu.hidden);
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => setMenuOpen(false));
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !mobileMenu.hidden) {
+        setMenuOpen(false);
+        navToggle.focus();
+      }
+    });
+    document.addEventListener('click', e => {
+      if (!mobileMenu.hidden && !mobileMenu.contains(e.target) && !navToggle.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
+  }
+
   // Header bar darkens after scrolling past top edge (via single hub, zero extra listener)
   const bar = $('.bar');
   if (bar) {
@@ -357,6 +386,12 @@
     fireLoaded = true;
     loadScript('js/fire.js').catch(() => { fireLoaded = false; });
   };
+  let buildsLoaded = false;
+  const ensureBuilds = () => {
+    if (buildsLoaded || !$('#builds')) return;
+    buildsLoaded = true;
+    loadScript('js/builds.js').catch(() => { buildsLoaded = false; });
+  };
   let flyLoaded = false;
   const ensureFly = () => {
     if (flyLoaded || !$('#fly')) return;
@@ -412,6 +447,7 @@
     observeLazy('#sponsor', '150% 0px', ensureSponsor);
   }
   if ($('#app')) observeLazy('#app', '180% 0px', ensureFire);
+  if ($('#builds')) ensureBuilds();
   if ($('#fly')) observeLazy('#fly', '200% 0px', ensureFly);
 
   // Immediately warm target section scripts on direct hash load or nav link click
@@ -419,6 +455,7 @@
     if (!hash) return;
     const h = hash.replace(/^#/, '');
     if (h === 'car') { ensureFilm(); ensureDawn(); }
+    else if (h === 'builds') { ensureBuilds(); }
     else if (h === 'tech' || h === 'app') { ensureFire(); ensureFly(); }
     else if (h === 'fly') { ensureFly(); ensureFire(); }
     else if (h === 'sponsor') { ensureSponsor(); ensureHorizon(); }

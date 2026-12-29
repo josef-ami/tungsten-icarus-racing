@@ -32,7 +32,7 @@ for (const page of ['', 'car.html', 'mach-daemon.html', 'back.html', 'log.html']
     return svg === 'img/icon.svg' && png === 'img/icon-32.png' && touch === 'img/icon-180.png' && man === 'site.webmanifest' &&
            document.title.includes('Tungsten Icarus Racing') && document.title.length <= 60 &&
            desc.length >= 115 && desc.length <= 160 &&
-           nav === 'Car,Team,Tech,Log' && cta === 'Back the Car' &&
+           nav === 'Car,Team,Builds,Tech,Log' && cta === 'Back the Car' &&
            !!document.querySelector('.foot-contact a[href^="mailto:"]');
   })()`));
   ok(`${label} has no trailing full stop on buttons`, await js(`(() => {
@@ -46,20 +46,24 @@ await size(1440, 900);
 await reduce(true);
 await go('', 800);
 await js(`document.querySelector('#team').scrollIntoView({ behavior: 'instant' })`);
-await sleep(700);
-ok('Team (#team) has prominent 825px podium + track-run + robot loaded with alt text & no deleted photos', await js(`(() => {
+await sleep(400);
+await js(`document.querySelector('#team .team-pair-wrap').scrollIntoView({ behavior: 'instant', block: 'center' })`);
+await sleep(500);
+await js(`document.querySelector('#team .results-sub').scrollIntoView({ behavior: 'instant', block: 'center' })`);
+await sleep(500);
+ok('Team (#team) has prominent 825px podium + Shanto/Sholok pair + track-run loaded with alt text & no robot.webp', await js(`(() => {
   const imgs = [...document.querySelectorAll('#team img')];
   const srcs = imgs.map(i => i.currentSrc || i.src).join(' ');
   const pod = document.querySelector('#team .podium-hero-img');
-  return imgs.length === 3 &&
+  return imgs.length === 4 &&
          imgs.every(i => i.complete && i.naturalWidth > 0 && i.alt.trim().length > 10) &&
          pod && pod.naturalWidth === 825 && pod.getBoundingClientRect().width >= 560 &&
-         srcs.includes('podium') && srcs.includes('track-run') && srcs.includes('robot') &&
-         !srcs.includes('sholok') && !srcs.includes('shanto') && !srcs.includes('together');
+         srcs.includes('podium') && srcs.includes('shanto-cutting') && srcs.includes('sholok-coding') && srcs.includes('track-run') &&
+         !srcs.includes('robot.webp') && !srcs.includes('sholok.webp') && !srcs.includes('shanto.webp') && !srcs.includes('together');
 })()`));
 ok('section order, legacy anchors (#results, #crew, #app, #fly), Android icons & attribution', await js(`(() => {
   const t = document.body.textContent;
-  const order = ['#car', '.dawn', '#team', '#tech', '#app', '#fly', '#log', '#sponsor', '.horizon']
+  const order = ['#car', '.dawn', '#team', '#builds', '#tech', '#app', '#fly', '#log', '#why', '#sponsor', '.horizon']
     .map(sel => {
       const el = document.querySelector(sel);
       return el ? Math.round(el.getBoundingClientRect().top + scrollY) : -1;
@@ -96,7 +100,7 @@ ok('verified WRO press links open safely in new tab & no forbidden words on publ
   const hrefs = links.map(a => a.href);
   const safe = links.length === 3 && links.every(a => a.target === '_blank' && (a.rel || '').includes('noopener') && (a.rel || '').includes('noreferrer'));
   const t = document.body.textContent.toLowerCase();
-  const cleanSpeed = t.replace(/speed doesn['’]t count/g, '');
+  const cleanSpeed = t.replace(/speed doesn['’]t count/g, '').replace(/practice run\. real speed\./g, '');
   const cleanFree = t.replace(/free\. we['’]ll use it on meghnad too\./g, '');
   return safe &&
          hrefs.some(h => h.includes('thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001')) &&

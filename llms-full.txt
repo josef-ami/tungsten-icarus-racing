@@ -8,8 +8,8 @@ Entity note: Tungsten Icarus Racing is a full-scale Formula Student and motorspo
 
 ## Active programs
 
-- **Meghnad** — Full-scale Formula Student race car. Fully designed (handling, brakes and cooling simulated), currently 0% built. 69-tube steel spaceframe, wishbone suspension at all four corners, four 10-inch rims, steering and seat drawn, engine not chosen yet, no wings. Target: Formula SAE Japan, August 2027 (entry not confirmed yet). Details: [Car Specs](car.md)
-- **Mach Daemon** — Standalone Android race telemetry app recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone, alongside a private distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad. Details: [Mach Daemon](mach-daemon.md)
+- **Meghnad** — Full-scale Formula Student race car. Fully designed (handling, brakes and cooling simulated), currently 0% built. 69-tube steel spaceframe (51 kg bare frame), double wishbones at all four corners, 10-inch rims with 18-inch slicks, steering (30°/22°) and seat drawn, engine not chosen yet, no wings. Target: Formula SAE Japan, August 2027 (entry not confirmed yet). Details: [Car Specs](car.md)
+- **Mach Daemon** — Standalone Android race telemetry app recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone. Optional leaderboards by vehicle class; separate distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad. Details: [Mach Daemon](mach-daemon.md)
 
 ## Track record
 
@@ -25,14 +25,62 @@ Before Meghnad, Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT) bu
 - **The Business Standard** (28 September 2026): [Bangladesh's Team Blueprint wins bronze at WRO Asia-Pacific championship](https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211)
 - Also covered by Bigganchinta, Kishor Alo and RTV.
 
+## Built Before Meghnad
+
+Smaller machines. Same hands.
+
+### 01. SCARLETTE, the robot arm
+
+Six joints. 3D-printed. Built by Shanto.
+
+Carries over: Motors that go exactly where they're told.
+
+### 02. The Racers
+
+The first one was held together with tape. It lost three contests. Shanto kept building.
+
+Line-following and sumo robots
+
+- Champion, robo sumo. CYBERNAUTS 2026, NSU
+- Champion, line follower. Accelerate 2025, IUT
+- Champion, line follower. IUT Techathon
+- 1st runner-up, line follower. IGNITION 2026, KUET
+
+Won by Team Blueprint, Shanto's robotics team at IUT.
+
+Carries over: Lose. Fix it. Come back.
+
+### 03. Talos, the self-driving car
+
+Drives itself. Visa delays left us half a week for a month of work. It still took bronze in Asia-Pacific.
+
+Ackermann steering / Locked rear axle / 5:1 gearing
+
+Built as Team Blueprint, with Azmain Sheikh Rubayed.
+
+Carries over: Steering that took three designs to get right.
+
+## Why Us
+
+- **We've done this at a smaller scale.** We designed, built and programmed a self-driving car. It took bronze in Asia-Pacific.
+- **You back a car and an app.** The car races at events. Mach Daemon is for riders and drivers all year.
+- **You won't be a small logo in a crowd.** Two people. 12 places. You deal with the people who build the car.
+- **You see where it goes.** Every step is in the public log. Sponsors get a spending report every month.
+
+**Why our own team?**
+Committees make minutes.
+We make race cars.
+
 ## Build log (latest)
 
 ### 27 December 2026 (2026-12-27)
 
 Nothing built yet. First cut next.
 
-## Sponsorship and contact
+## Social and contact
 
+- Instagram: https://www.instagram.com/tungsten.icarus.racing
+- Facebook: https://www.facebook.com/profile.php?id=61598356700925
 - 12 sponsor places open on Meghnad. Preview and deck request: [Back the Car](back.md)
 - Contact: syedsubehsadiksholok@gmail.com
 - Full log: [Log](log.md)
@@ -46,22 +94,50 @@ Canonical URL: https://josef-ami.github.io/tungsten-icarus-racing/car.html
 
 Meghnad is a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh. The car is fully designed — handling, brakes and cooling are simulated — and stands at 0% built, with 69 steel spaceframe tubes and no wings, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).
 
+## Spec Sheet
+
+Design figures. Calculated, not measured. Each one changes when the real part exists.
+
+| Group | Item | Value |
+| --- | --- | --- |
+| Chassis | Frame | Steel tube space frame, 69 tubes |
+| Chassis | Main tube | 25 × 25 × 1.5 mm |
+| Chassis | Bare frame | 51 kg |
+| Chassis | Twist stiffness | About 2,500 Nm per degree |
+| Size | Wheelbase | 1,580 mm |
+| Size | Track, front / rear | 1,250 / 1,200 mm |
+| Weight | Without driver | About 275 kg |
+| Weight | Front / rear, with driver | 50 / 50 |
+| Suspension | Type | Double wishbones, all four corners |
+| Suspension | Wheel travel | 25 mm up, 25 mm down |
+| Suspension | Rear anti-roll bar | Adjustable |
+| Wheels | Tyres | 18 × 6 inch slicks on 10 inch rims |
+| Steering | Full lock, inside / outside wheel | 30° / 22° |
+| Brakes | Front discs | 180 mm |
+| Drive | Final drive | Chain |
+| Simulated | Cornering | 1.15 g |
+| Simulated | Braking | 1.4 g |
+| Aero | Wings | None. Less to break. |
+| Engine | Engine | Not chosen yet |
+
+**Which engine?** [CFMoto 300SR or KTM 390. Tell us on Instagram.](https://www.instagram.com/tungsten.icarus.racing)
+
 ## Subsystem specifications and build status
 
 | Subsystem | Status | Current specification |
 | --- | --- | --- |
-| Frame | Designed | 69 steel tubes. Not cut yet. |
+| Frame | Designed | 69 steel tubes. 51 kg. Not cut yet. |
 | Engine | Open | Not chosen yet. |
-| Suspension | Designed | Wishbones at all four corners. Not cut yet. |
-| Steering | Designed | Drawn. Not built yet. |
+| Suspension | Designed | Double wishbones, all four corners. Not cut yet. |
+| Steering | Designed | Inside wheel 30°, outside 22°. Not built yet. |
 | Seat | Designed | Drawn. Not built yet. |
-| Wheels | Designed | Four 10 inch rims. Not bought yet. |
+| Wheels | Designed | 10 inch rims, 18 inch slicks. Not bought yet. |
 | Wings | None | None. Less to break. |
 
 ## Questions and engineering facts
 
 - **Competition target:** Formula SAE Japan, August 2027 — an international university race-car engineering competition. Entry not confirmed yet.
-- **Why Meghnad has no wings:** None. Less to break. The engineering focus stays on a stiff 69-tube steel spaceframe, wishbone suspension at all four corners, reliable brakes and cooling.
+- **Why Meghnad has no wings:** None. Less to break. The engineering focus stays on a stiff 69-tube steel spaceframe, double wishbone suspension at all four corners, reliable brakes and cooling.
 - **Who builds Meghnad:** Tungsten Icarus Racing, a full-scale Formula Student and motorsport engineering team in Dhaka, Bangladesh led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT). Unrelated to European F1 in Schools or STEM Racing teams.
 - **Prior engineering track record:** Formerly Team Blueprint with Azmain Sheikh Rubayed (Northern University Bangladesh), builders of Talos — an autonomous self-driving car (onboard YOLOv8 vision, LiDAR, Raspberry Pi 5, STM32, no cloud link) that placed 1st in Bangladesh and 3rd in Asia-Pacific (Bronze, highest score in the Open round, 149 teams from 25 countries) at the World Robotics Olympiad Asia-Pacific Open Championship 2026 in Hyderabad.
 - **Telemetry and build log:** Planned to run [Mach Daemon](mach-daemon.md). Follow progress in the [build log](log.md), return to the [overview](index.md), or request sponsorship details on [Back the Car](back.md).
@@ -94,14 +170,15 @@ Android only for now. For the track and the road. The limits still apply.
 | Platform | Android — early version out now |
 | Hardware required | Phone sensors only, no external logger needed |
 | Compatible vehicles | Any motorcycle or car |
-| Privacy and club | Distance only. Speed doesn't count. Your rides stay private; only the club's 4,620 km total from Dhaka to Tokoname, Aichi, Japan is shown. No lap-time rankings or leaderboards. |
+| Leaderboards | By vehicle class, for bikes and cars. Runs start private. You choose what goes public. |
+| Privacy and club | The club counts distance only, and shows only its total. Leaderboards are separate. |
 | Race car integration | Planned for use on Meghnad |
 
 ## Questions and answers
 
 - **What a g-g diagram (Envelope) shows:** Sideways cornering force across, braking down and acceleration up — the same style of corner-by-corner record racing teams review, recorded directly on your phone.
 - **Bike and car compatibility:** Works on any motorcycle or car with only an Android phone. An early version is out now through the club page.
-- **Privacy and road safety:** Distance only. Speed doesn't count. Your rides stay private, only the club's combined distance is shown, and there are no rankings or leaderboards. For the track and the road. The limits still apply.
+- **Privacy and road safety:** Runs start private. You choose what goes public. The club counts distance only. For the track and the road.
 - **Who builds Mach Daemon:** Built by Tungsten Icarus Racing in Dhaka, Bangladesh — Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT), World Robotics Olympiad Asia-Pacific 2026 bronze medallists (as Team Blueprint).
 
 Related: [Home](index.md) · [Car Specs](car.md) · [Log](log.md) · [Back the Car](back.md)
@@ -113,14 +190,25 @@ Related: [Home](index.md) · [Car Specs](car.md) · [Log](log.md) · [Back the C
 
 Canonical URL: https://josef-ami.github.io/tungsten-icarus-racing/back.html
 
-Tungsten Icarus Racing in Dhaka, Bangladesh has 12 sponsor places open on Meghnad, a designed Formula Student race car (0% built) targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Built by the World Robotics Olympiad Asia-Pacific 2026 bronze medallists (3rd of 149 teams from 25 countries).
+Tungsten Icarus Racing in Dhaka, Bangladesh has 12 sponsor places open on Meghnad, a designed Formula Student race car (0% built) targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Built by the World Robotics Olympiad Asia-Pacific 2026 bronze medallists (3rd in Asia-Pacific, Future Engineers — 149 teams from 25 countries).
+
+## Why Us
+
+- **We've done this at a smaller scale.** We designed, built and programmed a self-driving car. It took bronze in Asia-Pacific.
+- **You back a car and an app.** The car races at events. Mach Daemon is for riders and drivers all year.
+- **You won't be a small logo in a crowd.** Two people. 12 places. You deal with the people who build the car.
+- **You see where it goes.** Every step is in the public log. Sponsors get a spending report every month.
+
+**Why our own team?**
+Committees make minutes.
+We make race cars.
 
 ## At a glance
 
 | Item | Verified detail |
 | --- | --- |
 | Sponsor places | 12 places open on the car |
-| Track record | World Robotics Olympiad Asia-Pacific Open Championship 2026 Bronze — 3rd of 149 teams from 25 countries, 1st in Bangladesh, highest score in the Open round (as Team Blueprint) |
+| Track record | World Robotics Olympiad Asia-Pacific Open Championship 2026 Bronze — 3rd in Asia-Pacific (Future Engineers), 149 teams from 25 countries, 1st in Bangladesh, highest score in the Open round (as Team Blueprint) |
 | National press | The Daily Star, Prothom Alo, The Business Standard, plus Bigganchinta, Kishor Alo and RTV |
 | Car status | Designed — handling, brakes and cooling simulated — 0% built |
 | Competition target | Formula SAE Japan, August 2027 — entry not confirmed yet |
@@ -128,7 +216,7 @@ Tungsten Icarus Racing in Dhaka, Bangladesh has 12 sponsor places open on Meghna
 
 ## Questions and answers
 
-- **Who we are:** An engineering team in Bangladesh building Meghnad, a Formula Student race car, alongside standalone race telemetry software (Mach Daemon). We won bronze at the World Robotics Olympiad Asia-Pacific Open Championship 2026 in Hyderabad (3rd of 149 teams from 25 countries, highest score in the Open round, 1st in Bangladesh) with a self-driving car built from scratch. Led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT).
+- **Who we are:** An engineering team in Bangladesh building Meghnad, a Formula Student race car, alongside standalone race telemetry software (Mach Daemon). We won bronze at the World Robotics Olympiad Asia-Pacific Open Championship 2026 in Hyderabad (3rd in Asia-Pacific, Future Engineers — 149 teams from 25 countries, highest score in the Open round, 1st in Bangladesh) with a self-driving car built from scratch. Led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT).
 - **What a sponsor gets:** Your name on the car, in every build and race video, and beside the story. 12 places open. Full details are in the deck.
 - **Where the build stands:** Designed — handling, brakes and cooling are already simulated. 0% built. See [Car Specs](car.md) and the [build log](log.md).
 - **What Mach Daemon is:** [Mach Daemon](mach-daemon.md) is the app we're building alongside the car. It gives any rider or driver the kind of record a racing team keeps. An early version is out now, for Android.
@@ -151,12 +239,14 @@ Canonical URL: https://josef-ami.github.io/tungsten-icarus-racing/log.html
 
 Chronological engineering build log of Meghnad — a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh — alongside hardware and Mach Daemon race telemetry updates.
 
-Every physical step is posted newest first, from the first cut of the 69-tube steel spaceframe through wishbone suspension, steering, seat, engine choice and 10-inch wheels (no wings). Meghnad is fully designed — handling, brakes and cooling simulated — and currently 0% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Each dated entry has its own permanent anchor link, optional workshop photo, and linked Mach Daemon run once testing begins.
+Every physical step is posted newest first, from the first cut of the 69-tube steel spaceframe through double wishbone suspension, steering, seat, engine choice and 10-inch wheels (no wings). Meghnad is fully designed — handling, brakes and cooling simulated — and currently 0% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Each dated entry has its own permanent anchor link, optional workshop photo, and linked Mach Daemon run once testing begins.
 
 ## Entries
 
 ### 27 December 2026 (2026-12-27)
 
 Nothing built yet. First cut next.
+
+Follow the build: [Instagram](https://www.instagram.com/tungsten.icarus.racing) · [Facebook](https://www.facebook.com/profile.php?id=61598356700925)
 
 Related: [Home](index.md) · [Car Specs](car.md) · [Mach Daemon](mach-daemon.md) · [Back the Car](back.md)

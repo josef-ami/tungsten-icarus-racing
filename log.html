@@ -79,6 +79,8 @@
       ],
       "sameAs": [
         "https://github.com/josef-ami/tungsten-icarus-racing",
+        "https://www.instagram.com/tungsten.icarus.racing",
+        "https://www.facebook.com/profile.php?id=61598356700925",
         "https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001",
         "https://www.prothomalo.com/lifestyle/n6i0r2gge9",
         "https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211"
@@ -222,11 +224,29 @@
   <nav aria-label="Main">
     <a href="./#car">Car</a>
     <a href="./#team">Team</a>
+    <a href="./#builds">Builds</a>
     <a href="./#tech">Tech</a>
     <a href="./#log">Log</a>
   </nav>
-  <a class="btn-back" href="back.html">Back the Car</a>
+  <div class="bar-right">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    <a class="btn-back" href="back.html">Back the Car</a>
+  </div>
 </header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+    <a href="./#car">Car</a>
+    <a href="./#team">Team</a>
+    <a href="./#builds">Builds</a>
+    <a href="./#tech">Tech</a>
+    <a href="./#log">Log</a>
+  </nav>
+  <div class="mobile-menu-social">
+    <a class="social-btn" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    <a class="social-btn" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg>Facebook</a>
+  </div>
+</div>
 
 <main id="main" class="page-main">
   <section class="page-block">
@@ -253,6 +273,10 @@
       <a href="log.html">Log</a>
       <a href="back.html">Back the Car</a>
     </nav>
+    <div class="foot-social">
+      <a class="foot-social-link" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      <a class="foot-social-link" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg>Facebook</a>
+    </div>
     <p class="foot-credit">Night lights map: NASA Earth Observatory Black Marble 2016 (public domain).</p>
   </div>
 </footer>

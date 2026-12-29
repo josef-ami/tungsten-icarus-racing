@@ -79,6 +79,8 @@
       ],
       "sameAs": [
         "https://github.com/josef-ami/tungsten-icarus-racing",
+        "https://www.instagram.com/tungsten.icarus.racing",
+        "https://www.facebook.com/profile.php?id=61598356700925",
         "https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001",
         "https://www.prothomalo.com/lifestyle/n6i0r2gge9",
         "https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211"
@@ -135,7 +137,7 @@
       "manufacturer": {
         "@id": "https://josef-ami.github.io/tungsten-icarus-racing/#organization"
       },
-      "description": "Full-scale Formula Student race car designed in Dhaka, Bangladesh: 69-tube steel spaceframe, wishbone suspension at all four corners, four 10-inch rims, steering and seat drawn, engine not chosen yet, no wings. Currently 0% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).",
+      "description": "Full-scale Formula Student race car designed in Dhaka, Bangladesh: 69-tube steel spaceframe (51 kg bare frame), double wishbones at all four corners, 10-inch rims with 18-inch slicks, steering (30°/22°) and seat drawn, engine not chosen yet, no wings. Currently 0% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).",
       "image": "https://josef-ami.github.io/tungsten-icarus-racing/img/dawn/wide/fallback-0.webp",
       "url": "https://josef-ami.github.io/tungsten-icarus-racing/car.html"
     },
@@ -202,16 +204,119 @@
   <nav aria-label="Main">
     <a href="./#car">Car</a>
     <a href="./#team">Team</a>
+    <a href="./#builds">Builds</a>
     <a href="./#tech">Tech</a>
     <a href="./#log">Log</a>
   </nav>
-  <a class="btn-back" href="back.html">Back the Car</a>
+  <div class="bar-right">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    <a class="btn-back" href="back.html">Back the Car</a>
+  </div>
 </header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+    <a href="./#car">Car</a>
+    <a href="./#team">Team</a>
+    <a href="./#builds">Builds</a>
+    <a href="./#tech">Tech</a>
+    <a href="./#log">Log</a>
+  </nav>
+  <div class="mobile-menu-social">
+    <a class="social-btn" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    <a class="social-btn" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg>Facebook</a>
+  </div>
+</div>
 
 <main id="main" class="page-main">
   <section class="page-block">
     <h1>Meghnad Formula Student race car</h1>
     <p class="page-bluf">Meghnad is a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh. The car is fully designed — handling, brakes and cooling are simulated — and stands at <span data-percent>0%</span> built, with 69 steel spaceframe tubes and no wings, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).</p>
+
+    <!-- AUTO:SPEC-SHEET:START -->
+<section class="spec-sheet" aria-label="Spec Sheet">
+  <h2>Spec Sheet</h2>
+  <p class="spec-sheet-note">Design figures. Calculated, not measured. Each one changes when the real part exists.</p>
+    <div class="spec-group">
+      <p class="spec-group-title">Chassis</p>
+      <dl class="spec-rows">
+      <div class="spec-row"><dt>Frame</dt><dd>Steel tube space frame, 69 tubes</dd></div>
+      <div class="spec-row"><dt>Main tube</dt><dd>25 × 25 × 1.5 mm</dd></div>
+      <div class="spec-row"><dt>Bare frame</dt><dd>51 kg</dd></div>
+      <div class="spec-row"><dt>Twist stiffness</dt><dd>About 2,500 Nm per degree</dd></div>
+      </dl>
+    </div>
+    <div class="spec-group">
+      <p class="spec-group-title">Size</p>
+      <dl class="spec-rows">
+      <div class="spec-row"><dt>Wheelbase</dt><dd>1,580 mm</dd></div>
+      <div class="spec-row"><dt>Track, front / rear</dt><dd>1,250 / 1,200 mm</dd></div>
+      </dl>
+    </div>
+    <div class="spec-group">
+      <p class="spec-group-title">Weight</p>
+      <dl class="spec-rows">
+      <div class="spec-row"><dt>Without driver</dt><dd>About 275 kg</dd></div>
+      <div class="spec-row"><dt>Front / rear, with driver</dt><dd>50 / 50</dd></div>
+      </dl>
+    </div>
+    <div class="spec-group">
+      <p class="spec-group-title">Suspension</p>
+      <dl class="spec-rows">
+      <div class="spec-row"><dt>Type</dt><dd>Double wishbones, all four corners</dd></div>
+      <div class="spec-row"><dt>Wheel travel</dt><dd>25 mm up, 25 mm down</dd></div>
+      <div class="spec-row"><dt>Rear anti-roll bar</dt><dd>Adjustable</dd></div>
+      </dl>
+    </div>
+    <div class="spec-group">
+      <p class="spec-group-title">Wheels</p>
+      <dl class="spec-rows">
+      <div class="spec-row"><dt>Tyres</dt><dd>18 × 6 inch slicks on 10 inch rims</dd></div>
+      </dl>
+    </div>
+    <div class="spec-group">
+      <p class="spec-group-title">Steering</p>
+      <dl class="spec-rows">
+      <div class="spec-row"><dt>Full lock, inside / outside wheel</dt><dd>30° / 22°</dd></div>
+      </dl>
+    </div>
+    <div class="spec-group">
+      <p class="spec-group-title">Brakes</p>
+      <dl class="spec-rows">
+      <div class="spec-row"><dt>Front discs</dt><dd>180 mm</dd></div>
+      </dl>
+    </div>
+    <div class="spec-group">
+      <p class="spec-group-title">Drive</p>
+      <dl class="spec-rows">
+      <div class="spec-row"><dt>Final drive</dt><dd>Chain</dd></div>
+      </dl>
+    </div>
+    <div class="spec-group">
+      <p class="spec-group-title">Simulated</p>
+      <dl class="spec-rows">
+      <div class="spec-row"><dt>Cornering</dt><dd>1.15 g</dd></div>
+      <div class="spec-row"><dt>Braking</dt><dd>1.4 g</dd></div>
+      </dl>
+    </div>
+    <div class="spec-group">
+      <p class="spec-group-title">Aero</p>
+      <dl class="spec-rows">
+      <div class="spec-row"><dt>Wings</dt><dd>None. Less to break.</dd></div>
+      </dl>
+    </div>
+    <div class="spec-group">
+      <p class="spec-group-title">Engine</p>
+      <dl class="spec-rows">
+      <div class="spec-row"><dt>Engine</dt><dd>Not chosen yet</dd></div>
+      </dl>
+    </div>
+  <div class="engine-prompt">
+    <h3>Which engine?</h3>
+    <p><a href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer">CFMoto 300SR or KTM 390. Tell us on Instagram.</a></p>
+  </div>
+</section>
+<!-- AUTO:SPEC-SHEET:END -->
 
     <figure class="page-media">
       <picture>
@@ -232,12 +337,12 @@
     </tr>
   </thead>
   <tbody>
-    <tr><td>Frame</td><td data-part-status="frame">Designed</td><td>69 steel tubes. Not cut yet.</td></tr>
+    <tr><td>Frame</td><td data-part-status="frame">Designed</td><td>69 steel tubes. 51 kg. Not cut yet.</td></tr>
     <tr><td>Engine</td><td data-part-status="engine">Open</td><td>Not chosen yet.</td></tr>
-    <tr><td>Suspension</td><td data-part-status="suspension">Designed</td><td>Wishbones at all four corners. Not cut yet.</td></tr>
-    <tr><td>Steering</td><td data-part-status="steering">Designed</td><td>Drawn. Not built yet.</td></tr>
+    <tr><td>Suspension</td><td data-part-status="suspension">Designed</td><td>Double wishbones, all four corners. Not cut yet.</td></tr>
+    <tr><td>Steering</td><td data-part-status="steering">Designed</td><td>Inside wheel 30°, outside 22°. Not built yet.</td></tr>
     <tr><td>Seat</td><td data-part-status="seat">Designed</td><td>Drawn. Not built yet.</td></tr>
-    <tr><td>Wheels</td><td data-part-status="wheels">Designed</td><td>Four 10 inch rims. Not bought yet.</td></tr>
+    <tr><td>Wheels</td><td data-part-status="wheels">Designed</td><td>10 inch rims, 18 inch slicks. Not bought yet.</td></tr>
     <tr><td>Wings</td><td data-part-status="wings">None</td><td>None. Less to break.</td></tr>
   </tbody>
 </table>
@@ -287,6 +392,10 @@
       <a href="log.html">Log</a>
       <a href="back.html">Back the Car</a>
     </nav>
+    <div class="foot-social">
+      <a class="foot-social-link" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      <a class="foot-social-link" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg>Facebook</a>
+    </div>
     <p class="foot-credit">Night lights map: NASA Earth Observatory Black Marble 2016 (public domain). Android is a trademark of Google LLC.</p>
   </div>
 </footer>

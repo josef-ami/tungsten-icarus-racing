@@ -16,14 +16,15 @@ Android only for now. For the track and the road. The limits still apply.
 | Platform | Android — early version out now |
 | Hardware required | Phone sensors only, no external logger needed |
 | Compatible vehicles | Any motorcycle or car |
-| Privacy and club | Distance only. Speed doesn't count. Your rides stay private; only the club's 4,620 km total from Dhaka to Tokoname, Aichi, Japan is shown. No lap-time rankings or leaderboards. |
+| Leaderboards | By vehicle class, for bikes and cars. Runs start private. You choose what goes public. |
+| Privacy and club | The club counts distance only, and shows only its total. Leaderboards are separate. |
 | Race car integration | Planned for use on Meghnad |
 
 ## Questions and answers
 
 - **What a g-g diagram (Envelope) shows:** Sideways cornering force across, braking down and acceleration up — the same style of corner-by-corner record racing teams review, recorded directly on your phone.
 - **Bike and car compatibility:** Works on any motorcycle or car with only an Android phone. An early version is out now through the club page.
-- **Privacy and road safety:** Distance only. Speed doesn't count. Your rides stay private, only the club's combined distance is shown, and there are no rankings or leaderboards. For the track and the road. The limits still apply.
+- **Privacy and road safety:** Runs start private. You choose what goes public. The club counts distance only. For the track and the road.
 - **Who builds Mach Daemon:** Built by Tungsten Icarus Racing in Dhaka, Bangladesh — Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT), World Robotics Olympiad Asia-Pacific 2026 bronze medallists (as Team Blueprint).
 
 Related: [Home](index.md) · [Car Specs](car.md) · [Log](log.md) · [Back the Car](back.md)

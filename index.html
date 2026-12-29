@@ -79,6 +79,8 @@
       ],
       "sameAs": [
         "https://github.com/josef-ami/tungsten-icarus-racing",
+        "https://www.instagram.com/tungsten.icarus.racing",
+        "https://www.facebook.com/profile.php?id=61598356700925",
         "https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001",
         "https://www.prothomalo.com/lifestyle/n6i0r2gge9",
         "https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211"
@@ -193,11 +195,29 @@
   <nav aria-label="Main">
     <a href="#car">Car</a>
     <a href="#team">Team</a>
+    <a href="#builds">Builds</a>
     <a href="#tech">Tech</a>
     <a href="#log">Log</a>
   </nav>
-  <a class="btn-back" href="back.html">Back the Car</a>
+  <div class="bar-right">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    <a class="btn-back" href="back.html">Back the Car</a>
+  </div>
 </header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+    <a href="#car">Car</a>
+    <a href="#team">Team</a>
+    <a href="#builds">Builds</a>
+    <a href="#tech">Tech</a>
+    <a href="#log">Log</a>
+  </nav>
+  <div class="mobile-menu-social">
+    <a class="social-btn" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    <a class="social-btn" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg>Facebook</a>
+  </div>
+</div>
 
 <main id="main">
   <!-- 1. Hero: Sunset -->
@@ -229,6 +249,10 @@
         <div class="sunset-actions">
           <a class="btn-back" href="back.html">Back the Car</a>
           <a class="link-quiet" href="#tech">The Tech</a>
+          <span class="hero-social">
+            <a class="social-icon-link" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a class="social-icon-link" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg></a>
+          </span>
         </div>
       </div>
 
@@ -256,15 +280,15 @@
         <div class="film-parts">
           <div class="film-part" data-part="frame" data-highlight="true">
             <h3>Frame</h3>
-            <p data-part-line>69 steel tubes. Not cut yet.</p>
+            <p data-part-line>69 steel tubes. 51 kg. Not cut yet.</p>
           </div>
           <div class="film-part" data-part="suspension" data-highlight="true">
             <h3>Suspension</h3>
-            <p data-part-line>Wishbones at all four corners. Not cut yet.</p>
+            <p data-part-line>Double wishbones, all four corners. Not cut yet.</p>
           </div>
           <div class="film-part" data-part="steering" data-highlight="true">
             <h3>Steering</h3>
-            <p data-part-line>Drawn. Not built yet.</p>
+            <p data-part-line>Inside wheel 30°, outside 22°. Not built yet.</p>
           </div>
           <div class="film-part" data-part="seat" data-highlight="true">
             <h3>Seat</h3>
@@ -276,7 +300,7 @@
           </div>
           <div class="film-part" data-part="wheels" data-highlight="true">
             <h3>Wheels</h3>
-            <p data-part-line>Four 10 inch rims. Not bought yet.</p>
+            <p data-part-line>10 inch rims, 18 inch slicks. Not bought yet.</p>
           </div>
           <div class="film-part" data-part="wings">
             <h3>Wings</h3>
@@ -356,6 +380,20 @@
         </ul>
       </div>
 
+      <div class="team-pair-wrap">
+        <div class="team-pair">
+          <figure>
+            <img src="img/crew/shanto-cutting.webp" alt="Shanto cutting a board with a jigsaw" width="945" height="945" loading="lazy" decoding="async">
+            <figcaption>Shanto. Cuts it.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/crew/sholok-coding.webp" alt="Sholok working on a laptop, with robot parts on the sofa beside him" width="945" height="945" loading="lazy" decoding="async">
+            <figcaption>Sholok. Codes it.</figcaption>
+          </figure>
+        </div>
+        <p class="team-pair-note">Neither photo is Meghnad.</p>
+      </div>
+
       <div class="results-sub">
         <figure class="proof-item">
           <picture>
@@ -364,15 +402,99 @@
           </picture>
           <figcaption>Running our earlier self-driving car on the final track at World Robotics Olympiad APAC 2026. Not Meghnad.</figcaption>
         </figure>
-        <figure class="proof-item">
-          <img class="robot-img" src="img/pages/robot.webp" alt="Self-driving vehicle built from scratch by the team" width="1072" height="880" loading="lazy" decoding="async">
-          <figcaption>Our last vehicle. It drove itself.</figcaption>
-        </figure>
       </div>
     </div>
   </section>
 
-  <!-- 4. The Tech: race data tools (Mach Daemon) + club and road to Japan -->
+  <!-- 4. Built Before Meghnad -->
+  <!-- AUTO:BUILDS:START -->
+<section class="builds" id="builds" tabindex="-1" aria-label="Built Before Meghnad">
+  <div class="builds-inner">
+    <div class="builds-top">
+      <div class="builds-head">
+        <h2>Built Before Meghnad</h2>
+        <p>Smaller machines. Same hands.</p>
+      </div>
+      <div class="builds-nav" aria-label="Build selector">
+        <span class="build-counter" data-build-counter aria-live="polite" style="margin:0 6px 0 0;">01 / 03</span>
+        <button class="build-nav-btn" type="button" data-build-prev>Prev<span class="sr-only"> build</span></button>
+        <button class="build-step-btn is-active" type="button" data-build-go="0" aria-pressed="true" aria-label="Show build 01: SCARLETTE, the robot arm">01</button>
+        <button class="build-step-btn" type="button" data-build-go="1" aria-pressed="false" aria-label="Show build 02: The Racers">02</button>
+        <button class="build-step-btn" type="button" data-build-go="2" aria-pressed="false" aria-label="Show build 03: Talos, the self-driving car">03</button>
+        <button class="build-nav-btn" type="button" data-build-next>Next<span class="sr-only"> build</span></button>
+      </div>
+    </div>
+    <div class="builds-stage">
+      <article class="build-slide" data-build-id="scarlette">
+        <div class="build-media-col">
+          <div class="build-video-box" data-scrub-zone tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="SCARLETTE, the robot arm — drag sideways or use arrow keys to move">
+            <video data-src="img/builds/scarlette-arm.mp4" poster="img/builds/scarlette-arm-still.webp" width="480" height="720" muted loop playsinline preload="none" aria-label="SCARLETTE, a 3D-printed six-joint robot arm moving under motor control"></video>
+            <span class="build-hint">Drag to move it</span>
+          </div>
+          <button class="build-play-btn" type="button" aria-pressed="false">Play Video</button>
+        </div>
+        <div class="build-copy-col">
+          <p class="build-counter">01 / 03</p>
+          <h3>SCARLETTE, the robot arm</h3>
+          <p class="build-words">Six joints. 3D-printed. Built by Shanto.</p>
+          <p class="build-carry">Motors that go exactly where they're told.</p>
+        </div>
+      </article>
+      <article class="build-slide" data-build-id="racers">
+        <div class="build-media-col">
+          <div class="build-video-box">
+            <video data-src="img/builds/racer-run.mp4" poster="img/builds/racer-run-still.webp" width="480" height="700" muted loop playsinline preload="none" aria-label="Line-following robot running a practice track at real speed"></video>
+          </div>
+          <button class="build-play-btn" type="button" aria-pressed="false">Play Video</button>
+          <p class="build-media-cap">Practice run. Real speed.</p>
+        </div>
+        <div class="build-copy-col">
+          <p class="build-counter">02 / 03</p>
+          <h3>The Racers</h3>
+          <p class="build-words">The first one was held together with tape. It lost three contests. Shanto kept building.</p>
+          <p class="build-sub">Line-following and sumo robots</p>
+          <div class="build-racers-proof">
+            <ul class="build-wins">
+              <li>Champion, robo sumo. CYBERNAUTS 2026, NSU</li>
+              <li>Champion, line follower. Accelerate 2025, IUT</li>
+              <li>Champion, line follower. IUT Techathon</li>
+              <li data-win-highlight>1st runner-up, line follower. IGNITION 2026, KUET</li>
+            </ul>
+            <figure class="build-proof-fig" data-proof-ignition>
+              <img src="img/builds/shanto-ignition.webp" alt="Shamman Rahin Shanto holding the 1st runner-up cheque from IGNITION 2026 at KUET" width="720" height="900" loading="lazy" decoding="async">
+              <figcaption>IGNITION 2026. 1st runner-up.</figcaption>
+            </figure>
+          </div>
+          <p class="build-credit">Won by Team Blueprint, Shanto's robotics team at IUT.</p>
+          <p class="build-carry">Lose. Fix it. Come back.</p>
+        </div>
+      </article>
+      <article class="build-slide" data-build-id="talos">
+        <div class="build-media-col">
+          <div class="talos-wrap">
+            <img src="img/builds/talos.webp" alt="Talos, the finished red and black self-driving car seen from the side" width="1300" height="812" loading="lazy" decoding="async">
+            <svg class="talos-callouts" viewBox="0 0 1300 812" aria-hidden="true">
+              <line x1="951.6" y1="191.6" x2="1020.5" y2="101.5"/><circle cx="951.6" cy="191.6" r="6"/><text x="1033.5" y="110.5" text-anchor="start">Camera</text>
+              <line x1="938.6" y1="349.2" x2="1079.0" y2="292.3"/><circle cx="938.6" cy="349.2" r="6"/><text x="1092.0" y="301.3" text-anchor="start">LiDAR</text>
+              <line x1="834.6" y1="466.9" x2="1079.0" y2="442.5"/><circle cx="834.6" cy="466.9" r="6"/><text x="1092.0" y="451.5" text-anchor="start">Steering</text>
+            </svg>
+          </div>
+        </div>
+        <div class="build-copy-col">
+          <p class="build-counter">03 / 03</p>
+          <h3>Talos, the self-driving car</h3>
+          <p class="build-words">Drives itself. Visa delays left us half a week for a month of work. It still took bronze in Asia-Pacific.</p>
+          <p class="build-spec-line">Ackermann steering / Locked rear axle / 5:1 gearing</p>
+          <p class="build-credit">Built as Team Blueprint, with Azmain Sheikh Rubayed.</p>
+          <p class="build-carry">Steering that took three designs to get right.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- AUTO:BUILDS:END -->
+
+  <!-- 5. The Tech: race data tools (Mach Daemon) + club and road to Japan -->
   <div class="tech-wrap" id="tech">
     <section class="fire" id="app" aria-label="The Tech and Mach Daemon">
       <div class="fire-sticky">
@@ -380,6 +502,7 @@
           <h2>We're building the car.<br>And the tools to race it.</h2>
           <p class="fire-lead">Race teams record braking, cornering and acceleration on every lap. Mach Daemon is our standalone telemetry app — putting that same race data on your phone, on any bike or car.</p>
           <p class="fire-extra">Free. We'll use it on Meghnad too.</p>
+          <p class="fire-extra">Leaderboards by vehicle class, if you want them.</p>
           <div class="fire-actions">
             <a class="btn-app" href="https://josef-ami.github.io/mach-daemon-web/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80" target="_blank" rel="noopener noreferrer"><img class="android-icon" src="img/android.svg" alt="" width="20" height="20" aria-hidden="true">Get the App</a>
             <a class="link-quiet" href="mach-daemon.html">About Mach Daemon</a>
@@ -448,10 +571,48 @@
 </article>
 <!-- AUTO:LOG-HOME:END --></div>
       <p class="log-more"><a class="link-quiet" href="log.html">All Build Log Entries</a></p>
+      <div class="follow-build">
+        <p class="follow-label">Follow the Build</p>
+        <a class="social-btn" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        <a class="social-btn" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg>Facebook</a>
+      </div>
     </div>
   </section>
 
-  <!-- 6. Back the Car: sponsor name preview + Japan horizon -->
+  <!-- 6. Why Us -->
+  <section class="why" id="why" aria-label="Why Us">
+    <div class="why-inner">
+      <h2>Why Us</h2>
+      <div class="why-grid">
+        <div class="why-block">
+          <h3>We've done this at a smaller scale.</h3>
+          <p>We designed, built and programmed a self-driving car. It took bronze in Asia-Pacific.</p>
+          <a href="#builds">See What We've Built</a>
+        </div>
+        <div class="why-block">
+          <h3>You back a car and an app.</h3>
+          <p>The car races at events. Mach Daemon is for riders and drivers all year.</p>
+          <a href="mach-daemon.html">About Mach Daemon</a>
+        </div>
+        <div class="why-block">
+          <h3>You won't be a small logo in a crowd.</h3>
+          <p>Two people. 12 places. You deal with the people who build the car.</p>
+        </div>
+        <div class="why-block">
+          <h3>You see where it goes.</h3>
+          <p>Every step is in the public log. Sponsors get a spending report every month.</p>
+        </div>
+      </div>
+
+      <div class="why-manifesto">
+        <p class="why-q">Why our own team?</p>
+        <p class="why-a"><span>Committees make minutes.</span><span>We make race cars.</span></p>
+        <a class="btn-back why-back" href="back.html">Back the Car</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Back the Car: sponsor name preview + Japan horizon -->
   <section class="sponsor" id="sponsor" data-sponsor aria-label="Your name on the car">
     <div class="sponsor-media">
       <picture>
@@ -497,6 +658,10 @@
       <a href="log.html">Log</a>
       <a href="back.html">Back the Car</a>
     </nav>
+    <div class="foot-social">
+      <a class="foot-social-link" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      <a class="foot-social-link" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg>Facebook</a>
+    </div>
     <p class="foot-credit">Night lights map: NASA Earth Observatory Black Marble 2016 (public domain). Android is a trademark of Google LLC. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.</p>
   </div>
 </footer>

@@ -8,8 +8,8 @@ Entity note: Tungsten Icarus Racing is a full-scale Formula Student and motorspo
 
 ## Active programs
 
-- **Meghnad** — Full-scale Formula Student race car. Fully designed (handling, brakes and cooling simulated), currently 0% built. 69-tube steel spaceframe, wishbone suspension at all four corners, four 10-inch rims, steering and seat drawn, engine not chosen yet, no wings. Target: Formula SAE Japan, August 2027 (entry not confirmed yet). Details: [Car Specs](car.md)
-- **Mach Daemon** — Standalone Android race telemetry app recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone, alongside a private distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad. Details: [Mach Daemon](mach-daemon.md)
+- **Meghnad** — Full-scale Formula Student race car. Fully designed (handling, brakes and cooling simulated), currently 0% built. 69-tube steel spaceframe (51 kg bare frame), double wishbones at all four corners, 10-inch rims with 18-inch slicks, steering (30°/22°) and seat drawn, engine not chosen yet, no wings. Target: Formula SAE Japan, August 2027 (entry not confirmed yet). Details: [Car Specs](car.md)
+- **Mach Daemon** — Standalone Android race telemetry app recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone. Optional leaderboards by vehicle class; separate distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad. Details: [Mach Daemon](mach-daemon.md)
 
 ## Track record
 
@@ -25,14 +25,62 @@ Before Meghnad, Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT) bu
 - **The Business Standard** (28 September 2026): [Bangladesh's Team Blueprint wins bronze at WRO Asia-Pacific championship](https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211)
 - Also covered by Bigganchinta, Kishor Alo and RTV.
 
+## Built Before Meghnad
+
+Smaller machines. Same hands.
+
+### 01. SCARLETTE, the robot arm
+
+Six joints. 3D-printed. Built by Shanto.
+
+Carries over: Motors that go exactly where they're told.
+
+### 02. The Racers
+
+The first one was held together with tape. It lost three contests. Shanto kept building.
+
+Line-following and sumo robots
+
+- Champion, robo sumo. CYBERNAUTS 2026, NSU
+- Champion, line follower. Accelerate 2025, IUT
+- Champion, line follower. IUT Techathon
+- 1st runner-up, line follower. IGNITION 2026, KUET
+
+Won by Team Blueprint, Shanto's robotics team at IUT.
+
+Carries over: Lose. Fix it. Come back.
+
+### 03. Talos, the self-driving car
+
+Drives itself. Visa delays left us half a week for a month of work. It still took bronze in Asia-Pacific.
+
+Ackermann steering / Locked rear axle / 5:1 gearing
+
+Built as Team Blueprint, with Azmain Sheikh Rubayed.
+
+Carries over: Steering that took three designs to get right.
+
+## Why Us
+
+- **We've done this at a smaller scale.** We designed, built and programmed a self-driving car. It took bronze in Asia-Pacific.
+- **You back a car and an app.** The car races at events. Mach Daemon is for riders and drivers all year.
+- **You won't be a small logo in a crowd.** Two people. 12 places. You deal with the people who build the car.
+- **You see where it goes.** Every step is in the public log. Sponsors get a spending report every month.
+
+**Why our own team?**
+Committees make minutes.
+We make race cars.
+
 ## Build log (latest)
 
 ### 27 December 2026 (2026-12-27)
 
 Nothing built yet. First cut next.
 
-## Sponsorship and contact
+## Social and contact
 
+- Instagram: https://www.instagram.com/tungsten.icarus.racing
+- Facebook: https://www.facebook.com/profile.php?id=61598356700925
 - 12 sponsor places open on Meghnad. Preview and deck request: [Back the Car](back.md)
 - Contact: syedsubehsadiksholok@gmail.com
 - Full log: [Log](log.md)
