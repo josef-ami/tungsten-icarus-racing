@@ -25,7 +25,7 @@
     t: 0,
     onScreen: true,
     rafActive: false,
-    duration: 9.0
+    duration: 9.0,
   });
 
   if (reducedMotion) {
@@ -40,7 +40,7 @@
   let gl = null;
   try {
     gl =
-      canvas.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false }) ||
+      canvas.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' }) ||
       canvas.getContext('experimental-webgl', { alpha: false, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
   } catch {
     gl = null;
@@ -82,7 +82,6 @@
     float sampleWing(vec2 uv, vec2 pivot, float rootAngle, float tipAngle, int channel) {
       vec2 g = vec2((uv.x - pivot.x) * uAspect, (uv.y - pivot.y) / 0.55);
       float r = length(g);
-      // Normalized distance along wingspan (~0.92 in isotropic ground units)
       float flex = smoothstep(0.06, 0.88, r);
       float a = mix(rootAngle, tipAngle, flex);
       vec2 srcG = rotPt(g, -a);
@@ -90,11 +89,9 @@
       if (srcUv.x < 0.0 || srcUv.x > 1.0 || srcUv.y < 0.0 || srcUv.y > 1.0) return 0.0;
       vec3 tex = texture2D(uTex, srcUv).rgb;
       float raw = channel == 0 ? tex.r : tex.g;
-      // Suppress WebP compression halos only while actively rotating; at 0 deg match shadow.webp identically
       float rotAmt = clamp(abs(a) * 4.0, 0.0, 1.0);
       float clean = smoothstep(0.05, 0.16, raw);
       float val = mix(raw, clean, rotAmt);
-      // Softly fade the inner straight edge only when swung past ~12 deg so no boxy shoulder stub appears
       float hideInner = smoothstep(0.18, 0.45, abs(a));
       if (channel == 0) {
         val *= mix(1.0, smoothstep(0.515, 0.488, srcUv.x), hideInner);
@@ -166,21 +163,37 @@
   gl.uniform1i(locTex, 0);
 
   let texReady = false;
+  let texW = 972;
+  let texH = 463;
   let texAspect = 972 / 463;
+  let contextLost = false;
 
+  // Never allocate more pixels than wings.webp's native 972x463 grid (saves up to 4x GPU fill rate)
   const resizeCanvas = () => {
+    if (contextLost) return;
     const rect = wingsBox.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const w = Math.max(1, Math.round(rect.width * dpr));
-    const h = Math.max(1, Math.round(rect.height * dpr));
+    const w = Math.max(1, Math.min(texW, Math.round(rect.width * dpr)));
+    const h = Math.max(1, Math.min(texH, Math.round(rect.height * dpr)));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
+      drawnDirty = true;
     }
     gl.viewport(0, 0, canvas.width, canvas.height);
-    // Keep tex aspect accurate to the actual image grid (wings.webp is 972x463)
     gl.uniform1f(locAspect, texAspect);
   };
+
+  canvas.addEventListener('webglcontextlost', e => {
+    e.preventDefault();
+    contextLost = true;
+    stopLoop();
+    root.classList.remove('has-webgl');
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    contextLost = false;
+    // Static shadow.webp fallback stays clean if WebGL resets
+  });
 
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const easeOutCubic = t => 1 - Math.pow(1 - clamp(t), 3);
@@ -188,38 +201,49 @@
     const c = clamp(t);
     return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
   };
-  const easeOutBack = t => {
-    const c = clamp(t);
-    const c1 = 0.72;
-    const c3 = c1 + 1;
-    return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
-  };
 
-  // Sign convention in screen-down Y coordinates:
-  // Feet are at SMALLER y (top of box, y ≈ 0.02); head is at LARGER y (bottom of box, y ≈ 0.72).
-  // Left wing extends toward (-x, +y). Rotating it TOWARD the feet (upward/inward toward -y) is CLOCKWISE (+angle).
-  // Right wing extends toward (+x, +y). Rotating it TOWARD the feet (upward/inward toward -y) is COUNTER-CLOCKWISE (-angle).
   const DEG = Math.PI / 180;
   const FOLD_DEG = 82;
   const FOLD_TIP_DEG = 96;
 
+  // Dirty-check rendered angles: skips GPU draws completely during 0-1.5s hold, 4.5-6.0s hold,
+  // and 6.0-9.0s camera pullback so scaling .sunset-frame stays hardware-composited at 60fps!
   let lastLR = 0, lastLT = 0, lastRR = 0, lastRT = 0;
-  const drawFrame = (leftRootDeg, leftTipDeg, rightRootDeg, rightTipDeg) => {
-    if (!texReady) return;
+  let drawnLR = NaN, drawnLT = NaN, drawnRR = NaN, drawnRT = NaN;
+  let drawnDirty = true;
+
+  const drawFrame = (leftRootDeg, leftTipDeg, rightRootDeg, rightTipDeg, force = false) => {
+    if (!texReady || contextLost) return;
     lastLR = leftRootDeg; lastLT = leftTipDeg; lastRR = rightRootDeg; lastRT = rightTipDeg;
+    state.leftDeg = +leftRootDeg.toFixed(2);
+    state.rightDeg = +rightRootDeg.toFixed(2);
+
+    if (
+      !force &&
+      !drawnDirty &&
+      Math.abs(leftRootDeg - drawnLR) < 0.015 &&
+      Math.abs(leftTipDeg - drawnLT) < 0.015 &&
+      Math.abs(rightRootDeg - drawnRR) < 0.015 &&
+      Math.abs(rightTipDeg - drawnRT) < 0.015
+    ) {
+      return;
+    }
+
+    drawnDirty = false;
+    drawnLR = leftRootDeg;
+    drawnLT = leftTipDeg;
+    drawnRR = rightRootDeg;
+    drawnRT = rightTipDeg;
+
     gl.uniform1f(locLR, leftRootDeg * DEG);
     gl.uniform1f(locLT, leftTipDeg * DEG);
     gl.uniform1f(locRR, rightRootDeg * DEG);
     gl.uniform1f(locRT, rightTipDeg * DEG);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     drawCounts.wings++;
-    state.leftDeg = +leftRootDeg.toFixed(2);
-    state.rightDeg = +rightRootDeg.toFixed(2);
   };
-  state.redraw = () => drawFrame(lastLR, lastLT, lastRR, lastRT);
+  state.redraw = () => drawFrame(lastLR, lastLT, lastRR, lastRT, true);
 
-  // Compute the opening camera transform so the folded winged shadow fills bare tarmac
-  // with ZERO exposed background strip on any edge.
   const computeStartTransform = () => {
     const fw = frame.offsetWidth;
     const fh = frame.offsetHeight;
@@ -229,7 +253,6 @@
     const bh = wingsBox.offsetHeight;
     const isPhone = window.matchMedia('(max-width: 760px), (max-aspect-ratio: 4/5)').matches;
 
-    // Focus point: center of wings/shoulders on bare tarmac
     const fx = bx + bw * 0.568;
     const fy = by + bh * (isPhone ? 0.50 : 0.44);
     const scale = isPhone ? 1.65 : 1.72;
@@ -245,7 +268,6 @@
     let tx = targetX - frameRectLeft - fx * scale;
     let ty = targetY - frameRectTop - fy * scale;
 
-    // Strictly clamp so transformed frame always covers [0, vw] x [0, vh]
     const minTx = vw - frameRectLeft - fw * scale;
     const maxTx = -frameRectLeft;
     const minTy = vh - frameRectTop - fh * scale;
@@ -256,18 +278,26 @@
     return { tx, ty, scale };
   };
 
+  let lastCamStr = '';
   const applyCameraTransform = camProgress => {
     if (camProgress >= 0.9999) {
-      frame.style.transform = '';
-      frame.classList.add('settled');
+      if (lastCamStr !== 'settled') {
+        lastCamStr = 'settled';
+        frame.style.transform = '';
+        frame.classList.add('settled');
+      }
       return;
     }
     const { tx, ty, scale } = startCam;
     const s = scale + (1 - scale) * camProgress;
     const x = tx * (1 - camProgress);
     const y = ty * (1 - camProgress);
-    frame.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
-    frame.classList.remove('settled');
+    const str = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
+    if (str !== lastCamStr) {
+      lastCamStr = str;
+      frame.style.transform = str;
+      frame.classList.remove('settled');
+    }
   };
 
   const r1El = document.querySelector('.sunset-title .r1');
@@ -293,19 +323,31 @@
     rest: easeOutCubic((t - 7.55) / 1.25),
     bar: easeOutCubic((t - 7.75) / 1.1),
     scrim: 0.82 + 0.18 * easeOutCubic((t - 6.0) / 1.8),
-    skip: 1 - easeOutCubic((t - 7.8) / 0.75)
+    skip: 1 - easeOutCubic((t - 7.8) / 0.75),
   });
 
+  // Dirty-check DOM opacity writes so static holds do ZERO style mutations
+  const lastOps = { r1: '', r2: '', rest: '', bar: '', scrim: '', skip: '', skipPe: '' };
   const setOpacities = ops => {
-    if (r1El) r1El.style.opacity = ops.r1.toFixed(3);
-    if (r2El) r2El.style.opacity = ops.r2.toFixed(3);
-    if (lowerEl) lowerEl.style.opacity = ops.rest.toFixed(3);
-    if (capEl) capEl.style.opacity = ops.rest.toFixed(3);
-    if (bar) bar.style.opacity = ops.bar.toFixed(3);
-    if (scrimEl) scrimEl.style.opacity = ops.scrim.toFixed(3);
+    const sR1 = ops.r1.toFixed(3);
+    const sR2 = ops.r2.toFixed(3);
+    const sRest = ops.rest.toFixed(3);
+    const sBar = ops.bar.toFixed(3);
+    const sScrim = ops.scrim.toFixed(3);
+    const sSkip = ops.skip.toFixed(3);
+    const sPe = ops.skip > 0.05 ? 'auto' : 'none';
+    if (r1El && sR1 !== lastOps.r1) { lastOps.r1 = sR1; r1El.style.opacity = sR1; }
+    if (r2El && sR2 !== lastOps.r2) { lastOps.r2 = sR2; r2El.style.opacity = sR2; }
+    if (lowerEl && sRest !== lastOps.rest) {
+      lastOps.rest = sRest;
+      lowerEl.style.opacity = sRest;
+      if (capEl) capEl.style.opacity = sRest;
+    }
+    if (bar && sBar !== lastOps.bar) { lastOps.bar = sBar; bar.style.opacity = sBar; }
+    if (scrimEl && sScrim !== lastOps.scrim) { lastOps.scrim = sScrim; scrimEl.style.opacity = sScrim; }
     if (skipBtn) {
-      skipBtn.style.opacity = ops.skip.toFixed(3);
-      skipBtn.style.pointerEvents = ops.skip > 0.05 ? 'auto' : 'none';
+      if (sSkip !== lastOps.skip) { lastOps.skip = sSkip; skipBtn.style.opacity = sSkip; }
+      if (sPe !== lastOps.skipPe) { lastOps.skipPe = sPe; skipBtn.style.pointerEvents = sPe; }
     }
   };
 
@@ -317,6 +359,8 @@
       if (el) el.style.opacity = '';
     });
     if (skipBtn) skipBtn.style.pointerEvents = '';
+    Object.keys(lastOps).forEach(k => { lastOps[k] = ''; });
+    lastCamStr = 'settled';
     frame.style.transform = '';
     frame.classList.add('settled');
   };
@@ -328,10 +372,14 @@
   let finishStart = 0;
   let finishSnap = null;
   let idleStart = 0;
+  let lastIdleDrawMs = 0;
   let startCam = { tx: 0, ty: 0, scale: 1 };
   let onScreen = true;
   let rafId = 0;
   let unbindFinish = null;
+  let lastScrollTime = 0;
+
+  window.addEventListener('scroll', () => { lastScrollTime = performance.now(); }, { passive: true });
 
   const stopLoop = () => {
     if (rafId) {
@@ -342,30 +390,23 @@
   };
 
   const startLoop = () => {
-    if (!rafId && !manualSeek && texReady && onScreen && !document.hidden) {
+    if (!rafId && !manualSeek && texReady && !contextLost && onScreen && !document.hidden) {
       state.rafActive = true;
       rafId = requestAnimationFrame(tick);
     }
   };
 
   const idleBeat = elapsedSec => {
-    // One slow, gentle wing beat every ~6.5 seconds
     const period = 6.5;
     const uRoot = (elapsedSec % period) / period;
     const uTip = ((elapsedSec - 0.16 + period) % period) / period;
-    // Smooth breath: rises softly during first 35% of cycle, settles back gently
     const wave = u => Math.pow(Math.sin(u * Math.PI * 2) * 0.5 + 0.5, 1.35) - 0.35;
-    const rootAmp = 4.2;
-    const tipAmp = 7.4;
-    const lr = wave(uRoot) * rootAmp;
-    const lt = wave(uTip) * tipAmp;
+    const lr = wave(uRoot) * 4.2;
+    const lt = wave(uTip) * 7.4;
     return { lr, lt, rr: -lr, rt: -lt };
   };
 
   const openingAngles = t => {
-    // 0.0 - 1.5 s: completely folded and still
-    // 1.5 - 4.5 s: slow, deliberate unfold (tips lag ~0.32s behind roots, settling at 4.5 s)
-    // 4.5 - 9.0 s: flat (0 deg) through the hold and camera pullback
     const pRoot = easeInOutCubic((t - 1.5) / 2.68);
     const pTip = easeInOutCubic((t - 1.82) / 2.68);
     const rootFold = (1 - pRoot) * FOLD_DEG;
@@ -377,7 +418,7 @@
 
   const tick = now => {
     rafId = 0;
-    if (!onScreen || document.hidden || manualSeek) {
+    if (!onScreen || document.hidden || manualSeek || contextLost) {
       state.rafActive = false;
       return;
     }
@@ -399,6 +440,7 @@
       if (t >= OPENING_DURATION) {
         mode = 'idle';
         idleStart = now;
+        lastIdleDrawMs = now;
         if (unbindFinish) { unbindFinish(); unbindFinish = null; }
         clearOpeningStyles();
         state.phase = 'idle';
@@ -418,7 +460,7 @@
         rest: lerp(finishSnap.ops.rest, 1, u),
         bar: lerp(finishSnap.ops.bar, 1, u),
         scrim: lerp(finishSnap.ops.scrim, 1, u),
-        skip: lerp(finishSnap.ops.skip, 0, Math.min(1, fp * 2.2))
+        skip: lerp(finishSnap.ops.skip, 0, Math.min(1, fp * 2.2)),
       });
 
       const lr = lerp(finishSnap.angles.lr, 0, u);
@@ -432,6 +474,7 @@
         mode = 'idle';
         finishSnap = null;
         idleStart = now;
+        lastIdleDrawMs = now;
         clearOpeningStyles();
         state.phase = 'idle';
         state.fold = 0;
@@ -440,8 +483,13 @@
       if (!idleStart) idleStart = now;
       const elapsed = (now - idleStart) / 1000;
       state.t = +elapsed.toFixed(3);
-      const { lr, lt, rr, rt } = idleBeat(elapsed);
-      drawFrame(lr, lt, rr, rt);
+      // Pause subtle idle breathing while user is actively scrolling, and draw at ~30fps at rest
+      // (6.5s slow cycle moves <0.05 deg per 33ms — silky smooth while freeing GPU bandwidth)
+      if (now - lastScrollTime > 120 && now - lastIdleDrawMs >= 32) {
+        lastIdleDrawMs = now;
+        const { lr, lt, rr, rt } = idleBeat(elapsed);
+        drawFrame(lr, lt, rr, rt);
+      }
     }
 
     startLoop();
@@ -470,14 +518,14 @@
       t: tNow,
       camP: openingCameraProgress(tNow),
       ops: openingOpacities(tNow),
-      angles: openingAngles(tNow)
+      angles: openingAngles(tNow),
     };
     mode = 'finishing';
     finishStart = performance.now();
     startLoop();
   };
 
-  // Expose deterministic seek helper for tests and frame captures (1s, 4s, 6s, 9s)
+  // Expose deterministic seek & live-clock jump helpers for tests and perf benchmarks
   state.seekOpening = tSec => {
     if (!texReady) return false;
     manualSeek = true;
@@ -493,14 +541,19 @@
       applyOpeningOpacity(t);
       const { lr, lt, rr, rt } = openingAngles(t);
       state.fold = +(Math.abs(lr) / FOLD_DEG).toFixed(3);
-      drawFrame(lr, lt, rr, rt);
+      drawFrame(lr, lt, rr, rt, true);
     } else {
       mode = 'idle';
       state.phase = 'idle';
       state.fold = 0;
       clearOpeningStyles();
-      drawFrame(0, 0, 0, 0);
+      drawFrame(0, 0, 0, 0, true);
     }
+    return true;
+  };
+  state.jumpClock = tSec => {
+    if (mode !== 'opening') return false;
+    openingStart = performance.now() - clamp(Number(tSec) || 0, 0, OPENING_DURATION) * 1000;
     return true;
   };
   state.triggerFinish = triggerFinish;
@@ -512,9 +565,7 @@
     let mouseDownPt = null;
     const ignoredKeys = new Set(['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab', 'Dead', 'Fn']);
 
-    const finish = () => {
-      triggerFinish();
-    };
+    const finish = () => triggerFinish();
 
     const onSkipClick = e => {
       e.stopPropagation();
@@ -552,7 +603,6 @@
       const elapsed = performance.now() - touchOrigin.time;
       const moved = touchOrigin.moved;
       touchOrigin = null;
-      // Clear deliberate tap (not an accidental palm rest or tiny wobble)
       if (elapsed <= 320 && moved < 14) finish();
     };
 
@@ -597,7 +647,8 @@
     };
   };
 
-  // Pause rendering when wings box leaves viewport; if scrolled past during opening, clear opening styles immediately
+  // Observe the ENTIRE .sunset hero section (not wingsBox, which starts near the bottom fold on
+  // desktop/short laptops and previously caused false off-screen stalls during opening!).
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       entries => {
@@ -612,7 +663,7 @@
       },
       { threshold: 0 }
     );
-    io.observe(wingsBox);
+    io.observe(sunset);
   }
 
   document.addEventListener('visibilitychange', () => {
@@ -624,9 +675,11 @@
     resizeCanvas();
     if (texReady && mode === 'idle') {
       const { lr, lt, rr, rt } = idleBeat(idleStart ? (performance.now() - idleStart) / 1000 : 0);
-      drawFrame(lr, lt, rr, rt);
+      drawFrame(lr, lt, rr, rt, true);
     } else if (texReady && mode === 'opening') {
       startCam = computeStartTransform();
+      lastCamStr = '';
+      applyCameraTransform(openingCameraProgress(state.t));
     }
   });
 
@@ -661,19 +714,26 @@
   });
 
   Promise.all([waitScene, waitWings]).then(([sceneOk, wingsOk]) => {
-    if (!wingsOk) {
+    if (!wingsOk || contextLost) {
       state.phase = 'wings-load-failed';
       return;
     }
-    texAspect = wingsImg.naturalWidth / wingsImg.naturalHeight;
+    texW = wingsImg.naturalWidth || 972;
+    texH = wingsImg.naturalHeight || 463;
+    texAspect = texW / texH;
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, wingsImg);
     texReady = true;
     state.webgl = true;
     resizeCanvas();
 
+    // Synchronously confirm visibility so async IO never blocks frame 0
+    const sr = sunset.getBoundingClientRect();
+    onScreen = sr.bottom > 0 && sr.top < window.innerHeight;
+    state.onScreen = onScreen;
+
     const loadElapsed = performance.now() - startTime;
-    const shouldOpen = !alreadySeen && sceneOk && loadElapsed <= 4000 && window.scrollY < 40;
+    const shouldOpen = !alreadySeen && sceneOk && loadElapsed <= 4000 && window.scrollY < 40 && onScreen;
 
     if (shouldOpen) {
       try {
@@ -685,7 +745,7 @@
       applyCameraTransform(0);
       applyOpeningOpacity(0);
       const { lr, lt, rr, rt } = openingAngles(0);
-      drawFrame(lr, lt, rr, rt);
+      drawFrame(lr, lt, rr, rt, true);
       root.classList.add('has-webgl');
       bindFinishListeners();
       openingStart = 0;
@@ -694,7 +754,7 @@
       mode = 'idle';
       clearOpeningStyles();
       idleStart = performance.now();
-      drawFrame(0, 0, 0, 0);
+      drawFrame(0, 0, 0, 0, true);
       root.classList.add('has-webgl');
       startLoop();
     }

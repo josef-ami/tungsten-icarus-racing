@@ -41,6 +41,9 @@ partsBody = JSON.stringify({
 });
 await go('?tubes12', 900);
 ok('12 of 69 tubes is 2%', (await js(`document.querySelector('[data-percent]').textContent`)) === '2%');
+await js(`document.querySelector('.dawn').scrollIntoView({ behavior: 'instant' })`);
+await sleep(900);
+ok('12 of 69 tubes activates live Dawn WebGL shader', await js(`document.querySelector('.dawn').classList.contains('has-dawn-gl')`));
 
 // One part built (frame) -> avg = 1/6 = 16.66% -> floor = 16% (prompt says "Round down")
 partsBody = JSON.stringify({

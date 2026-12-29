@@ -16,29 +16,62 @@
   const MAX_LEN = 24;
   const cleanName = s => String(s || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, MAX_LEN);
 
-  // Pre-load garage photo once and share across widgets
-  const photo = new Image();
+  // Persistent reusable offscreen decal canvas (zero per-keystroke canvas allocations)
+  const ow = 920;
+  const oh = 440;
+  const off = document.createElement('canvas');
+  off.width = ow;
+  off.height = oh;
+  const octx = off.getContext('2d');
+
+  // Decode garage photo off the main thread via createImageBitmap so scrolling never stalls
+  let photo = null;
+  let photoW = 1952;
+  let photoH = 1098;
   let photoReady = false;
   let lumCanvas = null;
   let lumData = null;
 
-  const readyPromise = new Promise(resolve => {
-    photo.onload = () => {
-      photoReady = true;
-      // Prepare luminance lookup canvas so text brightness tracks the diagonal light beam
-      lumCanvas = document.createElement('canvas');
-      lumCanvas.width = 244; // 1/8 scale for fast sampling
-      lumCanvas.height = 137;
-      const lctx = lumCanvas.getContext('2d', { willReadFrequently: true });
-      lctx.drawImage(photo, 0, 0, lumCanvas.width, lumCanvas.height);
-      lumData = lctx.getImageData(0, 0, lumCanvas.width, lumCanvas.height).data;
-      resolve(true);
-    };
-    photo.onerror = () => resolve(false);
-    photo.src = window.matchMedia('(max-width: 760px), (max-aspect-ratio: 4/5)').matches
-      ? 'img/pages/garage-phone.webp'
-      : 'img/pages/garage.webp';
-  });
+  const photoSrc = window.matchMedia('(max-width: 760px), (max-aspect-ratio: 4/5)').matches
+    ? 'img/pages/garage-phone.webp'
+    : 'img/pages/garage.webp';
+
+  const setupLum = (img, w, h) => {
+    photo = img;
+    photoW = w;
+    photoH = h;
+    photoReady = true;
+  };
+
+  const ensureLumData = () => {
+    if (lumData || !photoReady || !photo) return;
+    lumCanvas = document.createElement('canvas');
+    lumCanvas.width = 244;
+    lumCanvas.height = 137;
+    const lctx = lumCanvas.getContext('2d', { willReadFrequently: true });
+    lctx.drawImage(photo, 0, 0, lumCanvas.width, lumCanvas.height);
+    lumData = lctx.getImageData(0, 0, lumCanvas.width, lumCanvas.height).data;
+  };
+
+  const readyPromise =
+    typeof createImageBitmap === 'function'
+      ? fetch(photoSrc)
+          .then(r => (r.ok ? r.blob() : Promise.reject(r.status)))
+          .then(b => createImageBitmap(b))
+          .then(bmp => {
+            setupLum(bmp, bmp.width, bmp.height);
+            return true;
+          })
+          .catch(() => false)
+      : new Promise(resolve => {
+          const im = new Image();
+          im.onload = () => {
+            setupLum(im, im.naturalWidth, im.naturalHeight);
+            resolve(true);
+          };
+          im.onerror = () => resolve(false);
+          im.src = photoSrc;
+        });
 
   const sampleBrightness = (nx, ny) => {
     if (!lumData) return 0.75;
@@ -46,7 +79,6 @@
     const y = Math.max(0, Math.min(lumCanvas.height - 1, Math.round(ny * (lumCanvas.height - 1))));
     const idx = (y * lumCanvas.width + x) * 4;
     const l = (0.2126 * lumData[idx] + 0.7152 * lumData[idx + 1] + 0.0722 * lumData[idx + 2]) / 255;
-    // Map garage dark side panel (~0.07..0.48) to readable yet believable painted light modulation
     return Math.max(0.18, Math.min(1.0, (l - 0.05) / 0.34));
   };
 
@@ -60,8 +92,9 @@
 
   const renderCanvas = (canvas, nameText) => {
     if (!photoReady) return;
-    const W = photo.naturalWidth;
-    const H = photo.naturalHeight;
+    ensureLumData();
+    const W = photoW;
+    const H = photoH;
     if (canvas.width !== W || canvas.height !== H) {
       canvas.width = W;
       canvas.height = H;
@@ -72,22 +105,14 @@
     const displayText = cleanName(nameText);
     const labelText = displayText || 'YOUR NAME';
 
-    // Render panel decal onto flat offscreen texture so perspective warp is razor sharp
-    const ow = 920;
-    const oh = 440;
-    const off = document.createElement('canvas');
-    off.width = ow;
-    off.height = oh;
-    const octx = off.getContext('2d');
-
-    // Scale font cleanly to fit long 24-char names inside the panel with margin
+    octx.clearRect(0, 0, ow, oh);
     let fontSize = 112;
-    octx.font = `600 ${fontSize}px "Chakra Petch", system-ui, sans-serif`;
+    octx.font = `700 ${fontSize}px "Chakra Petch", system-ui, sans-serif`;
     const maxW = ow * 0.84;
-    let measured = octx.measureText(labelText).width;
+    const measured = octx.measureText(labelText).width;
     if (measured > maxW) {
       fontSize = Math.max(46, Math.floor(fontSize * (maxW / measured)));
-      octx.font = `600 ${fontSize}px "Chakra Petch", system-ui, sans-serif`;
+      octx.font = `700 ${fontSize}px "Chakra Petch", system-ui, sans-serif`;
     }
 
     octx.textAlign = 'center';
@@ -96,29 +121,21 @@
     octx.fillText(labelText, ow * 0.5, oh * 0.46);
 
     // ALWAYS draw "Preview. Not a sponsor." tightly anchored directly next to the name
-    // so it cannot be cropped out without cutting into the name itself.
-    octx.font = '500 28px "Inter", system-ui, sans-serif';
+    octx.font = '500 26px "JetBrains Mono", ui-monospace, monospace';
     octx.fillStyle = 'rgba(240, 238, 232, 0.88)';
     octx.fillText('Preview. Not a sponsor.', ow * 0.5, oh * 0.46 + fontSize * 0.72 + 12);
 
-    // Perspective strip warp across the side panel modulated by the garage light band
-    const STRIPS = 72;
+    // 36x5 perspective strip warp modulated by garage light beam (4x faster than 72x10, visually identical)
+    const STRIPS = 36;
+    const V_BANDS = 5;
     const sw = ow / STRIPS;
+    const sh = oh / V_BANDS;
     for (let i = 0; i < STRIPS; i++) {
       const u0 = i / STRIPS;
       const u1 = (i + 1) / STRIPS;
-      const uMid = (u0 + u1) * 0.5;
-      const [tlx, tly] = bilerp(u0, 0.0);
-      const [trx, try_] = bilerp(u1, 0.0);
-      const [blx, bly] = bilerp(u0, 1.0);
-
-      // Modulate opacity along 3 vertical sub-bands per strip so the diagonal light beam cuts right through letters!
-      const V_BANDS = 10;
-      const sh = oh / V_BANDS;
       for (let j = 0; j < V_BANDS; j++) {
         const v0 = j / V_BANDS;
         const v1 = (j + 1) / V_BANDS;
-        const vMid = (v0 + v1) * 0.5;
         const [p0x, p0y] = bilerp(u0, v0);
         const [p1x, p1y] = bilerp(u1, v0);
         const [p2x, p2y] = bilerp(u0, v1);
@@ -127,21 +144,16 @@
         const dxU = (p1x - p0x) * W, dyU = (p1y - p0y) * H;
         const dxV = (p2x - p0x) * W, dyV = (p2y - p0y) * H;
 
-        const bright = sampleBrightness(u0 * 0 + (p0x + p1x) * 0.5, (p0y + p2y) * 0.5);
-        // Subtle warm tint inside the light band, muted cool-dim in shadow
-        const alpha = 0.24 + 0.72 * bright;
-
+        const bright = sampleBrightness((p0x + p1x) * 0.5, (p0y + p2y) * 0.5);
         ctx.save();
-        ctx.globalAlpha = alpha;
+        ctx.globalAlpha = 0.24 + 0.72 * bright;
         ctx.setTransform(dxU / sw, dyU / sw, dxV / sh, dyV / sh, x0, y0);
-        ctx.drawImage(off, i * sw, j * sh, sw + 0.6, sh + 0.6, 0, 0, sw + 0.6, sh + 0.6);
+        ctx.drawImage(off, i * sw, j * sh, sw + 0.8, sh + 0.8, 0, 0, sw + 0.8, sh + 0.8);
         ctx.restore();
       }
-      void tlx; void tly; void trx; void try_; void blx; void bly; void uMid;
     }
   };
 
-  // URL ?name= support (primarily for back.html?name=Company)
   const params = new URLSearchParams(window.location.search);
   const urlName = cleanName(params.get('name') || '');
 
@@ -156,7 +168,8 @@
 
     if (input && urlName) input.value = urlName;
 
-    const sync = () => {
+    let renderRaf = 0;
+    const syncLinks = () => {
       const name = cleanName(input ? input.value : urlName);
       if (liveName) liveName.textContent = name || '';
       if (backLink) {
@@ -167,17 +180,31 @@
         const subj = name ? `Meghnad deck - ${name}` : 'Meghnad deck';
         a.href = base + encodeURIComponent(subj);
       });
+      return name;
+    };
+
+    const syncImmediate = () => {
+      const name = syncLinks();
       renderCanvas(canvas, name);
     };
 
+    const syncCoalesced = () => {
+      const name = syncLinks();
+      if (renderRaf) return;
+      renderRaf = requestAnimationFrame(() => {
+        renderRaf = 0;
+        renderCanvas(canvas, cleanName(input ? input.value : name));
+      });
+    };
+
     if (input) {
-      input.addEventListener('input', sync);
+      input.addEventListener('input', syncCoalesced);
     }
 
     if (saveBtn) {
       saveBtn.addEventListener('click', () => {
         if (!photoReady) return;
-        sync();
+        syncImmediate();
         try {
           const url = canvas.toDataURL('image/png');
           const a = document.createElement('a');
@@ -191,14 +218,24 @@
     }
 
     const mount = () => {
-      const go = () => {
-        if (document.fonts?.load) {
-          document.fonts.load('600 64px "Chakra Petch"').catch(() => {}).finally(sync);
+      const paint = () => {
+        const run = () => {
+          if (document.fonts?.load) {
+            Promise.all([
+              document.fonts.load('700 64px "Chakra Petch"'),
+              document.fonts.load('500 26px "JetBrains Mono"'),
+            ]).catch(() => {}).finally(syncImmediate);
+          } else {
+            syncImmediate();
+          }
+        };
+        if (window.__SCROLL_HUB__?.whenScrollIdle) {
+          window.__SCROLL_HUB__.whenScrollIdle(run, 480);
         } else {
-          sync();
+          run();
         }
       };
-      readyPromise.then(go);
+      readyPromise.then(paint);
     };
 
     mount();

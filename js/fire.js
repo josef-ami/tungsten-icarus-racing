@@ -3,7 +3,7 @@
 
   // Scene 6A ("The fire"): Mach Daemon Envelope (g-g diagram) + optional tilt/move interaction (4b)
   // + continuous shrink-to-ember scroll handoff onto Dhaka in Scene 6B.
-  // Never uses built gold (#C89B3C) or main CTA orange (#FF4D00).
+  // Zero layout reads during scroll or rAF; dirty-rect clear on bridge canvas; resumes cleanly on scroll back.
   const section = document.querySelector('#app');
   const plotEl = document.querySelector('.fire-plot');
   const canvas = document.querySelector('.fire-canvas');
@@ -29,7 +29,7 @@
   const urlParams = new URLSearchParams(location.search);
   let emberStyle = urlParams.get('ember') === 'b' ? 'b' : 'a';
 
-  const MAX_G = 1.0; // Same scale both ways, no numbers displayed.
+  const MAX_G = 1.0;
   const PLAY_SECONDS = 13.5;
   const TAKE_SECONDS = 15.0;
   const GRAVITY = 9.80665;
@@ -38,7 +38,6 @@
   let points = null;
   let dataState = 'idle'; // idle | loading | ready | fallback
   let inView = false;
-  let bridgeActive = false;
   let playProgress = 0; // 0..1
   let playStart = 0;
   let hasPlayed = false;
@@ -50,7 +49,7 @@
   let userTrace = [];
   let calibSamples = [];
   let calibStart = 0;
-  let baseline = null; // { sx, sy, sz, sign }
+  let baseline = null;
   let smoothX = 0;
   let smoothY = 0;
   let lastMotionAt = 0;
@@ -65,6 +64,20 @@
   drawCounts.fire = drawCounts.fire || 0;
 
   let rafId = 0;
+
+  // Cached layout & canvas dimensions — updated ONLY in measureHandoff (ZERO layout thrashing during scroll/rAF!)
+  let canvasW = 380;
+  let canvasH = 380;
+  let canvasDpr = 1.5;
+  let bridgeW = 1;
+  let bridgeH = 1;
+  let appBottomDoc = 0;
+  let mapTopDoc = 0;
+  let canvasDocCenterX = 0;
+  let canvasDocCenterY = 0;
+  let vhCached = window.innerHeight;
+  let vwCached = window.innerWidth;
+  let prevBridgeBox = null;
 
   const setPrompt = msg => {
     if (promptEl && promptEl.textContent !== msg) promptEl.textContent = msg;
@@ -89,6 +102,41 @@
     return out;
   };
 
+  const measureHandoff = () => {
+    vhCached = window.innerHeight;
+    vwCached = window.innerWidth;
+    const sy = window.scrollY;
+    const ar = section.getBoundingClientRect();
+    appBottomDoc = ar.bottom + sy;
+    const mapEl = document.querySelector('.fly-map-wrap');
+    mapTopDoc = mapEl ? mapEl.getBoundingClientRect().top + sy : appBottomDoc + 400;
+    const cr = canvas.getBoundingClientRect();
+    canvasDocCenterX = cr.left + cr.width * 0.5;
+    canvasDocCenterY = cr.top + cr.height * 0.5 + sy;
+
+    canvasDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvasW = Math.max(1, Math.round((cr.width || 380) * canvasDpr));
+    canvasH = Math.max(1, Math.round((cr.height || 380) * canvasDpr));
+    if (canvas.width !== canvasW || canvas.height !== canvasH) {
+      canvas.width = canvasW;
+      canvas.height = canvasH;
+    }
+
+    // Bridge canvas at 1x DPR (soft radial orb — 4x fewer pixels than 2x DPR, zero visual loss)
+    if (bridge && bridgeCtx) {
+      const bw = Math.max(1, Math.round(vwCached));
+      const bh = Math.max(1, Math.round(vhCached));
+      if (bridge.width !== bw || bridge.height !== bh) {
+        bridge.width = bw;
+        bridge.height = bh;
+        prevBridgeBox = null;
+      }
+      bridgeW = bw;
+      bridgeH = bh;
+    }
+  };
+  measureHandoff();
+
   const loadData = () => {
     if (dataState !== 'idle') return;
     dataState = 'loading';
@@ -103,8 +151,10 @@
           setFallbackVisible(true);
           return;
         }
+        measureHandoff();
         setFallbackVisible(false);
-        drawCanvas();
+        syncHandoff(window.scrollY);
+        drawCanvas(window.scrollY);
         if (inView) wake();
       })
       .catch(() => {
@@ -114,34 +164,10 @@
       });
   };
 
-  const resizeCanvas = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(1, Math.round((canvas.clientWidth || 380) * dpr));
-    const h = Math.max(1, Math.round((canvas.clientHeight || 380) * dpr));
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
-    }
-    return { w, h, dpr };
-  };
-
-  const resizeBridge = () => {
-    if (!bridge || !bridgeCtx) return null;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(1, Math.round(window.innerWidth * dpr));
-    const h = Math.max(1, Math.round(window.innerHeight * dpr));
-    if (bridge.width !== w || bridge.height !== h) {
-      bridge.width = w;
-      bridge.height = h;
-    }
-    return { w, h, dpr };
-  };
-
   const lerp = (a, b, t) => a + (b - a) * t;
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
   const warmColor = (heat, isVersionA) => {
-    // heat: 0 (cooled coal brown) -> 0.55 (#FFB46B) -> 1.0 (#FFF1DC)
     const h = clamp(heat, 0, 1);
     const coolR = isVersionA ? 92 : 112;
     const coolG = isVersionA ? 40 : 50;
@@ -162,6 +188,8 @@
     ];
   };
 
+  // Dirty-check axis DOM style writes
+  const lastAxisState = new WeakMap();
   const updateAxes = (lat, lon, fadeOut = 1) => {
     const accHeat = clamp((lon - 0.08) / 0.32, 0, 1);
     const brkHeat = clamp((-lon - 0.10) / 0.52, 0, 1);
@@ -169,10 +197,13 @@
 
     const styleAxis = (el, heat) => {
       if (!el) return;
-      const op = (0.52 + heat * 0.46) * fadeOut;
-      const [r, g, b] = warmColor(0.28 + heat * 0.72, true);
-      el.style.opacity = op.toFixed(3);
-      el.style.color = heat > 0.08 ? `rgb(${r}, ${g}, ${b})` : '';
+      const op = ((0.52 + heat * 0.46) * fadeOut).toFixed(2);
+      const col = heat > 0.08 ? `rgb(${warmColor(0.28 + heat * 0.72, true).join(',')})` : '';
+      const prev = lastAxisState.get(el);
+      if (prev && prev.op === op && prev.col === col) return;
+      lastAxisState.set(el, { op, col });
+      el.style.opacity = op;
+      el.style.color = col;
     };
     styleAxis(axisTop, accHeat);
     styleAxis(axisBottom, brkHeat);
@@ -193,7 +224,6 @@
     const isA = style === 'a';
     const end = Math.min(pts.length - 1, Math.floor(maxIdx));
 
-    // Faint crosshair tickless guide (minimal, almost invisible)
     if (!dimmed && alpha > 0.15) {
       ctx.save();
       ctx.strokeStyle = `rgba(232, 234, 237, ${(0.055 * alpha * shrink).toFixed(3)})`;
@@ -207,14 +237,14 @@
       ctx.restore();
     }
 
-    const px = p => cx + (p[0] / MAX_G) * rad * shrink;
-    const py = p => cy - (p[1] / MAX_G) * rad * shrink;
+    const scale = (rad * shrink) / MAX_G;
+    const px = p => cx + p[0] * scale;
+    const py = p => cy - p[1] * scale;
 
     ctx.save();
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    // Cooled full path under-glow + core
     if (end >= 1) {
       ctx.beginPath();
       ctx.moveTo(px(pts[0]), py(pts[0]));
@@ -231,17 +261,15 @@
       ctx.lineWidth = coreW;
       ctx.stroke();
 
-      // Cooling hot tail (drawn in small chunks for smooth temperature gradient)
       const tailStart = Math.max(0, end - coolLen);
-      const segs = isA ? 14 : 20;
+      const segs = isA ? 10 : 14;
       const span = end - tailStart;
       if (span >= 1) {
         for (let s = 0; s < segs; s++) {
           const i0 = tailStart + Math.floor((s / segs) * span);
           const i1 = tailStart + Math.floor(((s + 1) / segs) * span);
           if (i1 <= i0) continue;
-          const u = (s + 0.5) / segs; // 0 cool -> 1 hot
-          // Version B keeps outer high-g arcs subtly warmer for slightly longer
+          const u = (s + 0.5) / segs;
           let heat = Math.pow(u, isA ? 1.55 : 1.15);
           if (!isA) {
             const gMag = Math.hypot(pts[i1][0], pts[i1][1]);
@@ -290,9 +318,13 @@
 
   let lastBridgeDisplay = false;
   let lastHandoffEmber = 1;
-  const drawBridgeEmber = (t) => {
+  const drawBridgeEmber = (t, scrollY) => {
     if (!bridge || !bridgeCtx) return;
     if (t <= 0.36 || t >= 0.99 || disableMotion) {
+      if (prevBridgeBox) {
+        bridgeCtx.clearRect(prevBridgeBox.x, prevBridgeBox.y, prevBridgeBox.w, prevBridgeBox.h);
+        prevBridgeBox = null;
+      }
       if (lastBridgeDisplay) {
         bridge.style.display = 'none';
         lastBridgeDisplay = false;
@@ -303,22 +335,26 @@
       }
       return;
     }
-    const sz = resizeBridge();
-    if (!sz) return;
-    const { w, h, dpr } = sz;
+
     if (!lastBridgeDisplay) {
       bridge.style.display = 'block';
       lastBridgeDisplay = true;
     }
-    bridgeCtx.clearRect(0, 0, w, h);
 
-    const pRect = canvas.getBoundingClientRect();
-    const startX = pRect.left + pRect.width * 0.5;
-    // Clamp startY comfortably below header so ember glides cleanly downward into Dhaka
-    const startY = Math.max(108, pRect.top + pRect.height * 0.5);
-    const dhaka = window.__FLY_MAP__?.getDhakaViewportPos?.() || {
-      x: window.innerWidth * 0.22,
-      y: window.innerHeight * 0.72,
+    // Dirty-rect clear: erase ONLY previous orb+tail region instead of full viewport
+    if (prevBridgeBox) {
+      bridgeCtx.clearRect(prevBridgeBox.x, prevBridgeBox.y, prevBridgeBox.w, prevBridgeBox.h);
+    } else {
+      bridgeCtx.clearRect(0, 0, bridgeW, bridgeH);
+    }
+
+    // Pure cached arithmetic — ZERO getBoundingClientRect() during scroll!
+    const sy = typeof scrollY === 'number' ? scrollY : window.scrollY;
+    const startX = canvasDocCenterX;
+    const startY = Math.max(108, canvasDocCenterY - sy);
+    const dhaka = window.__FLY_MAP__?.getDhakaViewportPos?.(sy) || {
+      x: vwCached * 0.22,
+      y: vhCached * 0.72,
     };
 
     const u = clamp((t - 0.36) / 0.62, 0, 1);
@@ -326,23 +362,28 @@
     const ctrlX = lerp(startX, dhaka.x, 0.32);
     const ctrlY = lerp(startY, dhaka.y, 0.42);
     const inv = 1 - ease;
-    const ex = (inv * inv * startX + 2 * inv * ease * ctrlX + ease * ease * dhaka.x) * dpr;
-    const ey = (inv * inv * startY + 2 * inv * ease * ctrlY + ease * ease * dhaka.y) * dpr;
+    const ex = inv * inv * startX + 2 * inv * ease * ctrlX + ease * ease * dhaka.x;
+    const ey = inv * inv * startY + 2 * inv * ease * ctrlY + ease * ease * dhaka.y;
 
-    // Subtle cooling tail behind the descending ember
+    let minX = ex - 24, maxX = ex + 24, minY = ey - 24, maxY = ey + 24;
+
     for (let k = 8; k >= 1; k--) {
       const ut = Math.max(0, ease - k * 0.022);
       const it = 1 - ut;
-      const tx = (it * it * startX + 2 * it * ut * ctrlX + ut * ut * dhaka.x) * dpr;
-      const ty = (it * it * startY + 2 * it * ut * ctrlY + ut * ut * dhaka.y) * dpr;
+      const tx = it * it * startX + 2 * it * ut * ctrlX + ut * ut * dhaka.x;
+      const ty = it * it * startY + 2 * it * ut * ctrlY + ut * ut * dhaka.y;
+      if (tx - 6 < minX) minX = tx - 6;
+      if (tx + 6 > maxX) maxX = tx + 6;
+      if (ty - 6 < minY) minY = ty - 6;
+      if (ty + 6 > maxY) maxY = ty + 6;
       const a = (1 - k / 9) * 0.30;
       bridgeCtx.fillStyle = `rgba(255, 180, 107, ${a.toFixed(3)})`;
       bridgeCtx.beginPath();
-      bridgeCtx.arc(tx, ty, (2.3 - k * 0.19) * dpr, 0, Math.PI * 2);
+      bridgeCtx.arc(tx, ty, 2.3 - k * 0.19, 0, Math.PI * 2);
       bridgeCtx.fill();
     }
 
-    const r = 18 * dpr;
+    const r = 18;
     const g = bridgeCtx.createRadialGradient(ex, ey, 0.5, ex, ey, r);
     g.addColorStop(0, 'rgba(255, 241, 220, 0.98)');
     g.addColorStop(0.22, 'rgba(255, 180, 107, 0.58)');
@@ -355,8 +396,17 @@
 
     bridgeCtx.fillStyle = '#FFF1DC';
     bridgeCtx.beginPath();
-    bridgeCtx.arc(ex, ey, 2.8 * dpr, 0, Math.PI * 2);
+    bridgeCtx.arc(ex, ey, 2.8, 0, Math.PI * 2);
     bridgeCtx.fill();
+
+    const bx = Math.max(0, Math.floor(minX - 2));
+    const by = Math.max(0, Math.floor(minY - 2));
+    prevBridgeBox = {
+      x: bx,
+      y: by,
+      w: Math.min(bridgeW - bx, Math.ceil(maxX - bx + 4)),
+      h: Math.min(bridgeH - by, Math.ceil(maxY - by + 4)),
+    };
 
     const arrAlpha = clamp((u - 0.86) / 0.14, 0, 1);
     if (Math.abs(arrAlpha - lastHandoffEmber) > 0.02) {
@@ -366,16 +416,15 @@
     if (u >= 0.94) window.__FLY_MAP__?.triggerFlight?.();
   };
 
-  const drawCanvas = () => {
+  const drawCanvas = scrollY => {
     if (dataState !== 'ready' || disableMotion) return;
-    const { w, h, dpr } = resizeCanvas();
+    const w = canvasW, h = canvasH, dpr = canvasDpr;
     ctx.clearRect(0, 0, w, h);
 
     const cx = w * 0.5;
     const cy = h * 0.5;
     const rad = Math.min(w, h) * 0.44;
 
-    // Shrink phase: 0..0.46 collapses trace radially to single ember
     const shrinkU = clamp(handoff / 0.46, 0, 1);
     const shrink = 1 - shrinkU * shrinkU * 0.98;
     const hidePlotHead = handoff > 0.38;
@@ -383,7 +432,6 @@
 
     let lastPt = { lat: 0, lon: 0 };
     if (taking) {
-      // Dim recorded ride, draw visitor's live shape on top
       drawTrace(points, points.length - 1, {
         cx, cy, rad, dpr, shrink, alpha: 0.19, dimmed: true, drawHead: false,
       });
@@ -404,35 +452,15 @@
     }
 
     updateAxes(lastPt.lat, lastPt.lon, axisFade);
-    drawBridgeEmber(handoff);
+    drawBridgeEmber(handoff, scrollY);
     drawCounts.fire++;
   };
-
-  // Cached vertical layout bounds — ZERO getBoundingClientRect() during scroll
-  let appBottomDoc = 0;
-  let mapTopDoc = 0;
-  let canvasDocCenterX = 0;
-  let canvasDocCenterY = 0;
-  let vhCached = window.innerHeight;
-  const measureHandoff = () => {
-    vhCached = window.innerHeight;
-    const ar = section.getBoundingClientRect();
-    appBottomDoc = ar.bottom + window.scrollY;
-    const mapEl = document.querySelector('.fly-map-wrap');
-    mapTopDoc = mapEl ? mapEl.getBoundingClientRect().top + window.scrollY : appBottomDoc + 400;
-    const cr = canvas.getBoundingClientRect();
-    canvasDocCenterX = cr.left + cr.width * 0.5;
-    canvasDocCenterY = cr.top + cr.height * 0.5 + window.scrollY;
-  };
-  measureHandoff();
 
   const computeScrollHandoff = scrollY => {
     if (disableMotion) return 0;
     const appBottom = appBottomDoc - scrollY;
     const mapTop = mapTopDoc - scrollY;
-    // On phones/narrow viewports where #app is non-sticky, delay shrink until #app clears
-    // the lower third so users can read "Braking" and tap "Take It" without it collapsing mid-view.
-    const isNarrow = window.innerWidth <= 960;
+    const isNarrow = vwCached <= 960;
     const triggerFrac = isNarrow ? 0.66 : 0.98;
     if (appBottom > vhCached * triggerFrac) return 0;
     const span = isNarrow ? Math.max(180, vhCached * 0.56) : Math.max(220, vhCached * 0.72);
@@ -444,22 +472,39 @@
   const syncHandoff = scrollY => {
     if (!inView && handoff === 0 && (appBottomDoc - scrollY) > vhCached * 1.1) return false;
     const next = computeScrollHandoff(scrollY);
+    const wasShrunk = handoff > 0.05;
     if (Math.abs(next - handoff) > 0.002) {
       handoff = next;
-      bridgeActive = handoff > 0.001 && handoff < 0.999;
-      drawCanvas();
-    } else if (next >= 0.999 && bridge && bridge.style.display !== 'none') {
+      drawCanvas(scrollY);
+      // If user scrolled back UP from bridge while trace wasn't finished, resume playback seamlessly!
+      if (wasShrunk && handoff < 0.35 && inView && !hasPlayed && !taking) {
+        playStart = performance.now() - playProgress * PLAY_SECONDS * 1000;
+        wake();
+      }
+    } else if (next >= 0.999 && lastBridgeDisplay) {
       handoff = 1;
-      bridge.style.display = 'none';
+      if (prevBridgeBox && bridgeCtx) {
+        bridgeCtx.clearRect(prevBridgeBox.x, prevBridgeBox.y, prevBridgeBox.w, prevBridgeBox.h);
+        prevBridgeBox = null;
+      }
+      if (bridge) bridge.style.display = 'none';
       lastBridgeDisplay = false;
       window.__FLY_MAP__?.setHandoffEmberAlpha(1);
       window.__FLY_MAP__?.triggerFlight?.();
     } else if (next <= 0.001 && handoff !== 0) {
       handoff = 0;
+      if (prevBridgeBox && bridgeCtx) {
+        bridgeCtx.clearRect(prevBridgeBox.x, prevBridgeBox.y, prevBridgeBox.w, prevBridgeBox.h);
+        prevBridgeBox = null;
+      }
       if (bridge) bridge.style.display = 'none';
       lastBridgeDisplay = false;
       window.__FLY_MAP__?.setHandoffEmberAlpha(1);
-      drawCanvas();
+      drawCanvas(scrollY);
+      if (inView && !hasPlayed && !taking) {
+        playStart = performance.now() - playProgress * PLAY_SECONDS * 1000;
+        wake();
+      }
     }
     return false;
   };
@@ -503,7 +548,6 @@
         const bsx = calibSamples.reduce((s, v) => s + v.sx, 0) / n;
         const bsy = calibSamples.reduce((s, v) => s + v.sy, 0) / n;
         const bsz = calibSamples.reduce((s, v) => s + v.sz, 0) / n;
-        // Infer sign from gravity axis magnitude — never from user-agent sniffing
         const sign = (Math.abs(bsz) >= Math.abs(bsy) ? bsz : bsy) >= 0 ? -1 : 1;
         baseline = { sx: bsx, sy: bsy, sz: bsz, sign };
         takeMode = 'sensor';
@@ -585,7 +629,6 @@
       }, 1000);
     };
 
-    // On iOS, requestPermission must be called directly inside the tap gesture
     if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
       try {
         DeviceMotionEvent.requestPermission()
@@ -597,13 +640,12 @@
     } else {
       beginListening();
     }
-    drawCanvas();
+    drawCanvas(window.scrollY);
     wake();
   };
 
   if (takeBtn) takeBtn.addEventListener('click', startTake);
 
-  // Non-blocking pointer/tap + arrow keys fallback (never calls preventDefault on scroll/touch)
   const updatePointerTarget = e => {
     if (!taking || takeMode !== 'pointer') return;
     const r = plotEl.getBoundingClientRect();
@@ -636,13 +678,12 @@
   // --- Animation loop (runs only when something is changing) ---
   const tick = now => {
     rafId = 0;
-    if (disableMotion || dataState !== 'ready') return;
+    if (disableMotion || dataState !== 'ready' || !inView || document.hidden) return;
 
     let keepGoing = false;
-    if (!taking && !hasPlayed && inView) {
-      if (!playStart) playStart = now;
+    if (!taking && !hasPlayed && handoff < 0.36) {
+      if (!playStart) playStart = now - playProgress * PLAY_SECONDS * 1000;
       playProgress = clamp((now - playStart) / (PLAY_SECONDS * 1000), 0, 1);
-      // Reveal optional "Take It" button once ~5s of trace has drawn so mobile users see it before scrolling on
       if (playProgress >= 0.38 && takeWrap && takeWrap.hidden && !disableMotion) {
         takeWrap.hidden = false;
       }
@@ -653,7 +694,7 @@
       }
     }
 
-    if (taking && takeMode === 'pointer' && inView) {
+    if (taking && takeMode === 'pointer') {
       if (pointerTarget) {
         smoothX += (pointerTarget.x - smoothX) * 0.18;
         smoothY += (pointerTarget.y - smoothY) * 0.18;
@@ -673,9 +714,8 @@
       }
     }
 
-    if (bridgeActive) keepGoing = false; // driven by scroll events
-    drawCanvas();
-    if (keepGoing && inView) rafId = requestAnimationFrame(tick);
+    drawCanvas(window.__SCROLL_HUB__ ? window.__SCROLL_HUB__.getScrollY() : window.scrollY);
+    if (keepGoing && inView && !document.hidden) rafId = requestAnimationFrame(tick);
   };
 
   const wake = () => {
@@ -686,14 +726,17 @@
   if (window.__SCROLL_HUB__) {
     window.__SCROLL_HUB__.register({
       name: 'fire',
-      measure: measureHandoff,
+      measure: () => {
+        measureHandoff();
+        if (dataState === 'ready' && inView) drawCanvas(window.scrollY);
+      },
       tick: (_, sy) => syncHandoff(sy),
     });
   } else {
     window.addEventListener('scroll', () => syncHandoff(window.scrollY), { passive: true });
     window.addEventListener('resize', () => {
       measureHandoff();
-      drawCanvas();
+      drawCanvas(window.scrollY);
       syncHandoff(window.scrollY);
     });
   }
@@ -703,6 +746,7 @@
       cancelAnimationFrame(rafId);
       rafId = 0;
     } else if (!document.hidden && inView) {
+      if (!hasPlayed && !taking) playStart = performance.now() - playProgress * PLAY_SECONDS * 1000;
       wake();
     }
   });
@@ -714,7 +758,6 @@
   }
 
   if ('IntersectionObserver' in window) {
-    // Lazy-load data/fire.json only as visitor approaches Scene 6A (0 KB added to first screen)
     const loader = new IntersectionObserver(entries => {
       if (entries.some(e => e.isIntersecting)) {
         loadData();
@@ -728,15 +771,26 @@
       inView = nowIn;
       if (nowIn) {
         loadData();
-        if (dataState === 'ready' && !disableMotion) wake();
-      } else if (taking) {
-        stopSensor();
+        if (dataState === 'ready' && !disableMotion) {
+          if (!hasPlayed && !taking) playStart = performance.now() - playProgress * PLAY_SECONDS * 1000;
+          wake();
+        }
+      } else {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        if (taking) stopSensor();
       }
     }, { threshold: 0.05 });
     viewObs.observe(section);
   } else {
     loadData();
     inView = true;
+  }
+
+  // Synchronous visibility check so direct #tech / #app anchor jumps activate immediately
+  const initR = section.getBoundingClientRect();
+  if (initR.bottom > 0 && initR.top < window.innerHeight * 1.4) {
+    inView = initR.bottom > 0 && initR.top < window.innerHeight;
+    loadData();
   }
 
   // Test & review hooks
@@ -757,22 +811,22 @@
       playStart = performance.now() - playProgress * PLAY_SECONDS * 1000;
       hasPlayed = playProgress >= 1;
       if (hasPlayed && takeWrap && !disableMotion) takeWrap.hidden = false;
-      drawCanvas();
+      drawCanvas(window.scrollY);
     },
     setHandoff: h => {
       handoff = clamp(Number(h) || 0, 0, 1);
-      drawCanvas();
+      drawCanvas(window.scrollY);
     },
     setEmberStyle: s => {
       emberStyle = s === 'a' ? 'a' : 'b';
-      drawCanvas();
+      drawCanvas(window.scrollY);
     },
     startTake,
     feedMotion: (ax, ay, az, angle = 0, dt = 0.05) => {
       if (!taking) startTake();
       clearTimeout(sensorFallbackTimer);
       processMotionSample(ax, ay, az, angle, dt);
-      drawCanvas();
+      drawCanvas(window.scrollY);
     },
     forceFallback: enablePointerFallback,
   };

@@ -31,7 +31,7 @@ for (const page of ['', 'back.html', 'log.html']) {
     const cta = document.querySelector('.bar .btn-back')?.textContent.trim();
     return svg === 'img/icon.svg' && png === 'img/icon-32.png' && touch === 'img/icon-180.png' && man === 'site.webmanifest' &&
            document.title.includes('Motorsport and engineering') && desc.includes('Motorsport and engineering. Bangladesh.') &&
-           nav === 'Car,Results,Tech,Team,Log' && cta === 'Back the Car' &&
+           nav === 'Car,Team,Tech,Log' && cta === 'Back the Car' &&
            !!document.querySelector('.foot-contact a[href^="mailto:"]');
   })()`));
   ok(`${label} has no trailing full stop on buttons`, await js(`(() => {
@@ -44,21 +44,21 @@ for (const page of ['', 'back.html', 'log.html']) {
 await size(1440, 900);
 await reduce(true);
 await go('', 800);
-await js(`document.querySelector('#results').scrollIntoView({ behavior: 'instant' })`);
+await js(`document.querySelector('#team').scrollIntoView({ behavior: 'instant' })`);
 await sleep(700);
-ok('Track Record (#results) has prominent 825px podium + track-run + robot loaded with alt text & no deleted photos', await js(`(() => {
-  const imgs = [...document.querySelectorAll('#results img')];
+ok('Team (#team) has prominent 825px podium + track-run + robot loaded with alt text & no deleted photos', await js(`(() => {
+  const imgs = [...document.querySelectorAll('#team img')];
   const srcs = imgs.map(i => i.currentSrc || i.src).join(' ');
-  const pod = document.querySelector('#results .podium-hero-img');
+  const pod = document.querySelector('#team .podium-hero-img');
   return imgs.length === 3 &&
          imgs.every(i => i.complete && i.naturalWidth > 0 && i.alt.trim().length > 10) &&
          pod && pod.naturalWidth === 825 && pod.getBoundingClientRect().width >= 560 &&
          srcs.includes('podium') && srcs.includes('track-run') && srcs.includes('robot') &&
          !srcs.includes('sholok') && !srcs.includes('shanto') && !srcs.includes('together');
 })()`));
-ok('section order, legacy anchors (#app, #fly, #crew), Android icons & attribution', await js(`(() => {
+ok('section order, legacy anchors (#results, #crew, #app, #fly), Android icons & attribution', await js(`(() => {
   const t = document.body.textContent;
-  const order = ['#car', '.dawn', '#results', '#tech', '#app', '#fly', '#team', '#log', '#sponsor', '.horizon']
+  const order = ['#car', '.dawn', '#team', '#tech', '#app', '#fly', '#log', '#sponsor', '.horizon']
     .map(sel => {
       const el = document.querySelector(sel);
       return el ? Math.round(el.getBoundingClientRect().top + scrollY) : -1;
@@ -70,11 +70,13 @@ ok('section order, legacy anchors (#app, #fly, #crew), Android icons & attributi
     return ic && ic.getAttribute('src') === 'img/android.svg' && ic.complete && ic.naturalWidth > 0;
   });
   return monotonic &&
+         !!document.querySelector('#results') &&
          !!document.querySelector('#crew') &&
          !!document.querySelector('#app') &&
          !!document.querySelector('#fly') &&
          appIconsOk &&
          !t.includes('Then we shall fight in the shade') &&
+         !t.includes('Two people. Every system.') &&
          !t.includes('Software and design.') &&
          !t.includes('Circuits and firmware.') &&
          !t.includes('Open source.') &&
@@ -82,8 +84,6 @@ ok('section order, legacy anchors (#app, #fly, #crew), Android icons & attributi
          t.includes('Motorsport and engineering. Bangladesh.') &&
          t.includes('World Robot Olympiad APAC 2026') &&
          t.includes('Not Meghnad.') &&
-         t.includes('Syed Subeh-Sadik Sholok') &&
-         t.includes('Shamman Rahin Shanto') &&
          t.includes('The Daily Star') &&
          t.includes('Prothom Alo') &&
          t.includes('The Business Standard') &&
@@ -91,7 +91,7 @@ ok('section order, legacy anchors (#app, #fly, #crew), Android icons & attributi
          t.includes('Creative Commons 3.0 Attribution License');
 })()`));
 ok('verified WRO press links open safely in new tab & no forbidden words on public pages', await js(`(() => {
-  const links = [...document.querySelectorAll('#results .press-link')];
+  const links = [...document.querySelectorAll('#team .press-link')];
   const hrefs = links.map(a => a.href);
   const safe = links.length === 3 && links.every(a => a.target === '_blank' && (a.rel || '').includes('noopener') && (a.rel || '').includes('noreferrer'));
   const t = document.body.textContent.toLowerCase();

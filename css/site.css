@@ -15,6 +15,22 @@
 }
 
 @font-face {
+  font-family: "Chakra Petch";
+  src: url("../fonts/chakra-petch-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Inter";
   src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
@@ -33,6 +49,7 @@
   --sky-wide: #152635;
   --sky-phone: #18293a;
   --display: "Chakra Petch", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --body: "Inter", system-ui, -apple-system, sans-serif;
   --pad-x: clamp(20px, 4vw, 56px);
 }
@@ -229,7 +246,9 @@ a {
   right: 16px;
   bottom: 14px;
   margin: 0;
-  font-size: 0.8125rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.75rem;
   color: rgba(232, 234, 237, 0.82);
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72);
   pointer-events: none;
@@ -267,6 +286,7 @@ a {
   margin-left: calc(var(--scene-w) * -0.02);
   margin-top: calc(94svh - var(--scene-h) * 0.603);
   transform-origin: 0 0;
+  isolation: isolate;
   will-change: transform;
 }
 
@@ -351,10 +371,11 @@ a {
 
 .sunset-team {
   margin: 0 0 0.65em;
-  font-family: var(--body);
-  font-size: clamp(0.95rem, 1.25vw, 1.125rem);
+  font-family: var(--mono);
+  font-size: clamp(0.85rem, 1.1vw, 0.98rem);
   font-weight: 500;
   line-height: 1.35;
+  letter-spacing: 0.01em;
   color: var(--text);
   text-shadow: 0 1px 10px rgba(8, 12, 18, 0.78);
 }
@@ -362,7 +383,7 @@ a {
 .sunset-title {
   margin: 0;
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(2.85rem, min(6.2vw, 10.2svh), 6.25rem);
   line-height: 0.98;
   letter-spacing: -0.02em;
@@ -417,7 +438,9 @@ a {
   right: var(--pad-x);
   bottom: clamp(18px, 3svh, 28px);
   margin: 0;
-  font-size: 0.8125rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.75rem;
   color: rgba(232, 234, 237, 0.84);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
   z-index: 10;
@@ -434,8 +457,8 @@ a {
   background: rgba(16, 18, 22, 0.76);
   color: var(--text);
   border: 1px solid rgba(232, 234, 237, 0.36);
-  font-family: var(--body);
-  font-size: 0.875rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
 }
@@ -448,6 +471,7 @@ a {
 .is-opening .opening-skip {
   display: inline-flex;
   align-items: center;
+  will-change: opacity;
 }
 
 .is-opening .sunset-team {
@@ -461,11 +485,13 @@ a {
 .is-opening .bar {
   opacity: 0;
   transition: none;
+  will-change: opacity;
 }
 
 .is-opening .sunset-scrim {
   opacity: 0.82;
   transition: none;
+  will-change: opacity;
   background: radial-gradient(ellipse 74% 42% at 24% 16%, rgba(12, 14, 18, 0.82) 0%, rgba(12, 14, 18, 0) 100%);
 }
 
@@ -546,7 +572,7 @@ span[id] {
 .film-start {
   margin: 0 0 auto;
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(2.4rem, 5.4vw, 5.2rem);
   line-height: 1.0;
   letter-spacing: -0.02em;
@@ -583,7 +609,7 @@ span[id] {
   gap: 0.3em;
   margin: 0 0 0.18em;
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(2.6rem, 6.2vw, 5.6rem);
   line-height: 0.96;
   letter-spacing: -0.02em;
@@ -613,7 +639,9 @@ span[id] {
   right: var(--pad-x);
   bottom: clamp(18px, 3svh, 28px);
   margin: 0;
-  font-size: 0.8125rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.75rem;
   color: rgba(232, 234, 237, 0.78);
 }
 
@@ -663,12 +691,18 @@ span[id] {
 .dawn-title {
   margin: 0;
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(3.4rem, 7.6vw, 7.25rem);
   line-height: 0.96;
   letter-spacing: -0.025em;
   color: var(--text);
   text-shadow: 0 2px 18px rgba(8, 12, 20, 0.40);
+}
+
+.sunset-lead [data-percent],
+.qa-list [data-percent] {
+  font-family: var(--mono);
+  font-weight: 500;
 }
 
 .dawn-sub {
@@ -710,7 +744,7 @@ span[id] {
 .sponsor-copy h2 {
   margin: 0 0 0.28em;
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(2rem, 3.8vw, 3.4rem);
   line-height: 1.04;
   letter-spacing: -0.02em;
@@ -718,7 +752,9 @@ span[id] {
 
 .sponsor-places {
   margin: 0 0 1.4em;
-  font-size: 1.125rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.95rem;
   color: var(--text-soft);
 }
 
@@ -758,7 +794,9 @@ span[id] {
 }
 
 .sponsor-note {
-  font-size: 0.875rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
   color: var(--text-dim);
 }
 
@@ -795,7 +833,7 @@ span[id] {
 .fire-copy h2 {
   margin: 0 0 0.42em;
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(2rem, 3.55vw, 3.3rem);
   line-height: 1.04;
   letter-spacing: -0.02em;
@@ -864,7 +902,8 @@ span[id] {
 
 .fire-axis {
   position: absolute;
-  font-size: 0.8125rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
   font-weight: 500;
   color: rgba(232, 234, 237, 0.82);
   opacity: 0.52;
@@ -902,7 +941,9 @@ span[id] {
 }
 
 .fire-label {
-  font-size: 0.8125rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.78rem;
   color: var(--text-dim);
 }
 
@@ -911,8 +952,8 @@ span[id] {
   background: transparent;
   color: var(--text);
   border: 1px solid rgba(232, 234, 237, 0.34);
-  font-family: var(--body);
-  font-size: 0.875rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
 }
@@ -922,7 +963,9 @@ span[id] {
 }
 
 .fire-safety {
-  font-size: 0.8125rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.78rem;
   color: var(--text-dim);
 }
 
@@ -982,7 +1025,7 @@ span[id] {
 .fly-copy h2 {
   margin: 0 0 0.4em;
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(2rem, 4.1vw, 3.8rem);
   line-height: 1.03;
   letter-spacing: -0.02em;
@@ -997,10 +1040,10 @@ span[id] {
 
 .fly-count {
   margin: 0.15em 0 0.3em;
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(2.2rem, 4.8vw, 4.2rem);
-  line-height: 1.0;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 4.1vw, 3.5rem);
+  line-height: 1.06;
   letter-spacing: -0.02em;
   color: var(--text);
 }
@@ -1020,7 +1063,9 @@ span[id] {
 
 .small {
   margin: 0.25em 0 0;
-  font-size: 0.875rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
   color: var(--text-dim);
 }
 
@@ -1042,6 +1087,7 @@ span[id] {
    Section 4: Track Record (WRO APAC 2026 Bronze)
    =========================== */
 .results {
+  position: relative;
   background: var(--bg);
   padding: clamp(36px, 4.2vw, 56px) var(--pad-x) clamp(26px, 3vw, 42px);
 }
@@ -1059,7 +1105,7 @@ span[id] {
 .results-head h2 {
   margin: 0 0 0.2em;
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(2.2rem, 4.4vw, 3.8rem);
   line-height: 1.02;
   letter-spacing: -0.02em;
@@ -1108,7 +1154,7 @@ span[id] {
 
 .results-figures dt {
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(2.4rem, 4.4vw, 3.8rem);
   line-height: 0.96;
   letter-spacing: -0.025em;
@@ -1147,7 +1193,7 @@ span[id] {
 .press-head h3 {
   margin: 0;
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(1.35rem, 2.1vw, 1.75rem);
   line-height: 1.1;
   letter-spacing: -0.015em;
@@ -1155,7 +1201,9 @@ span[id] {
 
 .press-more {
   margin: 0;
-  font-size: 0.875rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
   color: var(--text-dim);
 }
 
@@ -1177,7 +1225,7 @@ span[id] {
 .press-outlet {
   margin: 0 0 6px;
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.0625rem;
   line-height: 1.2;
   color: var(--text);
@@ -1240,15 +1288,6 @@ span[id] {
   color: var(--text-dim);
 }
 
-/* ===========================
-   Section 5: The Team
-   =========================== */
-.crew {
-  position: relative;
-  background: var(--bg);
-  padding: clamp(24px, 3vw, 40px) var(--pad-x) clamp(34px, 4.2vw, 56px);
-}
-
 .anchor-alias {
   position: absolute;
   top: 0;
@@ -1256,79 +1295,6 @@ span[id] {
   width: 1px;
   height: 1px;
   pointer-events: none;
-}
-
-.crew-inner {
-  max-width: 78rem;
-  margin: 0 auto;
-  padding-top: clamp(22px, 2.8vw, 34px);
-  border-top: 1px solid rgba(232, 234, 237, 0.12);
-}
-
-.crew-head {
-  margin: 0 0 clamp(22px, 3vw, 34px);
-  max-width: 58rem;
-}
-
-.crew-head h2 {
-  margin: 0 0 0.22em;
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(2rem, 4vw, 3.4rem);
-  line-height: 1.03;
-  letter-spacing: -0.02em;
-}
-
-.crew-head p {
-  margin: 0;
-  font-size: clamp(1rem, 1.3vw, 1.15rem);
-  color: var(--text-soft);
-}
-
-.crew-pair-text {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(28px, 5vw, 64px);
-  align-items: start;
-  max-width: 56rem;
-}
-
-.person h3,
-.crew-both h3 {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(1.65rem, 2.8vw, 2.4rem);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-}
-
-.person .uni {
-  color: var(--text-dim);
-  font-size: 0.9375rem;
-  margin: 0.2em 0 0.85em;
-}
-
-.crew-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-size: 1rem;
-  line-height: 1.65;
-  color: var(--text-soft);
-}
-
-.crew-both {
-  margin-top: clamp(24px, 3.2vw, 36px);
-  padding-top: 22px;
-  border-top: 1px solid rgba(232, 234, 237, 0.12);
-}
-
-.crew-list-both {
-  margin-top: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 32px;
 }
 
 /* ===========================
@@ -1347,7 +1313,7 @@ span[id] {
 .log-inner h2 {
   margin: 0 0 0.8em;
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(2rem, 3.8vw, 3.2rem);
   letter-spacing: -0.02em;
 }
@@ -1360,7 +1326,9 @@ span[id] {
 .entry-date {
   display: inline-block;
   margin-bottom: 8px;
-  font-size: 0.9375rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.85rem;
   color: var(--text-dim);
   text-decoration: none;
 }
@@ -1414,9 +1382,9 @@ span[id] {
   min-height: 40svh;
   display: flex;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: flex-start;
   padding: clamp(36px, 5.5svh, 60px) var(--pad-x) 11svh;
-  text-align: center;
+  text-align: left;
   overflow: hidden;
   background: linear-gradient(to bottom, #04060b 0%, #0a101b 55%, #162235 84%, #0c1018 100%);
 }
@@ -1437,12 +1405,15 @@ span[id] {
 .horizon-copy {
   position: relative;
   z-index: 3;
+  max-width: 78rem;
+  width: 100%;
+  margin: 0 auto;
 }
 
 .horizon-copy h2 {
   margin: 0 0 0.25em;
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(2.3rem, 5.2vw, 4.75rem);
   line-height: 1.02;
   letter-spacing: -0.02em;
@@ -1450,7 +1421,9 @@ span[id] {
 
 .horizon-copy p {
   margin: 0 0 1.6em;
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
   color: rgba(232, 234, 237, 0.90);
 }
 
@@ -1543,7 +1516,7 @@ span[id] {
 .page-block h1 {
   margin: 0 0 0.9em;
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(2.4rem, 5vw, 4.4rem);
   line-height: 1.02;
   letter-spacing: -0.02em;
@@ -1560,7 +1533,7 @@ span[id] {
 
 .qa-list dt {
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.25rem;
   color: var(--text);
   margin-bottom: 6px;
@@ -1638,8 +1611,8 @@ span[id] {
   background: transparent;
   color: var(--text);
   border: 1px solid rgba(232, 234, 237, 0.34);
-  font-family: var(--body);
-  font-size: 0.9375rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
 }
@@ -1781,15 +1754,9 @@ span[id] {
 
   .results-hero,
   .results-sub,
-  .press-list,
-  .crew-pair-text {
+  .press-list {
     grid-template-columns: 1fr;
     gap: 24px;
-  }
-
-  .crew-list-both {
-    flex-direction: column;
-    gap: 2px;
   }
 
   .fly-map-wrap {
@@ -1817,9 +1784,6 @@ span[id] {
   .robot-img { max-width: 240px; }
   .results-press,
   .results-sub { margin-top: 18px; padding-top: 16px; }
-  .crew { padding-top: 20px; padding-bottom: 24px; }
-  .crew-inner { padding-top: 18px; }
-  .crew-both { margin-top: 18px; padding-top: 16px; }
   .log-sec,
   .sponsor { padding-top: 24px; padding-bottom: 24px; }
   .horizon { min-height: 34svh; padding-top: 28px; padding-bottom: 8svh; }

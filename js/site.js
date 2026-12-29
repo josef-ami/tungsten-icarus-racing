@@ -28,6 +28,7 @@
   // =========================================================================
   const subscribers = new Set();
   let hubScrollY = window.scrollY;
+  let hubLastScrollMs = 0;
   let hubRaf = 0;
 
   const measureAll = () => {
@@ -61,10 +62,26 @@
     'scroll',
     () => {
       hubScrollY = window.scrollY;
+      hubLastScrollMs = performance.now();
       wakeHub();
     },
     { passive: true }
   );
+
+  // Schedule non-urgent GPU/canvas setup for a brief scroll pause so active scroll frames stay <16ms
+  const whenScrollIdle = (fn, maxWaitMs = 450) => {
+    const start = performance.now();
+    const check = () => {
+      const sinceScroll = performance.now() - hubLastScrollMs;
+      const waited = performance.now() - start;
+      if (sinceScroll >= 110 || waited >= maxWaitMs) {
+        fn();
+      } else {
+        setTimeout(check, Math.max(20, Math.min(60, 115 - sinceScroll)));
+      }
+    };
+    check();
+  };
 
   let resizeTimer = 0;
   window.addEventListener(
@@ -120,7 +137,9 @@
     },
     measure: measureAll,
     wake: wakeHub,
+    whenScrollIdle,
     getScrollY: () => hubScrollY,
+    isScrolling: () => performance.now() - hubLastScrollMs < 110,
   };
 
   // Header bar darkens after scrolling past top edge (via single hub, zero extra listener)
@@ -203,9 +222,15 @@
     clubAt: siteState.clubAt,
   });
 
+  const hasAnyBuildProgress = prog =>
+    (prog.ratio || 0) > 0.0001 || (prog.frameDone || 0) > 0 || !!prog.susp || !!prog.steer || !!prog.seat || !!prog.wheels;
+
   const mountDawnMain = () => {
     const dawnCanvas = $('#dawn-canvas');
     if (dawnCtrl || !dawnCanvas || !window.createDawnScene || saveData || !partsLoaded) return;
+    // At 0% built, fallback-0.webp is already pixel-identical to the 0% WebGL shader output;
+    // skip compiling the 6-texture WebGL pipeline until real build progress > 0 (0ms scroll stall!).
+    if (!hasAnyBuildProgress(siteState.buildProg)) return;
     const kind = isPhone() ? 'tall' : 'wide';
     dawnCtrl = window.createDawnScene(dawnCanvas, {
       basePath: `img/dawn/${kind}`,
@@ -254,13 +279,13 @@
       });
 
       syncDawnToLoaded();
-      if (dawnRequested) mountDawnMain();
-      if (horizonRequested) mountHorizon();
+      if (dawnRequested) ensureDawn();
+      if (horizonRequested) ensureHorizon();
     })
     .catch(() => {
       partsLoaded = true;
-      if (dawnRequested) mountDawnMain();
-      if (horizonRequested) mountHorizon();
+      if (dawnRequested) ensureDawn();
+      if (horizonRequested) ensureHorizon();
     });
 
   // =========================================================================
@@ -303,52 +328,93 @@
     }
   };
 
-  // Only lazy-load on the home page where these sections exist
+  // Only lazy-load on the home page where these sections exist.
+  // Keep scrollY === 0 first-screen bytes untouched; preload film as soon as user starts scrolling
+  // or clicks a section link so animations are always ready on arrival.
+  let filmLoaded = false;
+  const ensureFilm = () => {
+    if (filmLoaded || !$('#car')) return;
+    filmLoaded = true;
+    loadScript('js/film.js').catch(() => { filmLoaded = false; });
+  };
+  let fireLoaded = false;
+  const ensureFire = () => {
+    if (fireLoaded || !$('#app')) return;
+    fireLoaded = true;
+    loadScript('js/fire.js').catch(() => { fireLoaded = false; });
+  };
+  let flyLoaded = false;
+  const ensureFly = () => {
+    if (flyLoaded || !$('#fly')) return;
+    flyLoaded = true;
+    loadScript('js/shapes.js')
+      .then(() => loadScript('js/fly.js'))
+      .then(() => {
+        window.__FLY_MAP__?.setBuildPct(siteState.buildProg.ratio);
+        window.__FLY_MAP__?.setProgress(siteState.clubAt);
+      })
+      .catch(() => { flyLoaded = false; });
+  };
+  const ensureDawn = () => {
+    if (!$('#dawn-canvas')) return;
+    dawnRequested = true;
+    // At 0% built, fallback-0.webp renders identically with zero GPU stall; only load dawn.js if progress > 0
+    if (partsLoaded && !hasAnyBuildProgress(siteState.buildProg)) return;
+    loadScript('js/dawn.js')
+      .then(() => {
+        mountDawnMain();
+        if (horizonRequested) mountHorizon();
+      })
+      .catch(() => {});
+  };
+  const ensureHorizon = () => {
+    if (!$('#horizon-canvas')) return;
+    horizonRequested = true;
+    loadScript('js/dawn.js')
+      .then(() => mountHorizon())
+      .catch(() => {});
+  };
+  let sponsorLoaded = false;
+  const ensureSponsor = () => {
+    if (sponsorLoaded || !$('#sponsor') || document.querySelector('script[src="js/sponsor.js"]')) return;
+    sponsorLoaded = true;
+    loadScript('js/sponsor.js').catch(() => { sponsorLoaded = false; });
+  };
+
   if ($('#car')) {
-    observeLazy('#car', '10% 0px', () => {
-      loadScript('js/film.js').catch(() => {});
+    observeLazy('#car', '10% 0px', ensureFilm);
+    // Warm up car film the instant user begins scrolling down from hero (0 extra first-screen bytes)
+    window.__SCROLL_HUB__.register({
+      name: 'film-warmup',
+      tick(_, sy) {
+        if (sy > 100) ensureFilm();
+        return false;
+      },
     });
   }
-  if ($('#dawn-canvas')) {
-    observeLazy('.dawn', '200% 0px', () => {
-      dawnRequested = true;
-      loadScript('js/dawn.js')
-        .then(() => {
-          mountDawnMain();
-          if (horizonRequested) mountHorizon();
-        })
-        .catch(() => {});
-    });
-  }
-  if ($('#horizon-canvas')) {
-    observeLazy('.horizon', '160% 0px', () => {
-      horizonRequested = true;
-      loadScript('js/dawn.js')
-        .then(() => mountHorizon())
-        .catch(() => {});
-    });
-  }
+  if ($('#dawn-canvas')) observeLazy('.dawn', '120% 0px', ensureDawn);
+  if ($('#horizon-canvas')) observeLazy('.horizon', '45% 0px', ensureHorizon);
   if ($('#sponsor') && !document.querySelector('script[src="js/sponsor.js"]')) {
-    observeLazy('#sponsor', '150% 0px', () => {
-      loadScript('js/sponsor.js').catch(() => {});
-    });
+    observeLazy('#sponsor', '150% 0px', ensureSponsor);
   }
-  if ($('#app')) {
-    observeLazy('#app', '150% 0px', () => {
-      loadScript('js/fire.js').catch(() => {});
-    });
-  }
-  if ($('#fly')) {
-    observeLazy('#fly', '180% 0px', () => {
-      loadScript('js/shapes.js')
-        .then(() => loadScript('js/fly.js'))
-        .then(() => {
-          window.__FLY_MAP__?.setBuildPct(siteState.buildProg.ratio);
-          window.__FLY_MAP__?.setProgress(siteState.clubAt);
-        })
-        .catch(() => {});
-    });
-  }
+  if ($('#app')) observeLazy('#app', '180% 0px', ensureFire);
+  if ($('#fly')) observeLazy('#fly', '200% 0px', ensureFly);
+
+  // Immediately warm target section scripts on direct hash load or nav link click
+  const warmHash = hash => {
+    if (!hash) return;
+    const h = hash.replace(/^#/, '');
+    if (h === 'car') { ensureFilm(); ensureDawn(); }
+    else if (h === 'tech' || h === 'app') { ensureFire(); ensureFly(); }
+    else if (h === 'fly') { ensureFly(); ensureFire(); }
+    else if (h === 'sponsor') { ensureSponsor(); ensureHorizon(); }
+  };
+  warmHash(location.hash);
+  window.addEventListener('hashchange', () => warmHash(location.hash));
+  document.addEventListener('click', e => {
+    const a = e.target?.closest?.('a[href^="#"]');
+    if (a) warmHash(a.getAttribute('href'));
+  }, { passive: true });
 
   // =========================================================================
   // Log: data/log.md (plain text only, Mach Daemon run links only)
