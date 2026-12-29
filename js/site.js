@@ -42,6 +42,7 @@
   const runTick = now => {
     hubRaf = 0;
     if (document.hidden) return;
+    hubScrollY = window.scrollY;
     let keepGoing = false;
     for (const sub of subscribers) {
       if (typeof sub.tick === 'function') {
