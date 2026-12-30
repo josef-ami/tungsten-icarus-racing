@@ -36,12 +36,12 @@ const staleHits = [];
 for (const f of TEXT_FILES) {
   const txt = readFileSync(new URL('../' + f, import.meta.url), 'utf8');
   if (/3rd of 149/i.test(txt)) staleHits.push(`${f}: "3rd of 149"`);
-  if (/World Robot Olympiad/i.test(txt)) staleHits.push(`${f}: "World Robot Olympiad"`);
+  if (/World Robotics Olympiad/i.test(txt)) staleHits.push(`${f}: "World Robotics Olympiad"`);
   if (/no lap-time rankings|no rankings|no leaderboards|there are no rankings/i.test(txt)) {
     staleHits.push(`${f}: denies leaderboards`);
   }
 }
-ok('zero "3rd of 149", zero "World Robot Olympiad", zero leaderboard denials across all HTML, .md, llms*.txt', staleHits.length === 0, staleHits.join('; '));
+ok('zero "3rd of 149", zero "World Robotics Olympiad", zero leaderboard denials across all HTML, .md, llms*.txt', staleHits.length === 0, staleHits.join('; '));
 
 const buildsDir = new URL('../img/builds/', import.meta.url);
 const buildsBytes = readdirSync(buildsDir).reduce((acc, f) => acc + statSync(join(buildsDir.pathname, f)).size, 0);
@@ -59,7 +59,7 @@ const EXACT_RESULTS = [
   'Also: Champion, robo sumo. CYBERNAUTS 2026, NSU',
   'Bronze. Asia-Pacific Open Championship 2026, Hyderabad',
   'National champion. Bangladesh 2026',
-  "Other self-driving cars from Shanto's teams: 1st runner-up, FastRoboX 2026, BUBT. 3rd, national round, World Robotics Olympiad 2025.",
+  "Other self-driving cars from Shanto's teams: 1st runner-up, FastRoboX 2026, BUBT. 3rd, national round, World Robot Olympiad 2025.",
 ];
 const resultTargets = ['index.html', 'index.md', 'llms.txt', 'llms-full.txt'];
 const missingResults = [];
@@ -69,9 +69,9 @@ for (const f of resultTargets) {
     if (!txt.includes(r)) missingResults.push(`${f} missing "${r}"`);
   }
   if (!txt.includes('Shamman')) missingResults.push(`${f} missing Shamman`);
-  if (!txt.includes('World Robotics Olympiad')) missingResults.push(`${f} missing World Robotics Olympiad`);
+  if (!txt.includes('World Robot Olympiad')) missingResults.push(`${f} missing World Robot Olympiad`);
 }
-ok('all exact results, Shamman, and World Robotics Olympiad present word-for-word in index.html, index.md, llms*.txt', missingResults.length === 0, missingResults.join('; '));
+ok('all exact results, Shamman, and World Robot Olympiad present word-for-word in index.html, index.md, llms*.txt', missingResults.length === 0, missingResults.join('; '));
 
 // Zero EXIF tags on EVERY image in img/
 const exifOut = execFileSync('python3', ['-c', `
@@ -316,7 +316,7 @@ const rmRes = await js(`(() => {
 ok('reduced motion pauses build videos and shows Play Video button', rmRes.allPaused && rmRes.btnVisible, JSON.stringify(rmRes));
 
 // 9. No-JS raw HTML includes all 3 categories, all 3 Racers projects, and Talos 3/4 + callouts
-const rawHome = await (await fetch('http://127.0.0.1:8123/')).text();
+const rawHome = await (await fetch(`http://127.0.0.1:${process.env.TEST_PORT || '8123'}/`)).text();
 ok('no-JS raw HTML includes all 3 categories, all 3 Racers projects, and Talos 3/4 callouts',
   rawHome.includes('SCARLETTE, the robot arm') &&
   rawHome.includes('The Racers') &&

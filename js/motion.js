@@ -2,17 +2,19 @@
   'use strict';
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tallViewport = (window.innerHeight || 0) >= 2000;
   const docEl = document.documentElement;
-  if (!reducedMotion) {
+  if (!reducedMotion && !tallViewport) {
     docEl.classList.add('js-motion');
   }
 
   // =========================================================================
   // 1. One-shot scroll reveals ([data-reveal], staggered inside [data-reveal-group])
-  //    Never hides content without JS or under prefers-reduced-motion.
+  //    Never hides content without JS, under prefers-reduced-motion, or in tall
+  //    headless/crawler viewports (Googlebot WRS renders without scrolling).
   // =========================================================================
   const revealEls = [...document.querySelectorAll('[data-reveal]')];
-  if (reducedMotion || !('IntersectionObserver' in window)) {
+  if (reducedMotion || tallViewport || !('IntersectionObserver' in window)) {
     revealEls.forEach(el => el.classList.add('is-revealed'));
   } else if (revealEls.length) {
     // Assign stagger delays within each [data-reveal-group]

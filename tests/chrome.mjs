@@ -86,9 +86,10 @@ export const size = (w, h) =>
   send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 700 });
 export const reduce = on =>
   send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: on ? 'reduce' : 'no-preference' }] });
+const TEST_PORT = process.env.TEST_PORT || '8123';
 export const go = async (u, ms = 1500) => {
   bytes = 0;
-  await send('Page.navigate', { url: u.startsWith('http') ? u : 'http://127.0.0.1:8123/' + u });
+  await send('Page.navigate', { url: u.startsWith('http') ? u : `http://127.0.0.1:${TEST_PORT}/` + u });
   await sleep(ms);
   return bytes;
 };

@@ -47,14 +47,15 @@ Design figures. Calculated, not measured. Each one changes when the real part ex
 ## Questions and engineering facts
 
 - **Competition target:** Formula SAE Japan, August 2027 — an international university race-car engineering competition. Entry not confirmed yet.
-- **Why Meghnad has no wings:** None. Less to break. The engineering focus stays on a stiff 69-tube steel spaceframe, double wishbone suspension at all four corners, reliable brakes and cooling.
-- **Who builds Meghnad:** Tungsten Icarus Racing, a full-scale Formula Student and motorsport engineering team in Dhaka, Bangladesh led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT). Unrelated to European F1 in Schools or STEM Racing teams.
-- **Prior engineering track record:** Formerly Team Blueprint with Azmain Sheikh Rubayed (Northern University Bangladesh), builders of Talos — an autonomous self-driving car (onboard YOLOv8 vision, LiDAR, Raspberry Pi 5, STM32, no cloud link) that placed 1st in Bangladesh and 3rd in Asia-Pacific (Bronze, highest score in the Open round, 149 teams from 25 countries) at the World Robotics Olympiad Asia-Pacific Open Championship 2026 in Hyderabad.
-- **Telemetry and build log:** Planned to run [Mach Daemon](mach-daemon.md). Follow progress in the [build log](log.md), return to the [overview](index.md), or request sponsorship details on [Back the Car](back.md).
+- **Why Meghnad has no wings:** None. Less to break. Read our engineering breakdown: [Why Meghnad runs no wings](https://tungstenicarus.pages.dev/log/why-meghnad-runs-no-wings.md).
+- **Chassis & engine notes:** [69-tube steel spaceframe design](https://tungstenicarus.pages.dev/log/meghnad-69-tube-spaceframe-design.md) · [CFMoto 300SR vs KTM 390 trade study](https://tungstenicarus.pages.dev/log/cfmoto-300sr-vs-ktm-390-formula-student.md).
+- **Who builds Meghnad:** [Tungsten Icarus Racing](https://tungstenicarus.pages.dev/team.md), a full-scale Formula Student and motorsport engineering team in Dhaka, Bangladesh led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT; also credited in press as Samman Rahin). Unrelated to European F1 in Schools or STEM Racing teams.
+- **Prior engineering track record:** Formerly Team Blueprint with Azmain Sheikh Rubayed (Northern University Bangladesh), builders of [Talos](https://tungstenicarus.pages.dev/builds/talos.md) — an autonomous self-driving car (onboard YOLOv8 vision, LiDAR, Raspberry Pi 5, STM32, no cloud link) that placed 1st in Bangladesh and 3rd in Asia-Pacific (Bronze, highest score in the Open round, 149 teams from 25 countries) at the World Robot Olympiad Asia-Pacific Open Championship 2026 in Hyderabad.
+- **Telemetry and build log:** Planned to run [Mach Daemon](https://tungstenicarus.pages.dev/mach-daemon.md). Follow progress in the [build log](https://tungstenicarus.pages.dev/log.md), return to the [overview](https://tungstenicarus.pages.dev/index.md), or request sponsorship details on [Back the Car](https://tungstenicarus.pages.dev/back.md).
 
 ## Press coverage
 
 - **The Daily Star** (30 September 2026): [Bangladeshi team wins bronze at WRO Asia-Pacific Open Championship 2026](https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001)
-- **Prothom Alo** (4 October 2026): [চালক ছাড়াই ছুটে ব্রোঞ্জ জিতেছে বাংলাদেশের গাড়ি](https://www.prothomalo.com/lifestyle/n6i0r2gge9)
-- **The Business Standard** (28 September 2026): [Bangladesh's Team Blueprint wins bronze at WRO Asia-Pacific championship](https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211)
-- Also covered by Bigganchinta, Kishor Alo and RTV.
+- **Prothom Alo** (4 October 2026): [চালক ছাড়াই ছুটে ব্রোঞ্জ জিতেছে বাংলাদেশের গাড়ি](https://www.prothomalo.com/lifestyle/n6i0r2gge9)
+- **The Business Standard** (28 September 2026): [Bangladesh’s Team Blueprint wins bronze at WRO Asia-Pacific championship](https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211)
+- Also recorded by [World Robot Olympiad Bangladesh](https://wrobd.org/) and covered by Bigganchinta, Kishor Alo and RTV.

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://tungstenicarus.pages.dev/builds/talos</loc>
+    <video:video>
+      <video:thumbnail_loc>https://tungstenicarus.pages.dev/img/builds/talos-run-still.webp</video:thumbnail_loc>
+      <video:title>Talos autonomous self-driving car run — World Robot Olympiad Asia-Pacific 2026, Hyderabad</video:title>
+      <video:description>Talos navigating past coloured pillars autonomously with onboard YOLOv8 vision, LiDAR, Raspberry Pi 5, and STM32 at the World Robot Olympiad Asia-Pacific Open Championship 2026 in Hyderabad.</video:description>
+      <video:content_loc>https://tungstenicarus.pages.dev/img/builds/talos-run.mp4</video:content_loc>
+      <video:duration>9</video:duration>
+      <video:publication_date>2026-12-29T00:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://tungstenicarus.pages.dev/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://tungstenicarus.pages.dev/img/builds/scarlette-arm-still.webp</video:thumbnail_loc>
+      <video:title>SCARLETTE six-joint 3D-printed robot arm</video:title>
+      <video:description>SCARLETTE, a six-joint 3D-printed robot arm built by Shamman Rahin Shanto moving under motor control.</video:description>
+      <video:content_loc>https://tungstenicarus.pages.dev/img/builds/scarlette-arm.mp4</video:content_loc>
+      <video:duration>8</video:duration>
+      <video:publication_date>2026-12-29T00:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://tungstenicarus.pages.dev/img/builds/racer-run-still.webp</video:thumbnail_loc>
+      <video:title>Line-following robot practice track run — Team Blueprint</video:title>
+      <video:description>Autonomous line-following robot built by Shamman Rahin Shanto running a practice track.</video:description>
+      <video:content_loc>https://tungstenicarus.pages.dev/img/builds/racer-run.mp4</video:content_loc>
+      <video:duration>6</video:duration>
+      <video:publication_date>2026-12-29T00:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://tungstenicarus.pages.dev/img/builds/soccer-goal-still.webp</video:thumbnail_loc>
+      <video:title>Robo Soccer match at Traction, BRAC University</video:title>
+      <video:description>Robo soccer match clip built by Team Blueprint, Accelerate 2025 IUT champion.</video:description>
+      <video:content_loc>https://tungstenicarus.pages.dev/img/builds/soccer-goal.mp4</video:content_loc>
+      <video:duration>7</video:duration>
+      <video:publication_date>2026-12-29T00:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+</urlset>

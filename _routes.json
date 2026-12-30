@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/car",
+    "/mach-daemon",
+    "/back",
+    "/log",
+    "/team",
+    "/press",
+    "/bn",
+    "/builds/*",
+    "/guides/*",
+    "/log/*",
+    "/tests/*",
+    "/scripts/*",
+    "/private/*",
+    "/.github/*",
+    "/functions/*",
+    "/README.md",
+    "/.gitignore",
+    "/.nojekyll",
+    "/_routes.json"
+  ],
+  "exclude": [
+    "/img/*",
+    "/css/*",
+    "/js/*",
+    "/fonts/*",
+    "/data/*",
+    "/*.md",
+    "/*.txt",
+    "/*.xml",
+    "/*.json",
+    "/*.webmanifest"
+  ]
+}

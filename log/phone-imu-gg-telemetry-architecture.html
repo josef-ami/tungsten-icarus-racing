@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- AUTO:HEAD-META:START -->
+<title>Phone IMU G-G Telemetry Architecture — Mach Daemon</title>
+<meta name="description" content="How Mach Daemon records braking, cornering, and acceleration g-g diagrams on Android using phone sensors alone, with private runs and distance clubs.">
+<link rel="canonical" href="https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture">
+<link rel="alternate" type="text/markdown" href="/log/phone-imu-gg-telemetry-architecture.md" title="Phone-only g-g race telemetry architecture (Markdown)">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Tungsten Icarus Racing — Build Log &amp; Engineering Notes">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tungsten Icarus Racing">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Phone IMU G-G Telemetry Architecture — Mach Daemon">
+<meta property="og:description" content="How Mach Daemon records braking, cornering, and acceleration g-g diagrams on Android using phone sensors alone, with private runs and distance clubs.">
+<meta property="og:url" content="https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture">
+<meta property="og:image" content="https://tungstenicarus.pages.dev/img/share-mach-daemon.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mach Daemon g-g envelope telemetry plot showing braking, cornering, and acceleration forces">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phone IMU G-G Telemetry Architecture — Mach Daemon">
+<meta name="twitter:description" content="How Mach Daemon records braking, cornering, and acceleration g-g diagrams on Android using phone sensors alone, with private runs and distance clubs.">
+<meta name="twitter:image" content="https://tungstenicarus.pages.dev/img/share-mach-daemon.jpg">
+<meta name="twitter:image:alt" content="Mach Daemon g-g envelope telemetry plot showing braking, cornering, and acceleration forces">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "SportsTeam"
+      ],
+      "@id": "https://tungstenicarus.pages.dev/#organization",
+      "name": "Tungsten Icarus Racing",
+      "alternateName": [
+        "Tungsten Icarus",
+        "Team Blueprint"
+      ],
+      "description": "Independent Formula Student motorsport and engineering team in Dhaka, Bangladesh building Meghnad (a 69-tube steel spaceframe race car targeting Formula SAE Japan 2027, entry not confirmed yet) and Mach Daemon (an Android g-g race telemetry app). Founded by the 2026 World Robot Olympiad Asia-Pacific Open Championship bronze medallists (formerly Team Blueprint).",
+      "url": "https://tungstenicarus.pages.dev/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://tungstenicarus.pages.dev/img/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://tungstenicarus.pages.dev/img/share.jpg",
+      "email": "syedsubehsadiksholok@gmail.com",
+      "sport": "Formula Student",
+      "knowsLanguage": [
+        "en",
+        "bn"
+      ],
+      "location": {
+        "@type": "Place",
+        "name": "Dhaka, Bangladesh",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dhaka",
+          "addressCountry": "BD"
+        }
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Bangladesh"
+      },
+      "award": "Bronze Medal (3rd in Asia-Pacific, 1st in Bangladesh, highest score in the Open round), Future Engineers, World Robot Olympiad Asia-Pacific Open Championship 2026 (as Team Blueprint)",
+      "founder": [
+        {
+          "@id": "https://tungstenicarus.pages.dev/#sholok"
+        },
+        {
+          "@id": "https://tungstenicarus.pages.dev/#shanto"
+        }
+      ],
+      "member": [
+        {
+          "@id": "https://tungstenicarus.pages.dev/#sholok"
+        },
+        {
+          "@id": "https://tungstenicarus.pages.dev/#shanto"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/josef-ami/tungsten-icarus-racing",
+        "https://www.instagram.com/tungsten.icarus.racing",
+        "https://www.facebook.com/profile.php?id=61598356700925"
+      ],
+      "subjectOf": [
+        {
+          "@type": "NewsArticle",
+          "headline": "Bangladeshi team wins bronze at WRO Asia-Pacific Open Championship 2026",
+          "url": "https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001",
+          "datePublished": "2026-09-30",
+          "inLanguage": "en",
+          "publisher": {
+            "@type": "Organization",
+            "name": "The Daily Star"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "চালক ছাড়াই ছুটে ব্রোঞ্জ জিতেছে বাংলাদেশের গাড়ি",
+          "url": "https://www.prothomalo.com/lifestyle/n6i0r2gge9",
+          "datePublished": "2026-10-04",
+          "inLanguage": "bn",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Prothom Alo"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "Bangladesh’s Team Blueprint wins bronze at WRO Asia-Pacific championship",
+          "url": "https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211",
+          "datePublished": "2026-09-28",
+          "inLanguage": "en",
+          "publisher": {
+            "@type": "Organization",
+            "name": "The Business Standard"
+          }
+        }
+      ],
+      "knowsAbout": [
+        "Formula Student",
+        "Formula SAE",
+        "Motorsport engineering",
+        "Steel tube spaceframe chassis",
+        "Race telemetry",
+        "G-G diagram friction circle analysis",
+        "Autonomous vehicles",
+        "World Robot Olympiad"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tungstenicarus.pages.dev/#sholok",
+      "name": "Syed Subeh-Sadik Sholok",
+      "alternateName": [
+        "Sholok"
+      ],
+      "url": "https://tungstenicarus.pages.dev/team#sholok",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Military Institute of Science and Technology (MIST)",
+        "url": "https://mist.ac.bd/"
+      },
+      "memberOf": {
+        "@id": "https://tungstenicarus.pages.dev/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tungstenicarus.pages.dev/#shanto",
+      "name": "Shamman Rahin Shanto",
+      "alternateName": [
+        "Shanto",
+        "Samman Rahin"
+      ],
+      "url": "https://tungstenicarus.pages.dev/team#shanto",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Islamic University of Technology (IUT)",
+        "url": "https://www.iutoic-dhaka.edu/"
+      },
+      "memberOf": {
+        "@id": "https://tungstenicarus.pages.dev/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tungstenicarus.pages.dev/#website",
+      "url": "https://tungstenicarus.pages.dev/",
+      "name": "Tungsten Icarus Racing",
+      "inLanguage": [
+        "en",
+        "bn"
+      ],
+      "publisher": {
+        "@id": "https://tungstenicarus.pages.dev/#organization"
+      }
+    },
+    {
+      "@type": "Vehicle",
+      "@id": "https://tungstenicarus.pages.dev/#meghnad",
+      "name": "Meghnad",
+      "vehicleConfiguration": "Formula Student race car",
+      "manufacturer": {
+        "@id": "https://tungstenicarus.pages.dev/#organization"
+      },
+      "description": "Full-scale Formula Student race car designed in Dhaka, Bangladesh: 69-tube steel spaceframe (51 kg bare frame, ~2,500 Nm/deg calculated stiffness), double wishbones at all four corners, 10-inch rims with 18-inch slicks, steering (30°/22°) and seat drawn, engine not chosen yet (CFMoto 300SR or KTM 390), no wings. Currently 0% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).",
+      "image": "https://tungstenicarus.pages.dev/img/share-car.jpg",
+      "url": "https://tungstenicarus.pages.dev/car",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Chassis: Frame",
+          "value": "Steel tube space frame, 69 tubes"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Chassis: Main tube",
+          "value": "25 × 25 × 1.5 mm"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Chassis: Bare frame",
+          "value": "51 kg"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Chassis: Twist stiffness",
+          "value": "About 2,500 Nm per degree"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Size: Wheelbase",
+          "value": "1,580 mm"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Size: Track, front / rear",
+          "value": "1,250 / 1,200 mm"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Weight: Without driver",
+          "value": "About 275 kg"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Weight: Front / rear, with driver",
+          "value": "50 / 50"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Suspension: Type",
+          "value": "Double wishbones, all four corners"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Suspension: Wheel travel",
+          "value": "25 mm up, 25 mm down"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Suspension: Rear anti-roll bar",
+          "value": "Adjustable"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Wheels: Tyres",
+          "value": "18 × 6 inch slicks on 10 inch rims"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Steering: Full lock, inside / outside wheel",
+          "value": "30° / 22°"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Brakes: Front discs",
+          "value": "180 mm"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Drive: Final drive",
+          "value": "Chain"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Simulated: Cornering",
+          "value": "1.15 g"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Simulated: Braking",
+          "value": "1.4 g"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Aero: Wings",
+          "value": "None. Less to break."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Engine: Engine",
+          "value": "Not chosen yet"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://tungstenicarus.pages.dev/#mach-daemon",
+      "name": "Mach Daemon",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Android",
+      "softwareRequirements": "Android smartphone with built-in inertial sensors",
+      "installUrl": "https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80",
+      "sameAs": "https://machd.pages.dev/",
+      "url": "https://tungstenicarus.pages.dev/mach-daemon",
+      "screenshot": "https://tungstenicarus.pages.dev/img/share-mach-daemon.jpg",
+      "description": "Standalone Android race telemetry app by Tungsten Icarus Racing (web hub at machd.pages.dev) recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone, with optional leaderboards by vehicle class and a separate distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad.",
+      "featureList": [
+        "Braking, cornering, and acceleration g-g diagram (Envelope) recording",
+        "Phone-only IMU sensors with no external logger required",
+        "Works on any motorcycle or car",
+        "Private-by-default runs with optional vehicle-class leaderboards",
+        "Separate distance-only club (4,620 km Dhaka to Tokoname, Aichi, Japan)"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://tungstenicarus.pages.dev/#organization"
+      },
+      "publisher": {
+        "@id": "https://tungstenicarus.pages.dev/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#article",
+      "headline": "Phone-only g-g race telemetry architecture",
+      "description": "How Mach Daemon records braking, cornering, and acceleration g-g diagrams on Android using phone sensors alone, with private runs and distance clubs.",
+      "image": "https://tungstenicarus.pages.dev/img/share-mach-daemon.jpg",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://tungstenicarus.pages.dev/#sholok"
+      },
+      "publisher": {
+        "@id": "https://tungstenicarus.pages.dev/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#webpage"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#webpage",
+      "url": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture",
+      "name": "Phone IMU G-G Telemetry Architecture — Mach Daemon",
+      "description": "How Mach Daemon records braking, cornering, and acceleration g-g diagrams on Android using phone sensors alone, with private runs and distance clubs.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-30",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://tungstenicarus.pages.dev/img/share-mach-daemon.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".page-bluf"
+        ]
+      },
+      "isPartOf": {
+        "@id": "https://tungstenicarus.pages.dev/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#breadcrumb"
+      },
+      "about": {
+        "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#article"
+      },
+      "mainEntity": {
+        "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#article"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tungstenicarus.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Log",
+          "item": "https://tungstenicarus.pages.dev/log"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Phone-only g-g race telemetry architecture",
+          "item": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- AUTO:HEAD-META:END -->
+<meta name="theme-color" content="#141619">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.min.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+
+<header class="bar scrolled">
+  <a class="brand" href="/" aria-label="Tungsten Icarus Racing">
+    <img class="brand-logo" src="/img/logo.svg" alt="Tungsten Icarus Racing" width="150" height="28">
+    <img class="brand-mark" src="/img/mark.svg" alt="Tungsten Icarus Racing" width="66" height="26">
+  </a>
+  <nav aria-label="Main">
+    <a href="/car">Car</a>
+    <a href="/team">Team</a>
+    <a href="/builds/talos">Builds</a>
+    <a href="/mach-daemon">App</a>
+    <a href="/log" aria-current="page">Log</a>
+  </nav>
+  <div class="bar-right">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    <a class="btn-back" href="/back">Back the Car</a>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+    <a href="/car">Car</a>
+    <a href="/team">Team</a>
+    <a href="/builds/talos">Builds</a>
+    <a href="/mach-daemon">App</a>
+    <a href="/log" aria-current="page">Log</a>
+  </nav>
+  <div class="mobile-menu-social">
+    <a class="social-btn" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    <a class="social-btn" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg>Facebook</a>
+  </div>
+</div>
+
+<main id="main" class="page-main">
+  <section class="page-block">
+    <p class="article-meta"><span><a href="/log">Build Log</a></span><span>Published <time datetime="2026-12-30">30 December 2026</time></span><span>By Syed Subeh-Sadik Sholok (MIST)</span></p>
+    <h1>Phone-only g-g race telemetry architecture</h1>
+    <p class="page-bluf">Mach Daemon is an Android race telemetry app engineered by Tungsten Icarus Racing (web hub at machd.pages.dev) that records braking, cornering, and acceleration g-g diagrams on any motorcycle or car using only smartphone IMU sensors, keeping individual rides private by default alongside a separate distance-only club.</p>
+    <article class="article-body">
+<h2>Recording a friction circle without external hardware</h2>
+<p>Dedicated motorsport data loggers combine external accelerometers, GPS receivers, wiring looms, and desktop analysis suites. While accurate, that barrier keeps most everyday track-day riders, kart drivers, and student teams from ever inspecting their braking and cornering traces.</p>
+<p>Mach Daemon uses the inertial sensors already inside an Android phone to capture two horizontal axes—lateral cornering acceleration (<code>latG</code>) and longitudinal braking/acceleration (<code>lonG</code>)—forming the classic g-g diagram (which Mach Daemon calls the <strong>Envelope</strong>).</p>
+<h2>Signal shaping and trace structure</h2>
+<p>Smartphone accelerometers sit on vibrating handlebars, tanks, or dashboards, so raw sensor output contains high-frequency engine and road chatter. To turn raw samples into a readable driving record:</p>
+<div class="spec-table-wrap"><table class="spec-table"><thead><tr><th scope="col">Pipeline stage</th><th scope="col">Design approach</th><th scope="col">Engineering reason</th></tr></thead><tbody>
+<tr><td>Sampling cadence</td><td>20 to 25 points per second</td><td>Captures braking transients and mid-corner transitions cleanly without bloated logs</td></tr>
+<tr><td>Light smoothing</td><td>~0.3 second window</td><td>Rejects chassis buzz and engine vibration while preserving genuine braking and cornering peaks</td></tr>
+<tr><td>Compact representation</td><td>Rounded <code>0.01 g</code> <code>[latG, lonG]</code> pairs</td><td>Keeps a 25 to 40 second highlight trace under 15 KB with zero location or identity metadata embedded</td></tr>
+<tr><td>Privacy boundary</td><td>Runs start private; user opts into vehicle-class leaderboards</td><td>Prevents accidental sharing of home routes, timestamps, or personal travel patterns</td></tr>
+<tr><td>Distance club separation</td><td>Club tracks total kilometres only (4,620 km Dhaka to Tokoname, Aichi, Japan)</td><td>Keeps community distance milestones completely separate from competitive leaderboards</td></tr>
+</tbody></table></div>
+<h2>Rigid mounting still governs sensor accuracy</h2>
+<p>No filter can fix a phone sliding across a passenger seat or bouncing inside a loose tank bag. Whether you mount an Android phone on a motorcycle triple clamp/handlebar or inside a car cabin, rigid mechanical coupling to the vehicle frame—and keeping orientation consistent during a run—is what separates a crisp traction boundary from noisy scatter.</p>
+<h2>Planned integration with Meghnad</h2>
+<p>Mach Daemon is built as a standalone app for any rider or driver today, and it is also the telemetry foundation we plan to run on <a href="/car">Meghnad</a> once track testing begins in Dhaka. Individual recorded test runs will link directly inside our public <a href="/log">Build Log</a>.</p>
+<p>Learn how to interpret your own trace in our <a href="/guides/gg-diagram">G-G Diagram Guide</a>, inspect app capabilities on <a href="/mach-daemon">Mach Daemon</a>, or join the Road-to-Japan distance club at <a href="https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80" target="_blank" rel="noopener noreferrer">machd.pages.dev</a>.</p>
+    </article>
+    <p class="page-note">Engineered in Dhaka, Bangladesh by <a href="/team">Tungsten Icarus Racing</a> — Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT).</p>
+    <div class="page-links">
+      <a href="/log">All Build Log &amp; Notes</a>
+      <a href="/car">Meghnad Specs</a>
+      <a href="/mach-daemon">Mach Daemon</a>
+      <a href="/back">Back the Car</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <p class="foot-team">Tungsten Icarus Racing — Motorsport and engineering, Bangladesh</p>
+    <p class="foot-contact">Contact: <a href="mailto:syedsubehsadiksholok@gmail.com">syedsubehsadiksholok@gmail.com</a></p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/car">Car Specs</a>
+      <a href="/mach-daemon">Mach Daemon</a>
+      <a href="/builds/talos">Talos</a>
+      <a href="/team">Team</a>
+      <a href="/press">Press</a>
+      <a href="/guides/gg-diagram">G-G Guide</a>
+      <a href="/log">Log</a>
+      <a href="/back">Back the Car</a>
+      <a href="/bn" lang="bn">বাংলা</a>
+    </nav>
+    <div class="foot-social">
+      <a class="foot-social-link" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      <a class="foot-social-link" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg>Facebook</a>
+    </div>
+    <p class="foot-credit">Night lights map: NASA Earth Observatory Black Marble 2016 (public domain). Android is a trademark of Google LLC.</p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+<script src="/js/motion.js" defer></script>
+</body>
+</html>

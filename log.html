@@ -5,23 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- AUTO:HEAD-META:START -->
 <title>Meghnad Build Log — Tungsten Icarus Racing, Bangladesh</title>
-<meta name="description" content="Chronological engineering build log of Meghnad, a Formula Student race car in Bangladesh, plus hardware and Mach Daemon telemetry updates.">
+<meta name="description" content="Chronological engineering build log and technical design notes for Meghnad, a Formula Student race car in Bangladesh, plus Mach Daemon telemetry updates.">
 <link rel="canonical" href="https://tungstenicarus.pages.dev/log">
-<link rel="alternate" type="text/markdown" href="log.md" title="Log (Markdown)">
+<link rel="alternate" type="text/markdown" href="/log.md" title="Log (Markdown)">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Tungsten Icarus Racing — Build Log &amp; Engineering Notes">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tungsten Icarus Racing">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Meghnad Build Log — Tungsten Icarus Racing, Bangladesh">
-<meta property="og:description" content="Chronological engineering build log of Meghnad, a Formula Student race car in Bangladesh, plus hardware and Mach Daemon telemetry updates.">
+<meta property="og:description" content="Chronological engineering build log and technical design notes for Meghnad, a Formula Student race car in Bangladesh, plus Mach Daemon telemetry updates.">
 <meta property="og:url" content="https://tungstenicarus.pages.dev/log">
-<meta property="og:image" content="https://tungstenicarus.pages.dev/img/share.jpg">
+<meta property="og:image" content="https://tungstenicarus.pages.dev/img/share-log.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tungsten Icarus Racing engineering build log">
+<meta property="og:image:alt" content="Lit Dhaka workshop doorway at night — Meghnad engineering build log">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Meghnad Build Log — Tungsten Icarus Racing, Bangladesh">
-<meta name="twitter:description" content="Chronological engineering build log of Meghnad, a Formula Student race car in Bangladesh, plus hardware and Mach Daemon telemetry updates.">
-<meta name="twitter:image" content="https://tungstenicarus.pages.dev/img/share.jpg">
+<meta name="twitter:description" content="Chronological engineering build log and technical design notes for Meghnad, a Formula Student race car in Bangladesh, plus Mach Daemon telemetry updates.">
+<meta name="twitter:image" content="https://tungstenicarus.pages.dev/img/share-log.jpg">
+<meta name="twitter:image:alt" content="Lit Dhaka workshop doorway at night — Meghnad engineering build log">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,6 +39,7 @@
         "Tungsten Icarus",
         "Team Blueprint"
       ],
+      "description": "Independent Formula Student motorsport and engineering team in Dhaka, Bangladesh building Meghnad (a 69-tube steel spaceframe race car targeting Formula SAE Japan 2027, entry not confirmed yet) and Mach Daemon (an Android g-g race telemetry app). Founded by the 2026 World Robot Olympiad Asia-Pacific Open Championship bronze medallists (formerly Team Blueprint).",
       "url": "https://tungstenicarus.pages.dev/",
       "logo": {
         "@type": "ImageObject",
@@ -47,6 +50,10 @@
       "image": "https://tungstenicarus.pages.dev/img/share.jpg",
       "email": "syedsubehsadiksholok@gmail.com",
       "sport": "Formula Student",
+      "knowsLanguage": [
+        "en",
+        "bn"
+      ],
       "location": {
         "@type": "Place",
         "name": "Dhaka, Bangladesh",
@@ -60,7 +67,7 @@
         "@type": "Country",
         "name": "Bangladesh"
       },
-      "award": "Bronze Medal (3rd in Asia-Pacific, 1st in Bangladesh, highest score in the Open round), Future Engineers, World Robotics Olympiad Asia-Pacific Open Championship 2026 (as Team Blueprint)",
+      "award": "Bronze Medal (3rd in Asia-Pacific, 1st in Bangladesh, highest score in the Open round), Future Engineers, World Robot Olympiad Asia-Pacific Open Championship 2026 (as Team Blueprint)",
       "founder": [
         {
           "@id": "https://tungstenicarus.pages.dev/#sholok"
@@ -80,27 +87,66 @@
       "sameAs": [
         "https://github.com/josef-ami/tungsten-icarus-racing",
         "https://www.instagram.com/tungsten.icarus.racing",
-        "https://www.facebook.com/profile.php?id=61598356700925",
-        "https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001",
-        "https://www.prothomalo.com/lifestyle/n6i0r2gge9",
-        "https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211"
+        "https://www.facebook.com/profile.php?id=61598356700925"
+      ],
+      "subjectOf": [
+        {
+          "@type": "NewsArticle",
+          "headline": "Bangladeshi team wins bronze at WRO Asia-Pacific Open Championship 2026",
+          "url": "https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001",
+          "datePublished": "2026-09-30",
+          "inLanguage": "en",
+          "publisher": {
+            "@type": "Organization",
+            "name": "The Daily Star"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "চালক ছাড়াই ছুটে ব্রোঞ্জ জিতেছে বাংলাদেশের গাড়ি",
+          "url": "https://www.prothomalo.com/lifestyle/n6i0r2gge9",
+          "datePublished": "2026-10-04",
+          "inLanguage": "bn",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Prothom Alo"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "Bangladesh’s Team Blueprint wins bronze at WRO Asia-Pacific championship",
+          "url": "https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211",
+          "datePublished": "2026-09-28",
+          "inLanguage": "en",
+          "publisher": {
+            "@type": "Organization",
+            "name": "The Business Standard"
+          }
+        }
       ],
       "knowsAbout": [
         "Formula Student",
+        "Formula SAE",
         "Motorsport engineering",
         "Steel tube spaceframe chassis",
         "Race telemetry",
-        "Autonomous vehicles"
+        "G-G diagram friction circle analysis",
+        "Autonomous vehicles",
+        "World Robot Olympiad"
       ]
     },
     {
       "@type": "Person",
       "@id": "https://tungstenicarus.pages.dev/#sholok",
       "name": "Syed Subeh-Sadik Sholok",
-      "alternateName": "Sholok",
+      "alternateName": [
+        "Sholok"
+      ],
+      "url": "https://tungstenicarus.pages.dev/team#sholok",
       "affiliation": {
         "@type": "CollegeOrUniversity",
-        "name": "Military Institute of Science and Technology (MIST)"
+        "name": "Military Institute of Science and Technology (MIST)",
+        "url": "https://mist.ac.bd/"
       },
       "memberOf": {
         "@id": "https://tungstenicarus.pages.dev/#organization"
@@ -110,10 +156,15 @@
       "@type": "Person",
       "@id": "https://tungstenicarus.pages.dev/#shanto",
       "name": "Shamman Rahin Shanto",
-      "alternateName": "Shanto",
+      "alternateName": [
+        "Shanto",
+        "Samman Rahin"
+      ],
+      "url": "https://tungstenicarus.pages.dev/team#shanto",
       "affiliation": {
         "@type": "CollegeOrUniversity",
-        "name": "Islamic University of Technology (IUT)"
+        "name": "Islamic University of Technology (IUT)",
+        "url": "https://www.iutoic-dhaka.edu/"
       },
       "memberOf": {
         "@id": "https://tungstenicarus.pages.dev/#organization"
@@ -124,7 +175,10 @@
       "@id": "https://tungstenicarus.pages.dev/#website",
       "url": "https://tungstenicarus.pages.dev/",
       "name": "Tungsten Icarus Racing",
-      "inLanguage": "en",
+      "inLanguage": [
+        "en",
+        "bn"
+      ],
       "publisher": {
         "@id": "https://tungstenicarus.pages.dev/#organization"
       }
@@ -134,15 +188,55 @@
       "@id": "https://tungstenicarus.pages.dev/log#blog",
       "name": "Meghnad Build Log",
       "url": "https://tungstenicarus.pages.dev/log",
-      "description": "Chronological engineering build log of Meghnad, a Formula Student race car in Bangladesh, plus hardware and Mach Daemon telemetry updates.",
+      "description": "Chronological engineering build log and technical design notes for Meghnad, a Formula Student race car in Bangladesh, plus Mach Daemon telemetry updates.",
       "publisher": {
         "@id": "https://tungstenicarus.pages.dev/#organization"
       },
       "blogPost": [
         {
+          "@id": "https://tungstenicarus.pages.dev/log/cfmoto-300sr-vs-ktm-390-formula-student#article"
+        },
+        {
+          "@id": "https://tungstenicarus.pages.dev/log/meghnad-69-tube-spaceframe-design#article"
+        },
+        {
+          "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#article"
+        },
+        {
+          "@id": "https://tungstenicarus.pages.dev/log/why-meghnad-runs-no-wings#article"
+        },
+        {
           "@id": "https://tungstenicarus.pages.dev/log#2026-12-27"
         }
       ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://tungstenicarus.pages.dev/log/cfmoto-300sr-vs-ktm-390-formula-student#article",
+      "url": "https://tungstenicarus.pages.dev/log/cfmoto-300sr-vs-ktm-390-formula-student",
+      "headline": "CFMoto 300SR vs KTM 390 for Meghnad",
+      "datePublished": "2026-12-30"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://tungstenicarus.pages.dev/log/meghnad-69-tube-spaceframe-design#article",
+      "url": "https://tungstenicarus.pages.dev/log/meghnad-69-tube-spaceframe-design",
+      "headline": "Meghnad 69-tube steel spaceframe design",
+      "datePublished": "2026-12-30"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#article",
+      "url": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture",
+      "headline": "Phone-only g-g race telemetry architecture",
+      "datePublished": "2026-12-30"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://tungstenicarus.pages.dev/log/why-meghnad-runs-no-wings#article",
+      "url": "https://tungstenicarus.pages.dev/log/why-meghnad-runs-no-wings",
+      "headline": "Why Meghnad runs no wings",
+      "datePublished": "2026-12-30"
     },
     {
       "@type": "BlogPosting",
@@ -166,19 +260,33 @@
       "@id": "https://tungstenicarus.pages.dev/log#webpage",
       "url": "https://tungstenicarus.pages.dev/log",
       "name": "Meghnad Build Log — Tungsten Icarus Racing, Bangladesh",
-      "description": "Chronological engineering build log of Meghnad, a Formula Student race car in Bangladesh, plus hardware and Mach Daemon telemetry updates.",
+      "description": "Chronological engineering build log and technical design notes for Meghnad, a Formula Student race car in Bangladesh, plus Mach Daemon telemetry updates.",
       "inLanguage": "en",
+      "dateModified": "2026-12-30",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://tungstenicarus.pages.dev/img/share-log.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".page-bluf"
+        ]
+      },
       "isPartOf": {
         "@id": "https://tungstenicarus.pages.dev/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://tungstenicarus.pages.dev/log#breadcrumb"
       },
       "about": {
         "@id": "https://tungstenicarus.pages.dev/log#blog"
       },
       "mainEntity": {
         "@id": "https://tungstenicarus.pages.dev/log#blog"
-      },
-      "breadcrumb": {
-        "@id": "https://tungstenicarus.pages.dev/log#breadcrumb"
       }
     },
     {
@@ -204,29 +312,29 @@
 </script>
 <!-- AUTO:HEAD-META:END -->
 <meta name="theme-color" content="#141619">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.min.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to Content</a>
 
 <header class="bar scrolled">
   <a class="brand" href="/" aria-label="Tungsten Icarus Racing">
-    <img class="brand-logo" src="img/logo.svg" alt="Tungsten Icarus Racing" width="150" height="28">
-    <img class="brand-mark" src="img/mark.svg" alt="Tungsten Icarus Racing" width="66" height="26">
+    <img class="brand-logo" src="/img/logo.svg" alt="Tungsten Icarus Racing" width="150" height="28">
+    <img class="brand-mark" src="/img/mark.svg" alt="Tungsten Icarus Racing" width="66" height="26">
   </a>
   <nav aria-label="Main">
-    <a href="/#car">Car</a>
-    <a href="/#team">Team</a>
-    <a href="/#builds">Builds</a>
-    <a href="/#app">App</a>
-    <a href="/#log">Log</a>
+    <a href="/car">Car</a>
+    <a href="/team">Team</a>
+    <a href="/builds/talos">Builds</a>
+    <a href="/mach-daemon">App</a>
+    <a href="/log" aria-current="page">Log</a>
   </nav>
   <div class="bar-right">
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
@@ -236,11 +344,11 @@
 
 <div class="mobile-menu" id="mobile-menu" hidden>
   <nav class="mobile-menu-nav" aria-label="Mobile navigation">
-    <a href="/#car">Car</a>
-    <a href="/#team">Team</a>
-    <a href="/#builds">Builds</a>
-    <a href="/#app">App</a>
-    <a href="/#log">Log</a>
+    <a href="/car">Car</a>
+    <a href="/team">Team</a>
+    <a href="/builds/talos">Builds</a>
+    <a href="/mach-daemon">App</a>
+    <a href="/log" aria-current="page">Log</a>
   </nav>
   <div class="mobile-menu-social">
     <a class="social-btn" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
@@ -250,9 +358,35 @@
 
 <main id="main" class="page-main">
   <section class="page-block">
-    <h1>Log</h1>
-    <p class="page-bluf">Chronological engineering build log of Meghnad — a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh — alongside hardware and Mach Daemon race telemetry updates.</p>
-    <p class="page-note">Every physical step is posted here newest first, from the first cut of the 69-tube steel spaceframe through wishbone suspension, steering, seat, engine choice and 10-inch wheels (no wings). Meghnad is fully designed — handling, brakes and cooling simulated — and currently <span data-percent>0%</span> built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT), World Robotics Olympiad Asia-Pacific 2026 bronze medallists as Team Blueprint. Each dated entry has its own permanent anchor link, optional workshop photo, and linked Mach Daemon run once testing begins. Read <a href="/car">Meghnad's specifications</a>, learn about <a href="/mach-daemon">Mach Daemon</a>, return to the <a href="/">overview</a>, or <a href="/back">Back the Car</a>.</p>
+    <h1>Meghnad Formula Student Build Log</h1>
+    <p class="page-bluf">Chronological engineering build log of Meghnad — a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh — alongside deep engineering notes and Mach Daemon race telemetry updates.</p>
+    <p class="page-note">Every physical step is posted here newest first, from the first cut of the 69-tube steel spaceframe through wishbone suspension, steering, seat, engine choice and 10-inch wheels (no wings). Meghnad is fully designed — handling, brakes and cooling simulated — and currently <span data-percent>0%</span> built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT), World Robot Olympiad Asia-Pacific 2026 bronze medallists as Team Blueprint. Subscribe via <a href="/feed.xml">Atom feed</a>, read <a href="/car">Meghnad's specifications</a>, learn about <a href="/mach-daemon">Mach Daemon</a>, return to the <a href="/">overview</a>, or <a href="/back">Back the Car</a>.</p>
+    <h2>Engineering Notes</h2>
+    <!-- AUTO:POSTS-LIST:START -->
+<ul class="post-list">
+  <li class="post-card">
+    <span class="post-card-date">30 December 2026</span>
+    <h3 class="post-card-title"><a href="/log/cfmoto-300sr-vs-ktm-390-formula-student">CFMoto 300SR vs KTM 390 for Meghnad</a></h3>
+    <p class="post-card-desc">Comparing the CFMoto 300SR and KTM 390 single-cylinder motorcycle engines for Meghnad, a Formula Student race car in Bangladesh.</p>
+  </li>
+  <li class="post-card">
+    <span class="post-card-date">30 December 2026</span>
+    <h3 class="post-card-title"><a href="/log/meghnad-69-tube-spaceframe-design">Meghnad 69-tube steel spaceframe design</a></h3>
+    <p class="post-card-desc">Calculated chassis design of Meghnad: 69 steel tubes (25 x 25 x 1.5 mm), 51 kg bare frame, about 2,500 Nm/deg twist stiffness, built in Dhaka.</p>
+  </li>
+  <li class="post-card">
+    <span class="post-card-date">30 December 2026</span>
+    <h3 class="post-card-title"><a href="/log/phone-imu-gg-telemetry-architecture">Phone-only g-g race telemetry architecture</a></h3>
+    <p class="post-card-desc">How Mach Daemon records braking, cornering, and acceleration g-g diagrams on Android using phone sensors alone, with private runs and distance clubs.</p>
+  </li>
+  <li class="post-card">
+    <span class="post-card-date">30 December 2026</span>
+    <h3 class="post-card-title"><a href="/log/why-meghnad-runs-no-wings">Why Meghnad runs no wings</a></h3>
+    <p class="post-card-desc">Engineering case for a non-aero Formula Student race car: why Meghnad skips front and rear wings to prioritize mechanical grip and reliability.</p>
+  </li>
+</ul>
+<!-- AUTO:POSTS-LIST:END -->
+    <h2>Workshop Build Log</h2>
     <div data-log="all"><!-- AUTO:LOG-ALL:START -->
 <article class="entry" id="2026-12-27">
   <a class="entry-date" href="/log#2026-12-27"><svg class="entry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/></svg><time datetime="2026-12-27">27 December 2026</time></a>
@@ -270,8 +404,13 @@
       <a href="/">Home</a>
       <a href="/car">Car Specs</a>
       <a href="/mach-daemon">Mach Daemon</a>
+      <a href="/builds/talos">Talos</a>
+      <a href="/team">Team</a>
+      <a href="/press">Press</a>
+      <a href="/guides/gg-diagram">G-G Guide</a>
       <a href="/log">Log</a>
       <a href="/back">Back the Car</a>
+      <a href="/bn" lang="bn">বাংলা</a>
     </nav>
     <div class="foot-social">
       <a class="foot-social-link" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
@@ -281,7 +420,7 @@
   </div>
 </footer>
 
-<script src="js/site.js" defer></script>
-<script src="js/motion.js" defer></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/motion.js" defer></script>
 </body>
 </html>

@@ -33,8 +33,8 @@
   let lumData = null;
 
   const photoSrc = window.matchMedia('(max-width: 760px), (max-aspect-ratio: 4/5)').matches
-    ? 'img/pages/garage-phone.webp'
-    : 'img/pages/garage.webp';
+    ? '/img/pages/garage-phone.webp'
+    : '/img/pages/garage.webp';
 
   const setupLum = (img, w, h) => {
     photo = img;

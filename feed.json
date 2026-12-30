@@ -1,0 +1,80 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Tungsten Icarus Racing — Meghnad Build Log & Engineering Notes",
+  "home_page_url": "https://tungstenicarus.pages.dev/log",
+  "feed_url": "https://tungstenicarus.pages.dev/feed.json",
+  "language": "en",
+  "authors": [
+    {
+      "name": "Tungsten Icarus Racing",
+      "url": "https://tungstenicarus.pages.dev/team"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://tungstenicarus.pages.dev/log/cfmoto-300sr-vs-ktm-390-formula-student",
+      "url": "https://tungstenicarus.pages.dev/log/cfmoto-300sr-vs-ktm-390-formula-student",
+      "title": "CFMoto 300SR vs KTM 390 for Meghnad",
+      "summary": "Meghnad's engine has not been chosen yet. Tungsten Icarus Racing is weighing two single-cylinder motorcycle platforms—the CFMoto 300SR and the KTM 390—for our 275 kg chain-drive Formula Student race car in Dhaka, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).",
+      "date_published": "2026-12-30T00:00:00Z",
+      "date_modified": "2026-12-30T00:00:00Z",
+      "authors": [
+        {
+          "name": "Tungsten Icarus Racing"
+        }
+      ]
+    },
+    {
+      "id": "https://tungstenicarus.pages.dev/log/meghnad-69-tube-spaceframe-design",
+      "url": "https://tungstenicarus.pages.dev/log/meghnad-69-tube-spaceframe-design",
+      "title": "Meghnad 69-tube steel spaceframe design",
+      "summary": "Meghnad is built around a 69-tube steel spaceframe engineered in Dhaka, Bangladesh by Tungsten Icarus Racing: 25 x 25 x 1.5 mm main tubes, 51 kg bare frame mass, and about 2,500 Nm per degree of calculated torsional stiffness, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).",
+      "date_published": "2026-12-30T00:00:00Z",
+      "date_modified": "2026-12-30T00:00:00Z",
+      "authors": [
+        {
+          "name": "Shamman Rahin Shanto"
+        }
+      ]
+    },
+    {
+      "id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture",
+      "url": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture",
+      "title": "Phone-only g-g race telemetry architecture",
+      "summary": "Mach Daemon is an Android race telemetry app engineered by Tungsten Icarus Racing (web hub at machd.pages.dev) that records braking, cornering, and acceleration g-g diagrams on any motorcycle or car using only smartphone IMU sensors, keeping individual rides private by default alongside a separate distance-only club.",
+      "date_published": "2026-12-30T00:00:00Z",
+      "date_modified": "2026-12-30T00:00:00Z",
+      "authors": [
+        {
+          "name": "Syed Subeh-Sadik Sholok"
+        }
+      ]
+    },
+    {
+      "id": "https://tungstenicarus.pages.dev/log/why-meghnad-runs-no-wings",
+      "url": "https://tungstenicarus.pages.dev/log/why-meghnad-runs-no-wings",
+      "title": "Why Meghnad runs no wings",
+      "summary": "Meghnad runs zero aerodynamic wings by deliberate design choice. By eliminating front and rear wings, Tungsten Icarus Racing keeps mass near 275 kg, avoids fragile composite mounts, and puts 100% of our two-person engineering budget into a stiff steel spaceframe, double wishbones, brakes, and cooling for Formula SAE Japan 2027 (entry not confirmed yet).",
+      "date_published": "2026-12-30T00:00:00Z",
+      "date_modified": "2026-12-30T00:00:00Z",
+      "authors": [
+        {
+          "name": "Syed Subeh-Sadik Sholok"
+        }
+      ]
+    },
+    {
+      "id": "https://tungstenicarus.pages.dev/log#2026-12-27",
+      "url": "https://tungstenicarus.pages.dev/log#2026-12-27",
+      "title": "Workshop Log — 27 December 2026",
+      "summary": "Nothing built yet. First cut next.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "date_modified": "2026-12-27T00:00:00Z",
+      "authors": [
+        {
+          "name": "Tungsten Icarus Racing"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 {
   "origin": "https://tungstenicarus.pages.dev",
+  "machDaemonOrigin": "https://machd.pages.dev",
   "brandName": "Tungsten Icarus Racing",
   "alternateNames": ["Tungsten Icarus", "Team Blueprint"],
+  "description": "Independent Formula Student motorsport and engineering team in Dhaka, Bangladesh building Meghnad (a 69-tube steel spaceframe race car targeting Formula SAE Japan 2027, entry not confirmed yet) and Mach Daemon (an Android g-g race telemetry app). Founded by the 2026 World Robot Olympiad Asia-Pacific Open Championship bronze medallists (formerly Team Blueprint).",
   "location": {
     "city": "Dhaka",
     "country": "Bangladesh",
@@ -11,12 +13,57 @@
   "clubUrl": "https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80",
   "instagram": "https://www.instagram.com/tungsten.icarus.racing",
   "facebook": "https://www.facebook.com/profile.php?id=61598356700925",
+  "wroBangladeshUrl": "https://wrobd.org/",
+  "indexNowKey": "7f3c9a4e1b8d206f5c4a9e3b1d7f8204",
   "sameAs": [
     "https://github.com/josef-ami/tungsten-icarus-racing",
     "https://www.instagram.com/tungsten.icarus.racing",
-    "https://www.facebook.com/profile.php?id=61598356700925",
-    "https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001",
-    "https://www.prothomalo.com/lifestyle/n6i0r2gge9",
-    "https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211"
-  ]
+    "https://www.facebook.com/profile.php?id=61598356700925"
+  ],
+  "founders": [
+    {
+      "id": "sholok",
+      "name": "Syed Subeh-Sadik Sholok",
+      "alternateName": ["Sholok"],
+      "affiliation": "Military Institute of Science and Technology (MIST)",
+      "affiliationUrl": "https://mist.ac.bd/"
+    },
+    {
+      "id": "shanto",
+      "name": "Shamman Rahin Shanto",
+      "alternateName": ["Shanto", "Samman Rahin"],
+      "affiliation": "Islamic University of Technology (IUT)",
+      "affiliationUrl": "https://www.iutoic-dhaka.edu/"
+    }
+  ],
+  "press": [
+    {
+      "outlet": "The Daily Star",
+      "datePublished": "2026-09-30",
+      "dateLabel": "30 September 2026",
+      "inLanguage": "en",
+      "headline": "Bangladeshi team wins bronze at WRO Asia-Pacific Open Championship 2026",
+      "url": "https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001",
+      "summary": "Onboard AI vision, highest score in the Open round, and squeezing weeks of testing into days."
+    },
+    {
+      "outlet": "Prothom Alo",
+      "datePublished": "2026-10-04",
+      "dateLabel": "4 October 2026",
+      "inLanguage": "bn",
+      "headline": "চালক ছাড়াই ছুটে ব্রোঞ্জ জিতেছে বাংলাদেশের গাড়ি",
+      "url": "https://www.prothomalo.com/lifestyle/n6i0r2gge9",
+      "summary": "Sunday feature on Bangladesh’s driverless car: camera, LiDAR, Raspberry Pi 5 and STM32 built from scratch."
+    },
+    {
+      "outlet": "The Business Standard",
+      "datePublished": "2026-09-28",
+      "dateLabel": "28 September 2026",
+      "inLanguage": "en",
+      "headline": "Bangladesh’s Team Blueprint wins bronze at WRO Asia-Pacific championship",
+      "url": "https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211",
+      "summary": "“Securing third place is a recognition of their outstanding performance.” International Judge Redwan Ferdous."
+    }
+  ],
+  "otherOutlets": ["World Robot Olympiad Bangladesh (wrobd.org)", "Bigganchinta", "Kishor Alo", "RTV"]
 }

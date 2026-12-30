@@ -1,0 +1,41 @@
+name: Ping IndexNow after deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - 'data/**'
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for Cloudflare Pages deployment propagation
+        run: sleep 90
+      - name: Submit canonical URLs to IndexNow (Bing, Copilot, ChatGPT Search, DuckDuckGo)
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const site = JSON.parse(fs.readFileSync("data/site.json", "utf8"));
+            const sm = fs.readFileSync("sitemap.xml", "utf8");
+            const urlList = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+            const host = new URL(site.origin).host;
+            const payload = {
+              host,
+              key: site.indexNowKey,
+              keyLocation: `${site.origin}/${site.indexNowKey}.txt`,
+              urlList,
+            };
+            fetch("https://api.indexnow.org/indexnow", {
+              method: "POST",
+              headers: { "Content-Type": "application/json; charset=utf-8" },
+              body: JSON.stringify(payload),
+            }).then(async r => {
+              console.log("IndexNow status:", r.status, await r.text());
+              if (r.status >= 400) process.exit(1);
+            });
+          '

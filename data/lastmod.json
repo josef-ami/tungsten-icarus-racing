@@ -1,0 +1,58 @@
+{
+  "/": {
+    "hash": "c4a92f4241a1a3f7",
+    "lastmod": "2026-12-30"
+  },
+  "/car": {
+    "hash": "76666fad55b1e01b",
+    "lastmod": "2026-12-30"
+  },
+  "/mach-daemon": {
+    "hash": "1314e5cb03f030a6",
+    "lastmod": "2026-12-30"
+  },
+  "/back": {
+    "hash": "5e4196a3ab0c7779",
+    "lastmod": "2026-12-30"
+  },
+  "/log": {
+    "hash": "61c81e54b10eabd9",
+    "lastmod": "2026-12-30"
+  },
+  "/builds/talos": {
+    "hash": "9469b8cfa7118e5a",
+    "lastmod": "2026-12-30"
+  },
+  "/team": {
+    "hash": "bba0da5fbff9a033",
+    "lastmod": "2026-12-30"
+  },
+  "/press": {
+    "hash": "db1f244bee6a5021",
+    "lastmod": "2026-12-30"
+  },
+  "/bn": {
+    "hash": "e07c70af7928529b",
+    "lastmod": "2026-12-30"
+  },
+  "/guides/gg-diagram": {
+    "hash": "cdbb9d8821d5d0cc",
+    "lastmod": "2026-12-30"
+  },
+  "/log/cfmoto-300sr-vs-ktm-390-formula-student": {
+    "hash": "53e9116a662643be",
+    "lastmod": "2026-12-30"
+  },
+  "/log/meghnad-69-tube-spaceframe-design": {
+    "hash": "da70c8c2d1e22c01",
+    "lastmod": "2026-12-30"
+  },
+  "/log/phone-imu-gg-telemetry-architecture": {
+    "hash": "b31e42b57c8cbc3d",
+    "lastmod": "2026-12-30"
+  },
+  "/log/why-meghnad-runs-no-wings": {
+    "hash": "6e93ad826691e761",
+    "lastmod": "2026-12-30"
+  }
+}

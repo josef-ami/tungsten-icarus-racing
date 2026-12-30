@@ -29,7 +29,7 @@ for (const page of ['', 'car', 'mach-daemon', 'back', 'log']) {
     const desc = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
     const nav = [...document.querySelectorAll('.bar nav a')].map(a => a.textContent.trim()).join(',');
     const cta = document.querySelector('.bar .btn-back')?.textContent.trim();
-    return svg === 'img/icon.svg' && png === 'img/icon-32.png' && touch === 'img/icon-180.png' && man === 'site.webmanifest' &&
+    return svg === '/img/icon.svg' && png === '/img/icon-32.png' && touch === '/img/icon-180.png' && man === '/site.webmanifest' &&
            document.title.includes('Tungsten Icarus Racing') && document.title.length <= 60 &&
            desc.length >= 115 && desc.length <= 160 &&
            nav === 'Car,Team,Builds,App,Log' && cta === 'Back the Car' &&
@@ -72,7 +72,7 @@ ok('section order, legacy anchors (#results, #crew, #app, #fly), Android icons &
   const appBtns = [...document.querySelectorAll('.btn-app')];
   const appIconsOk = appBtns.length === 2 && appBtns.every(b => {
     const ic = b.querySelector('img.android-icon');
-    return ic && ic.getAttribute('src') === 'img/android.svg' && ic.complete && ic.naturalWidth > 0;
+    return ic && ic.getAttribute('src') === '/img/android.svg' && ic.complete && ic.naturalWidth > 0;
   });
   return monotonic &&
          !!document.querySelector('#results') &&
@@ -85,9 +85,9 @@ ok('section order, legacy anchors (#results, #crew, #app, #fly), Android icons &
          !t.includes('Software and design.') &&
          !t.includes('Circuits and firmware.') &&
          !t.includes('Open source.') &&
-         !t.includes('World Robot Olympiad') &&
+         !t.includes('World Robotics Olympiad') &&
          t.includes('Motorsport and engineering. Bangladesh.') &&
-         t.includes('World Robotics Olympiad APAC 2026') &&
+         t.includes('World Robot Olympiad APAC 2026') &&
          t.includes('Not Meghnad.') &&
          t.includes('The Daily Star') &&
          t.includes('Prothom Alo') &&

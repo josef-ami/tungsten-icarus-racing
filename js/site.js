@@ -263,7 +263,7 @@
     if (!hasAnyBuildProgress(siteState.buildProg)) return;
     const kind = isPhone() ? 'tall' : 'wide';
     dawnCtrl = window.createDawnScene(dawnCanvas, {
-      basePath: `img/dawn/${kind}`,
+      basePath: `/img/dawn/${kind}`,
       counterKey: 'dawn',
       state: makeDawnState(siteState.buildProg),
       onReady: () => dawnCanvas.closest('.dawn')?.classList.add('has-dawn-gl'),
@@ -276,7 +276,7 @@
     if (horizonCtrl || !horizonCanvas || !window.createDawnScene || saveData || !partsLoaded) return;
     const kind = isPhone() ? 'tall' : 'wide';
     horizonCtrl = window.createDawnScene(horizonCanvas, {
-      basePath: `img/dawn/${kind}`,
+      basePath: `/img/dawn/${kind}`,
       counterKey: 'horizon',
       skyOnly: true,
       state: makeDawnState(siteState.buildProg),
@@ -290,7 +290,7 @@
     if (window.__FLY_MAP__) window.__FLY_MAP__.setBuildPct(siteState.buildProg.ratio);
   };
 
-  fetch('data/parts.json')
+  fetch('/data/parts.json')
     .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
     .then(({ parts }) => {
       const prog = computeProgress(parts);
@@ -382,26 +382,26 @@
   const ensureFilm = () => {
     if (filmLoaded || !$('#car')) return;
     filmLoaded = true;
-    loadScript('js/film.js').catch(() => { filmLoaded = false; });
+    loadScript('/js/film.js').catch(() => { filmLoaded = false; });
   };
   let fireLoaded = false;
   const ensureFire = () => {
     if (fireLoaded || !$('#app')) return;
     fireLoaded = true;
-    loadScript('js/fire.js').catch(() => { fireLoaded = false; });
+    loadScript('/js/fire.js').catch(() => { fireLoaded = false; });
   };
   let buildsLoaded = false;
   const ensureBuilds = () => {
     if (buildsLoaded || !$('#builds')) return;
     buildsLoaded = true;
-    loadScript('js/builds.js').catch(() => { buildsLoaded = false; });
+    loadScript('/js/builds.js').catch(() => { buildsLoaded = false; });
   };
   let flyLoaded = false;
   const ensureFly = () => {
     if (flyLoaded || !$('#fly')) return;
     flyLoaded = true;
-    loadScript('js/shapes.js')
-      .then(() => loadScript('js/fly.js'))
+    loadScript('/js/shapes.js')
+      .then(() => loadScript('/js/fly.js'))
       .then(() => {
         window.__FLY_MAP__?.setBuildPct(siteState.buildProg.ratio);
         window.__FLY_MAP__?.setProgress(siteState.clubAt);
@@ -413,7 +413,7 @@
     dawnRequested = true;
     // At 0% built, fallback-0.webp renders identically with zero GPU stall; only load dawn.js if progress > 0
     if (partsLoaded && !hasAnyBuildProgress(siteState.buildProg)) return;
-    loadScript('js/dawn.js')
+    loadScript('/js/dawn.js')
       .then(() => {
         mountDawnMain();
         if (horizonRequested) mountHorizon();
@@ -423,15 +423,15 @@
   const ensureHorizon = () => {
     if (!$('#horizon-canvas')) return;
     horizonRequested = true;
-    loadScript('js/dawn.js')
+    loadScript('/js/dawn.js')
       .then(() => mountHorizon())
       .catch(() => {});
   };
   let sponsorLoaded = false;
   const ensureSponsor = () => {
-    if (sponsorLoaded || !$('#sponsor') || document.querySelector('script[src="js/sponsor.js"]')) return;
+    if (sponsorLoaded || !$('#sponsor') || document.querySelector('script[src$="js/sponsor.js"]')) return;
     sponsorLoaded = true;
-    loadScript('js/sponsor.js').catch(() => { sponsorLoaded = false; });
+    loadScript('/js/sponsor.js').catch(() => { sponsorLoaded = false; });
   };
 
   if ($('#car')) {
@@ -447,7 +447,7 @@
   }
   if ($('#dawn-canvas')) observeLazy('.dawn', '120% 0px', ensureDawn);
   if ($('#horizon-canvas')) observeLazy('.horizon', '45% 0px', ensureHorizon);
-  if ($('#sponsor') && !document.querySelector('script[src="js/sponsor.js"]')) {
+  if ($('#sponsor') && !document.querySelector('script[src$="js/sponsor.js"]')) {
     observeLazy('#sponsor', '150% 0px', ensureSponsor);
   }
   if ($('#app')) observeLazy('#app', '180% 0px', ensureFire);
@@ -576,7 +576,7 @@
   // =========================================================================
   const log = $('[data-log]');
   if (log) {
-    fetch('data/log.md')
+    fetch('/data/log.md')
       .then(r => (r.ok ? r.text() : Promise.reject(r.status)))
       .then(text => {
         const seen = {};
@@ -649,7 +649,7 @@
   // =========================================================================
   const count = $('#count');
   if (count) {
-    fetch('data/club.json')
+    fetch('/data/club.json')
       .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
       .then(async club => {
         const show = km => {
@@ -672,7 +672,7 @@
         if (joinEl) {
           const icon = make('img', {
             className: 'android-icon',
-            src: 'img/android.svg',
+            src: '/img/android.svg',
             alt: '',
             width: 20,
             height: 20,

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- AUTO:HEAD-META:START -->
+<title>Talos Autonomous Car (WRO 2026) — Tungsten Icarus Racing</title>
+<meta name="description" content="Case study of Talos: the offline YOLOv8 + LiDAR autonomous car built in Dhaka by Team Blueprint (now Tungsten Icarus Racing), WRO APAC 2026 Bronze medallist.">
+<link rel="canonical" href="https://tungstenicarus.pages.dev/builds/talos">
+<link rel="alternate" type="text/markdown" href="/builds/talos.md" title="Talos (Markdown)">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Tungsten Icarus Racing — Build Log &amp; Engineering Notes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tungsten Icarus Racing">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Talos Autonomous Car (WRO 2026) — Tungsten Icarus Racing">
+<meta property="og:description" content="Case study of Talos: the offline YOLOv8 + LiDAR autonomous car built in Dhaka by Team Blueprint (now Tungsten Icarus Racing), WRO APAC 2026 Bronze medallist.">
+<meta property="og:url" content="https://tungstenicarus.pages.dev/builds/talos">
+<meta property="og:image" content="https://tungstenicarus.pages.dev/img/share-talos.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Talos red and black autonomous self-driving car built by Team Blueprint for WRO APAC 2026">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Talos Autonomous Car (WRO 2026) — Tungsten Icarus Racing">
+<meta name="twitter:description" content="Case study of Talos: the offline YOLOv8 + LiDAR autonomous car built in Dhaka by Team Blueprint (now Tungsten Icarus Racing), WRO APAC 2026 Bronze medallist.">
+<meta name="twitter:image" content="https://tungstenicarus.pages.dev/img/share-talos.jpg">
+<meta name="twitter:image:alt" content="Talos red and black autonomous self-driving car built by Team Blueprint for WRO APAC 2026">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "SportsTeam"
+      ],
+      "@id": "https://tungstenicarus.pages.dev/#organization",
+      "name": "Tungsten Icarus Racing",
+      "alternateName": [
+        "Tungsten Icarus",
+        "Team Blueprint"
+      ],
+      "description": "Independent Formula Student motorsport and engineering team in Dhaka, Bangladesh building Meghnad (a 69-tube steel spaceframe race car targeting Formula SAE Japan 2027, entry not confirmed yet) and Mach Daemon (an Android g-g race telemetry app). Founded by the 2026 World Robot Olympiad Asia-Pacific Open Championship bronze medallists (formerly Team Blueprint).",
+      "url": "https://tungstenicarus.pages.dev/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://tungstenicarus.pages.dev/img/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://tungstenicarus.pages.dev/img/share.jpg",
+      "email": "syedsubehsadiksholok@gmail.com",
+      "sport": "Formula Student",
+      "knowsLanguage": [
+        "en",
+        "bn"
+      ],
+      "location": {
+        "@type": "Place",
+        "name": "Dhaka, Bangladesh",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dhaka",
+          "addressCountry": "BD"
+        }
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Bangladesh"
+      },
+      "award": "Bronze Medal (3rd in Asia-Pacific, 1st in Bangladesh, highest score in the Open round), Future Engineers, World Robot Olympiad Asia-Pacific Open Championship 2026 (as Team Blueprint)",
+      "founder": [
+        {
+          "@id": "https://tungstenicarus.pages.dev/#sholok"
+        },
+        {
+          "@id": "https://tungstenicarus.pages.dev/#shanto"
+        }
+      ],
+      "member": [
+        {
+          "@id": "https://tungstenicarus.pages.dev/#sholok"
+        },
+        {
+          "@id": "https://tungstenicarus.pages.dev/#shanto"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/josef-ami/tungsten-icarus-racing",
+        "https://www.instagram.com/tungsten.icarus.racing",
+        "https://www.facebook.com/profile.php?id=61598356700925"
+      ],
+      "subjectOf": [
+        {
+          "@type": "NewsArticle",
+          "headline": "Bangladeshi team wins bronze at WRO Asia-Pacific Open Championship 2026",
+          "url": "https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001",
+          "datePublished": "2026-09-30",
+          "inLanguage": "en",
+          "publisher": {
+            "@type": "Organization",
+            "name": "The Daily Star"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "চালক ছাড়াই ছুটে ব্রোঞ্জ জিতেছে বাংলাদেশের গাড়ি",
+          "url": "https://www.prothomalo.com/lifestyle/n6i0r2gge9",
+          "datePublished": "2026-10-04",
+          "inLanguage": "bn",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Prothom Alo"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "Bangladesh’s Team Blueprint wins bronze at WRO Asia-Pacific championship",
+          "url": "https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211",
+          "datePublished": "2026-09-28",
+          "inLanguage": "en",
+          "publisher": {
+            "@type": "Organization",
+            "name": "The Business Standard"
+          }
+        }
+      ],
+      "knowsAbout": [
+        "Formula Student",
+        "Formula SAE",
+        "Motorsport engineering",
+        "Steel tube spaceframe chassis",
+        "Race telemetry",
+        "G-G diagram friction circle analysis",
+        "Autonomous vehicles",
+        "World Robot Olympiad"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tungstenicarus.pages.dev/#sholok",
+      "name": "Syed Subeh-Sadik Sholok",
+      "alternateName": [
+        "Sholok"
+      ],
+      "url": "https://tungstenicarus.pages.dev/team#sholok",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Military Institute of Science and Technology (MIST)",
+        "url": "https://mist.ac.bd/"
+      },
+      "memberOf": {
+        "@id": "https://tungstenicarus.pages.dev/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tungstenicarus.pages.dev/#shanto",
+      "name": "Shamman Rahin Shanto",
+      "alternateName": [
+        "Shanto",
+        "Samman Rahin"
+      ],
+      "url": "https://tungstenicarus.pages.dev/team#shanto",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Islamic University of Technology (IUT)",
+        "url": "https://www.iutoic-dhaka.edu/"
+      },
+      "memberOf": {
+        "@id": "https://tungstenicarus.pages.dev/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tungstenicarus.pages.dev/#website",
+      "url": "https://tungstenicarus.pages.dev/",
+      "name": "Tungsten Icarus Racing",
+      "inLanguage": [
+        "en",
+        "bn"
+      ],
+      "publisher": {
+        "@id": "https://tungstenicarus.pages.dev/#organization"
+      }
+    },
+    {
+      "@type": "Vehicle",
+      "@id": "https://tungstenicarus.pages.dev/#talos",
+      "name": "Talos",
+      "vehicleConfiguration": "Autonomous self-driving competition vehicle (World Robot Olympiad Future Engineers)",
+      "manufacturer": {
+        "@id": "https://tungstenicarus.pages.dev/#organization"
+      },
+      "description": "Autonomous self-driving car built in Dhaka, Bangladesh as Team Blueprint (Syed Subeh-Sadik Sholok, Shamman Rahin Shanto, and Azmain Sheikh Rubayed) running onboard YOLOv8 vision, LiDAR, Raspberry Pi 5, and STM32 with no cloud link. Won 1st in Bangladesh and 3rd (Bronze, fastest open-track run / highest score in Open round) across 149 teams from 25 countries at the World Robot Olympiad Asia-Pacific Open Championship 2026 in Hyderabad.",
+      "image": "https://tungstenicarus.pages.dev/img/share-talos.jpg",
+      "url": "https://tungstenicarus.pages.dev/builds/talos",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Steering",
+          "value": "Ackermann steering"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Drive",
+          "value": "Locked rear axle, 5:1 gearing"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Compute & Sensors",
+          "value": "Onboard YOLOv8 vision, LiDAR, Raspberry Pi 5, STM32 (offline)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Competition Result",
+          "value": "Bronze (3rd in Asia-Pacific, 1st in Bangladesh), WRO APAC 2026 Hyderabad"
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://tungstenicarus.pages.dev/builds/talos#video-talos-run",
+      "name": "Talos autonomous self-driving car run — World Robot Olympiad Asia-Pacific 2026, Hyderabad",
+      "description": "Talos navigating past coloured pillars autonomously with onboard YOLOv8 vision, LiDAR, Raspberry Pi 5, and STM32 at the World Robot Olympiad Asia-Pacific Open Championship 2026 in Hyderabad.",
+      "thumbnailUrl": "https://tungstenicarus.pages.dev/img/builds/talos-run-still.webp",
+      "contentUrl": "https://tungstenicarus.pages.dev/img/builds/talos-run.mp4",
+      "uploadDate": "2026-12-29T00:00:00Z",
+      "duration": "PT9S",
+      "width": 624,
+      "height": 256,
+      "publisher": {
+        "@id": "https://tungstenicarus.pages.dev/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://tungstenicarus.pages.dev/builds/talos#webpage",
+      "url": "https://tungstenicarus.pages.dev/builds/talos",
+      "name": "Talos Autonomous Car (WRO 2026) — Tungsten Icarus Racing",
+      "description": "Case study of Talos: the offline YOLOv8 + LiDAR autonomous car built in Dhaka by Team Blueprint (now Tungsten Icarus Racing), WRO APAC 2026 Bronze medallist.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-30",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://tungstenicarus.pages.dev/img/share-talos.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".page-bluf"
+        ]
+      },
+      "isPartOf": {
+        "@id": "https://tungstenicarus.pages.dev/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://tungstenicarus.pages.dev/builds/talos#breadcrumb"
+      },
+      "about": {
+        "@id": "https://tungstenicarus.pages.dev/#talos"
+      },
+      "mainEntity": {
+        "@id": "https://tungstenicarus.pages.dev/#talos"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://tungstenicarus.pages.dev/builds/talos#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tungstenicarus.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Talos",
+          "item": "https://tungstenicarus.pages.dev/builds/talos"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- AUTO:HEAD-META:END -->
+<meta name="theme-color" content="#141619">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.min.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+
+<header class="bar scrolled">
+  <a class="brand" href="/" aria-label="Tungsten Icarus Racing">
+    <img class="brand-logo" src="/img/logo.svg" alt="Tungsten Icarus Racing" width="150" height="28">
+    <img class="brand-mark" src="/img/mark.svg" alt="Tungsten Icarus Racing" width="66" height="26">
+  </a>
+  <nav aria-label="Main">
+    <a href="/car">Car</a>
+    <a href="/team">Team</a>
+    <a href="/builds/talos" aria-current="page">Builds</a>
+    <a href="/mach-daemon">App</a>
+    <a href="/log">Log</a>
+  </nav>
+  <div class="bar-right">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    <a class="btn-back" href="/back">Back the Car</a>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+    <a href="/car">Car</a>
+    <a href="/team">Team</a>
+    <a href="/builds/talos" aria-current="page">Builds</a>
+    <a href="/mach-daemon">App</a>
+    <a href="/log">Log</a>
+  </nav>
+  <div class="mobile-menu-social">
+    <a class="social-btn" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    <a class="social-btn" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg>Facebook</a>
+  </div>
+</div>
+
+<main id="main" class="page-main">
+  <section class="page-block">
+    <h1>Talos — Autonomous Self-Driving Car (WRO 2026 Bronze)</h1>
+    <p class="page-bluf">Talos is the autonomous self-driving competition vehicle engineered in Dhaka, Bangladesh by Team Blueprint — Syed Subeh-Sadik Sholok (MIST), Shamman Rahin Shanto (IUT, credited in press as Samman Rahin), and Azmain Sheikh Rubayed (Northern University Bangladesh). Running offline YOLOv8 vision, LiDAR, Raspberry Pi 5, and STM32 with no cloud link, Talos won 1st in Bangladesh and 3rd (Bronze, fastest open-track run / highest score in the Open round) across 149 teams from 25 countries at the World Robot Olympiad Asia-Pacific Open Championship 2026 in Hyderabad.</p>
+
+    <div class="video-frame">
+      <video controls playsinline muted preload="metadata" poster="/img/builds/talos-run-still.webp" width="624" height="256" aria-label="Talos navigating past coloured pillars on the competition track in Hyderabad">
+        <source src="/img/builds/talos-run.mp4" type="video/mp4">
+      </video>
+      <p class="page-note">Hyderabad, September 2026. Nobody is steering. Visa delays left half a week for a month of work; we built a practice track at home and another beside our hotel in Hyderabad.</p>
+    </div>
+
+    <h2>Engineering architecture</h2>
+    <div class="spec-table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th scope="col">Subsystem</th>
+            <th scope="col">Verified specification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Steering</td><td>Ackermann steering geometry (took three design iterations to dial in)</td></tr>
+          <tr><td>Drivetrain</td><td>Locked rear axle with 5:1 gearing</td></tr>
+          <tr><td>Perception</td><td>Onboard camera running offline YOLOv8 computer vision + LiDAR below</td></tr>
+          <tr><td>Compute &amp; control</td><td>Raspberry Pi 5 paired with STM32 microcontroller — zero cloud dependency</td></tr>
+          <tr><td>Competition category</td><td>World Robot Olympiad (WRO) Future Engineers 2026</td></tr>
+          <tr><td>Bangladesh national round</td><td>1st place (National Champion, Bangladesh 2026)</td></tr>
+          <tr><td>Asia-Pacific Open Championship</td><td>3rd place (Bronze), fastest open-track run / highest score in the Open round — 149 teams from 25 countries, Hyderabad</td></tr>
+          <tr><td>Builders</td><td>Team Blueprint: Syed Subeh-Sadik Sholok (MIST), Shamman Rahin Shanto / Samman Rahin (IUT), Azmain Sheikh Rubayed (NUB)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Hardware gallery</h2>
+    <div class="talos-gallery-grid">
+      <figure>
+        <img src="/img/builds/talos-three-quarter.webp" alt="Talos front three-quarter view showing camera above and LiDAR below" width="1300" height="882" loading="lazy" decoding="async">
+        <figcaption>Camera above. LiDAR below.</figcaption>
+      </figure>
+      <figure>
+        <img src="/img/builds/talos-rear.webp" alt="Rear view of Talos showing rear axle gears and electronics" width="1100" height="1100" loading="lazy" decoding="async">
+        <figcaption>Rear drive.</figcaption>
+      </figure>
+      <figure>
+        <img src="/img/builds/talos-underside.webp" alt="Underside of Talos showing black baseplate, colour sensor, steering linkage, and rear drive gear cutout" width="1300" height="813" loading="lazy" decoding="async">
+        <figcaption>Underside.</figcaption>
+      </figure>
+      <figure>
+        <img src="/img/builds/talos-top.webp" alt="Overhead view of Talos showing the red rear wing carrying the Team Blueprint name" width="1000" height="1250" loading="lazy" decoding="async">
+        <figcaption>The wing carries the name.</figcaption>
+      </figure>
+    </div>
+
+    <h2>From Talos to Meghnad and Mach Daemon</h2>
+    <p class="page-note">After the World Robot Olympiad Asia-Pacific Open Championship 2026 podium, Sholok and Shanto founded <a href="/team">Tungsten Icarus Racing</a> in Dhaka to take the same hardware, steering, embedded-systems, and deadline discipline to full scale: <a href="/car">Meghnad</a> (a 69-tube steel spaceframe Formula Student race car targeting Formula SAE Japan in August 2027 — entry not confirmed yet) and <a href="/mach-daemon">Mach Daemon</a> (a standalone Android g-g race telemetry app). Read the verified national media reports in our <a href="/press">press archive</a>, follow fabrication in the <a href="/log">build log</a>, or review open sponsorship slots on <a href="/back">Back the Car</a>.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <p class="foot-team">Tungsten Icarus Racing — Motorsport and engineering, Bangladesh</p>
+    <p class="foot-contact">Contact: <a href="mailto:syedsubehsadiksholok@gmail.com">syedsubehsadiksholok@gmail.com</a></p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/car">Car Specs</a>
+      <a href="/mach-daemon">Mach Daemon</a>
+      <a href="/builds/talos">Talos</a>
+      <a href="/team">Team</a>
+      <a href="/press">Press</a>
+      <a href="/guides/gg-diagram">G-G Guide</a>
+      <a href="/log">Log</a>
+      <a href="/back">Back the Car</a>
+      <a href="/bn" lang="bn">বাংলা</a>
+    </nav>
+    <div class="foot-social">
+      <a class="foot-social-link" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      <a class="foot-social-link" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg>Facebook</a>
+    </div>
+    <p class="foot-credit">Night lights map: NASA Earth Observatory Black Marble 2016 (public domain). Android is a trademark of Google LLC.</p>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+<script src="/js/motion.js" defer></script>
+</body>
+</html>

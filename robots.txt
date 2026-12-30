@@ -10,7 +10,49 @@ Disallow: /private/
 Disallow: /tests/
 Disallow: /scripts/
 
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Googlebot-News
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
 User-agent: Bingbot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Applebot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: YandexBot
 Allow: /
 Disallow: /private/
 Disallow: /tests/
@@ -76,25 +118,19 @@ Disallow: /private/
 Disallow: /tests/
 Disallow: /scripts/
 
-User-agent: Applebot
-Allow: /
-Disallow: /private/
-Disallow: /tests/
-Disallow: /scripts/
-
-User-agent: Applebot-Extended
-Allow: /
-Disallow: /private/
-Disallow: /tests/
-Disallow: /scripts/
-
-User-agent: DuckAssistBot
-Allow: /
-Disallow: /private/
-Disallow: /tests/
-Disallow: /scripts/
-
 User-agent: MistralAI-Index
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: MistralAI-Training
 Allow: /
 Disallow: /private/
 Disallow: /tests/
@@ -106,4 +142,47 @@ Disallow: /private/
 Disallow: /tests/
 Disallow: /scripts/
 
+User-agent: meta-externalfetcher
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Amzn-SearchBot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Amzn-User
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
+User-agent: AI2Bot
+Allow: /
+Disallow: /private/
+Disallow: /tests/
+Disallow: /scripts/
+
 Sitemap: https://tungstenicarus.pages.dev/sitemap.xml
+Sitemap: https://tungstenicarus.pages.dev/video-sitemap.xml
