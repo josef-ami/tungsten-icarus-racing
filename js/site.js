@@ -307,6 +307,10 @@
           const line = card.querySelector('[data-part-line]');
           if (line) line.textContent = p.line;
         }
+        const chip = document.querySelector(`[data-part-chip="${p.id}"]`);
+        if (chip) {
+          chip.classList.toggle('is-built', p.state === 'built');
+        }
         const statusCell = document.querySelector(`[data-part-status="${p.id}"]`);
         if (statusCell) {
           let label = p.state === 'built' ? 'Built'
@@ -456,16 +460,116 @@
     const h = hash.replace(/^#/, '');
     if (h === 'car') { ensureFilm(); ensureDawn(); }
     else if (h === 'builds') { ensureBuilds(); }
-    else if (h === 'tech' || h === 'app') { ensureFire(); ensureFly(); }
-    else if (h === 'fly') { ensureFly(); ensureFire(); }
-    else if (h === 'sponsor') { ensureSponsor(); ensureHorizon(); }
+    else if (h === 'tech' || h === 'app') { ensureBuilds(); ensureFire(); ensureFly(); }
+    else if (h === 'fly') { ensureBuilds(); ensureFly(); ensureFire(); }
+    else if (h === 'log' || h === 'why') { ensureBuilds(); }
+    else if (h === 'sponsor') { ensureBuilds(); ensureSponsor(); ensureHorizon(); }
   };
+
+  // Drift-proof same-page anchor scrolling: lazy scripts (notably builds.js collapsing
+  // the no-JS stack) can change document height right after a hash jump, clamping the
+  // viewport to the bottom of the page. Watch for up to 1500ms and re-align if needed.
+  const reducedMotionMql = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let anchorCancel = null;
+  const targetScrollY = el => {
+    const marginTop = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    const raw = el.getBoundingClientRect().top + window.scrollY - marginTop;
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    return { y: Math.max(0, Math.min(maxY, raw)), marginTop };
+  };
+  const jumpToHash = (hash, { updateHistory = false, instantInit = false } = {}) => {
+    if (!hash || hash === '#') return false;
+    let id = '';
+    try { id = decodeURIComponent(hash.slice(1)); } catch { id = hash.slice(1); }
+    const target = id ? document.getElementById(id) : null;
+    if (!target) return false;
+
+    if (anchorCancel) anchorCancel();
+    warmHash(hash);
+
+    if (updateHistory && location.hash !== hash) {
+      try { history.pushState(null, '', hash); } catch {}
+    }
+
+    const useInstant = instantInit || reducedMotionMql.matches;
+    let { y: lastY, marginTop } = targetScrollY(target);
+    window.scrollTo({ top: lastY, behavior: useInstant ? 'instant' : 'smooth' });
+
+    const start = performance.now();
+    let rafId = 0;
+    let stopped = false;
+    let lastObservedScroll = window.scrollY;
+    let settledFrames = 0;
+
+    const stop = () => {
+      if (stopped) return;
+      stopped = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+      window.removeEventListener('keydown', onKey);
+      if (anchorCancel === stop) anchorCancel = null;
+    };
+    const onKey = e => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) stop();
+    };
+    window.addEventListener('wheel', stop, { passive: true });
+    window.addEventListener('touchstart', stop, { passive: true });
+    window.addEventListener('keydown', onKey, { passive: true });
+    anchorCancel = stop;
+
+    const tick = now => {
+      if (stopped) return;
+      const elapsed = now - start;
+      const cur = targetScrollY(target);
+      const scrollMoved = Math.abs(window.scrollY - lastObservedScroll) > 1;
+      lastObservedScroll = window.scrollY;
+      settledFrames = scrollMoved ? 0 : settledFrames + 1;
+
+      const intendedDrifted = Math.abs(cur.y - lastY) > 4;
+      const actualDrifted = Math.abs(target.getBoundingClientRect().top - marginTop) > 4;
+
+      if (intendedDrifted) {
+        lastY = cur.y;
+        marginTop = cur.marginTop;
+        window.scrollTo({ top: lastY, behavior: 'instant' });
+        settledFrames = 0;
+      } else if ((useInstant || settledFrames >= 4) && actualDrifted && elapsed > 60) {
+        lastY = cur.y;
+        marginTop = cur.marginTop;
+        window.scrollTo({ top: lastY, behavior: 'instant' });
+        settledFrames = 0;
+      }
+
+      if (elapsed < 1500) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        stop();
+      }
+    };
+    rafId = requestAnimationFrame(tick);
+    return true;
+  };
+
   warmHash(location.hash);
-  window.addEventListener('hashchange', () => warmHash(location.hash));
+  if (location.hash) {
+    requestAnimationFrame(() => jumpToHash(location.hash, { instantInit: true }));
+  }
+  window.addEventListener('hashchange', () => {
+    warmHash(location.hash);
+    if (location.hash) jumpToHash(location.hash, { instantInit: true });
+  });
   document.addEventListener('click', e => {
     const a = e.target?.closest?.('a[href^="#"]');
-    if (a) warmHash(a.getAttribute('href'));
-  }, { passive: true });
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (!href || href === '#') return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (jumpToHash(href, { updateHistory: true })) {
+      e.preventDefault();
+    }
+  });
 
   // =========================================================================
   // Log: data/log.md (plain text only, Mach Daemon run links only)
@@ -486,7 +590,7 @@
             return {
               date: date.trim(),
               photo,
-              run: body.match(/^run:\s*(https:\/\/josef-ami\.github\.io\/mach-daemon-web\/#\/run\/[\w-]+)\s*$/m)?.[1],
+              run: body.match(/^run:\s*(https:\/\/(?:machd\.pages\.dev|josef-ami\.github\.io\/mach-daemon-web)\/#\/run\/[\w-]+)\s*$/m)?.[1],
               words: body.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/^run:.*$/m, '').trim(),
             };
           });
@@ -505,10 +609,20 @@
             ? e.date
             : day.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
           const timeEl = make('time', { dateTime: e.date, textContent: label });
+          const calSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          calSvg.setAttribute('class', 'entry-icon');
+          calSvg.setAttribute('viewBox', '0 0 24 24');
+          calSvg.setAttribute('fill', 'none');
+          calSvg.setAttribute('stroke', 'currentColor');
+          calSvg.setAttribute('stroke-width', '1.8');
+          calSvg.setAttribute('stroke-linecap', 'round');
+          calSvg.setAttribute('stroke-linejoin', 'round');
+          calSvg.setAttribute('aria-hidden', 'true');
+          calSvg.innerHTML = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/>';
           const item = make(
             'article',
             { className: 'entry' },
-            make('a', { className: 'entry-date', href: '/log#' + e.id }, timeEl),
+            make('a', { className: 'entry-date', href: '/log#' + e.id }, calSvg, timeEl),
             make('p', { className: 'entry-words', textContent: e.words })
           );
           if (max === Infinity) item.id = e.id;

@@ -159,7 +159,7 @@ const menuRes = await js(`(async () => {
   return { initHidden, openOk, labels, tall, socialOk, closedOnEsc, closedOnTap };
 })()`);
 ok('phone menu >=44px, 5 links + social, closes on Escape & tap',
-  menuRes.initHidden && menuRes.openOk && menuRes.labels === 'Car,Team,Builds,Tech,Log' && menuRes.tall && menuRes.socialOk && menuRes.closedOnEsc && menuRes.closedOnTap,
+  menuRes.initHidden && menuRes.openOk && menuRes.labels === 'Car,Team,Builds,App,Log' && menuRes.tall && menuRes.socialOk && menuRes.closedOnEsc && menuRes.closedOnTap,
   JSON.stringify(menuRes)
 );
 

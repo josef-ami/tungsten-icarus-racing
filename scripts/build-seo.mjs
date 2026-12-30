@@ -110,7 +110,7 @@ const logEntries = logRaw
     const [date, ...rest] = chunk.trim().split(/\r?\n/);
     const body = rest.join('\n');
     const photoMatch = body.match(/!\[([^\]]*)\]\(\s*([^)\s]+)\s*\)/);
-    const runMatch = body.match(/^run:\s*(https:\/\/josef-ami\.github\.io\/mach-daemon-web\/#\/run\/[\w-]+)\s*$/m);
+    const runMatch = body.match(/^run:\s*(https:\/\/(?:machd\.pages\.dev|josef-ami\.github\.io\/mach-daemon-web)\/#\/run\/[\w-]+)\s*$/m);
     const words = body
       .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
       .replace(/^run:.*$/m, '')
@@ -147,7 +147,7 @@ const renderLogArticles = (entries, includeId) =>
         ? `\n  <a class="run" href="${escapeAttr(e.run)}">See the Run</a>`
         : '';
       return `<article class="entry"${idAttr}>
-  <a class="entry-date" href="/log#${escapeAttr(e.id)}"><time datetime="${escapeAttr(e.date)}">${escapeHtml(e.label)}</time></a>
+  <a class="entry-date" href="/log#${escapeAttr(e.id)}"><svg class="entry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/></svg><time datetime="${escapeAttr(e.date)}">${escapeHtml(e.label)}</time></a>
   <p class="entry-words">${escapeHtml(e.words)}</p>${photoHtml}${runHtml}
 </article>`;
     })

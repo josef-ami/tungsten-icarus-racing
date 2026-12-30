@@ -32,7 +32,7 @@ for (const page of ['', 'car', 'mach-daemon', 'back', 'log']) {
     return svg === 'img/icon.svg' && png === 'img/icon-32.png' && touch === 'img/icon-180.png' && man === 'site.webmanifest' &&
            document.title.includes('Tungsten Icarus Racing') && document.title.length <= 60 &&
            desc.length >= 115 && desc.length <= 160 &&
-           nav === 'Car,Team,Builds,Tech,Log' && cta === 'Back the Car' &&
+           nav === 'Car,Team,Builds,App,Log' && cta === 'Back the Car' &&
            !!document.querySelector('.foot-contact a[href^="mailto:"]');
   })()`));
   ok(`${label} has no trailing full stop on buttons`, await js(`(() => {

@@ -178,9 +178,9 @@
 <link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/sunset/wings.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -196,7 +196,7 @@
     <a href="#car">Car</a>
     <a href="#team">Team</a>
     <a href="#builds">Builds</a>
-    <a href="#tech">Tech</a>
+    <a href="#app">App</a>
     <a href="#log">Log</a>
   </nav>
   <div class="bar-right">
@@ -210,7 +210,7 @@
     <a href="#car">Car</a>
     <a href="#team">Team</a>
     <a href="#builds">Builds</a>
-    <a href="#tech">Tech</a>
+    <a href="#app">App</a>
     <a href="#log">Log</a>
   </nav>
   <div class="mobile-menu-social">
@@ -248,7 +248,7 @@
         <p class="sunset-lead">From the engineers who put Bangladesh on the 2026 World Robotics Olympiad Asia-Pacific podium with a self-driving car.</p>
         <div class="sunset-actions">
           <a class="btn-back" href="/back">Back the Car</a>
-          <a class="link-quiet" href="#tech">The Tech</a>
+          <a class="link-quiet link-app" href="#app"><img class="android-icon" src="img/android.svg" alt="" width="18" height="18" aria-hidden="true"><span>Our Race App</span></a>
           <span class="hero-social">
             <a class="social-icon-link" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
             <a class="social-icon-link" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg></a>
@@ -266,7 +266,7 @@
 
   <!-- 2. The Car: design film (baked part highlights) + live build progress -->
   <section class="film" id="car" aria-label="The real design">
-    <div class="film-sticky">
+    <div class="film-sticky" tabindex="0" role="region" aria-label="The real design. Drag sideways or use arrow keys.">
       <picture class="film-fallback-pic">
         <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="img/film/tall/s-start.webp">
         <img class="film-fallback" src="img/film/wide/s-start.webp" alt="Meghnad Formula Student chassis in the dark" loading="lazy" decoding="async">
@@ -307,6 +307,21 @@
             <p data-part-line>None. Less to break.</p>
           </div>
         </div>
+        <div class="film-controls">
+          <p class="film-hint" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5"/><path d="M15 7l5 5-5 5"/><path d="M4 12h16"/></svg>
+            Drag to turn the car
+          </p>
+          <div class="film-chips" role="group" aria-label="Car parts">
+            <button class="film-chip" type="button" data-part-chip="frame" aria-pressed="false">Frame</button>
+            <button class="film-chip" type="button" data-part-chip="suspension" aria-pressed="false">Suspension</button>
+            <button class="film-chip" type="button" data-part-chip="steering" aria-pressed="false">Steering</button>
+            <button class="film-chip" type="button" data-part-chip="seat" aria-pressed="false">Seat</button>
+            <button class="film-chip" type="button" data-part-chip="engine" aria-pressed="false">Engine</button>
+            <button class="film-chip" type="button" data-part-chip="wheels" aria-pressed="false">Wheels</button>
+            <button class="film-chip" type="button" data-part-chip="wings" aria-pressed="false">Wings</button>
+          </div>
+        </div>
         <p class="film-caption">Rendered from our own 3D files.</p>
       </div>
     </div>
@@ -330,25 +345,35 @@
     <span id="results" class="anchor-alias" aria-hidden="true"></span>
     <span id="crew" class="anchor-alias" aria-hidden="true"></span>
     <div class="results-inner">
-      <div class="results-head">
-        <h2>Bronze in Asia-Pacific.</h2>
-        <p>World Robotics Olympiad Asia-Pacific Open Championship 2026, Hyderabad. 149 teams from 25 countries. Our last vehicle drove itself.</p>
+      <div class="results-head" data-reveal>
+        <h2>Fastest open-track run in Asia-Pacific.</h2>
+        <p>World Robotics Olympiad Asia-Pacific Open Championship 2026, Hyderabad. Fastest open-track run and Bronze overall across 149 teams from 25 countries. Our last vehicle drove itself.</p>
       </div>
 
       <div class="results-hero">
-        <figure class="results-podium">
+        <figure class="results-podium" data-reveal>
           <img class="podium-hero-img" src="img/crew/podium.webp" alt="Sholok, Azmain Sheikh Rubayed and Shanto on the World Robotics Olympiad APAC 2026 podium holding the flag of Bangladesh" width="825" height="715" loading="lazy" decoding="async">
           <figcaption>World Robotics Olympiad APAC 2026 podium — 3rd in Asia-Pacific, Future Engineers. Built as Team Blueprint, with Azmain Sheikh Rubayed.</figcaption>
         </figure>
 
         <div class="results-facts">
-          <dl class="results-figures">
-            <div>
-              <dt>3rd</dt>
-              <dd>Asia-Pacific, Future Engineers — highest score in the Open round</dd>
+          <dl class="results-figures" data-reveal-group>
+            <div class="results-fig results-fig-bronze" data-reveal>
+              <dt aria-label="3rd">
+                <span class="fig-icon fig-icon-bronze" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3h3l1.5 5 1.5-5h3L14 10h-4z"/><circle cx="12" cy="15.5" r="5.5"/><path d="M12 13v5"/></svg>
+                </span>
+                <span class="fig-val" aria-hidden="true"><span data-count="3">3</span>rd</span>
+              </dt>
+              <dd>Bronze overall in Asia-Pacific, Future Engineers — fastest open-track run</dd>
             </div>
-            <div>
-              <dt>1st</dt>
+            <div class="results-fig results-fig-gold" data-reveal>
+              <dt aria-label="1st">
+                <span class="fig-icon fig-icon-first" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M6 6H4a2 2 0 0 0 0 4h2"/><path d="M18 6h2a2 2 0 0 1 0 4h-2"/><path d="M12 15v4"/><path d="M8 21h8"/><path d="M9.5 19h5"/></svg>
+                </span>
+                <span class="fig-val" aria-hidden="true"><span data-count="1">1</span>st</span>
+              </dt>
               <dd>Bangladesh national round, autonomous vehicle</dd>
             </div>
           </dl>
@@ -356,37 +381,105 @@
         </div>
       </div>
 
+      <ul class="results-fact-strip" aria-label="Competition facts" data-reveal-group>
+        <li class="fact-chip" data-reveal>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5"/><path d="M15.5 14c2.8 0 5.5 1.8 5.5 5"/></svg>
+          <span aria-label="149 teams"><span data-count="149" aria-hidden="true">149</span><span aria-hidden="true"> teams</span></span>
+        </li>
+        <li class="fact-chip" data-reveal>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+          <span aria-label="25 countries"><span data-count="25" aria-hidden="true">25</span><span aria-hidden="true"> countries</span></span>
+        </li>
+        <li class="fact-chip" data-reveal>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+          <span>Hyderabad 2026</span>
+        </li>
+        <li class="fact-chip" data-reveal>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6"/><path d="M5.6 15.6l4.6-2.6"/><path d="M18.4 15.6l-4.6-2.6"/></svg>
+          <span>Drove itself</span>
+        </li>
+      </ul>
+
       <div class="results-press" aria-label="Press coverage">
-        <div class="press-head">
-          <h3>Press coverage</h3>
-          <p class="press-more">Also covered by Bigganchinta, Kishor Alo and RTV.</p>
+        <div class="press-head" data-reveal>
+          <h3>
+            <svg class="press-head-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 8h3v9a2 2 0 0 1-2 2h-1"/><path d="M8 9h5"/><path d="M8 13h5"/><path d="M8 16h3"/></svg>
+            Press coverage
+          </h3>
+          <div class="press-more">
+            <span class="press-more-label">Also covered by</span>
+            <ul class="press-chips" aria-label="Additional press outlets">
+              <li>Bigganchinta</li>
+              <li>Kishor Alo</li>
+              <li>RTV</li>
+            </ul>
+          </div>
         </div>
-        <ul class="press-list">
-          <li>
-            <p class="press-outlet">The Daily Star</p>
-            <a class="press-link" href="https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001" target="_blank" rel="noopener noreferrer">Bangladeshi team wins bronze at WRO Asia-Pacific Open Championship 2026</a>
-            <p class="press-note">30 September 2026 — Onboard AI vision, highest score in the Open round, and squeezing weeks of testing into days.</p>
+        <ul class="press-list" data-reveal-group>
+          <li class="press-card" data-reveal>
+            <div class="press-card-top">
+              <span class="press-outlet press-outlet-tds">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 8h3v9a2 2 0 0 1-2 2h-1"/><path d="M8 9h5"/><path d="M8 13h5"/></svg>
+                The Daily Star
+              </span>
+              <span class="press-lang">EN</span>
+            </div>
+            <span class="press-date">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/></svg>
+              30 September 2026
+            </span>
+            <a class="press-link" href="https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001" target="_blank" rel="noopener noreferrer">
+              <span>Bangladeshi team wins bronze at WRO Asia-Pacific Open Championship 2026</span>
+              <svg class="press-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+            </a>
+            <p class="press-note">Onboard AI vision, highest score in the Open round, and squeezing weeks of testing into days.</p>
           </li>
-          <li>
-            <p class="press-outlet">Prothom Alo</p>
-            <a class="press-link" href="https://www.prothomalo.com/lifestyle/n6i0r2gge9" target="_blank" rel="noopener noreferrer" lang="bn">চালক ছাড়াই ছুটে ব্রোঞ্জ জিতেছে বাংলাদেশের গাড়ি</a>
-            <p class="press-note">4 October 2026 — Sunday feature on Bangladesh’s driverless car: camera, LiDAR, Raspberry Pi 5 and STM32 built from scratch.</p>
+          <li class="press-card" data-reveal>
+            <div class="press-card-top">
+              <span class="press-outlet press-outlet-pa">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 8h3v9a2 2 0 0 1-2 2h-1"/><path d="M8 9h5"/><path d="M8 13h5"/></svg>
+                Prothom Alo
+              </span>
+              <span class="press-lang" lang="bn">বাংলা</span>
+            </div>
+            <span class="press-date">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/></svg>
+              4 October 2026
+            </span>
+            <a class="press-link" href="https://www.prothomalo.com/lifestyle/n6i0r2gge9" target="_blank" rel="noopener noreferrer" lang="bn">
+              <span>চালক ছাড়াই ছুটে ব্রোঞ্জ জিতেছে বাংলাদেশের গাড়ি</span>
+              <svg class="press-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+            </a>
+            <p class="press-note">Sunday feature on Bangladesh’s driverless car: camera, LiDAR, Raspberry Pi 5 and STM32 built from scratch.</p>
           </li>
-          <li>
-            <p class="press-outlet">The Business Standard</p>
-            <a class="press-link" href="https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211" target="_blank" rel="noopener noreferrer">Bangladesh’s Team Blueprint wins bronze at WRO Asia-Pacific championship</a>
-            <p class="press-note">28 September 2026 — “Securing third place is a recognition of their outstanding performance.” International Judge Redwan Ferdous.</p>
+          <li class="press-card" data-reveal>
+            <div class="press-card-top">
+              <span class="press-outlet press-outlet-tbs">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 8h3v9a2 2 0 0 1-2 2h-1"/><path d="M8 9h5"/><path d="M8 13h5"/></svg>
+                The Business Standard
+              </span>
+              <span class="press-lang">EN</span>
+            </div>
+            <span class="press-date">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/></svg>
+              28 September 2026
+            </span>
+            <a class="press-link" href="https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211" target="_blank" rel="noopener noreferrer">
+              <span>Bangladesh’s Team Blueprint wins bronze at WRO Asia-Pacific championship</span>
+              <svg class="press-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+            </a>
+            <p class="press-note">“Securing third place is a recognition of their outstanding performance.” International Judge Redwan Ferdous.</p>
           </li>
         </ul>
       </div>
 
       <div class="team-pair-wrap">
-        <div class="team-pair">
-          <figure>
+        <div class="team-pair" data-reveal-group>
+          <figure data-reveal>
             <img src="img/crew/shanto-cutting.webp" alt="Shanto cutting a board with a jigsaw" width="945" height="945" loading="lazy" decoding="async">
             <figcaption>Shanto. Cuts it.</figcaption>
           </figure>
-          <figure>
+          <figure data-reveal>
             <img src="img/crew/sholok-coding.webp" alt="Sholok working on a laptop, with robot parts on the sofa beside him" width="945" height="945" loading="lazy" decoding="async">
             <figcaption>Sholok. Codes it.</figcaption>
           </figure>
@@ -641,7 +734,7 @@
           <p class="fire-extra">Free. We'll use it on Meghnad too.</p>
           <p class="fire-extra">Leaderboards by vehicle class, if you want them.</p>
           <div class="fire-actions">
-            <a class="btn-app" href="https://josef-ami.github.io/mach-daemon-web/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80" target="_blank" rel="noopener noreferrer"><img class="android-icon" src="img/android.svg" alt="" width="20" height="20" aria-hidden="true">Get the App</a>
+            <a class="btn-app" href="https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80" target="_blank" rel="noopener noreferrer"><img class="android-icon" src="img/android.svg" alt="" width="20" height="20" aria-hidden="true">Get the App</a>
             <a class="link-quiet" href="/mach-daemon">About Mach Daemon</a>
             <p class="fire-android">An early version is out now, for Android.</p>
           </div>
@@ -683,7 +776,7 @@
         <h2>The car can't move yet. You can.</h2>
         <p class="fly-lead">Join our club in Mach Daemon and choose to share your distance. Every kilometre lights the way to Japan.</p>
         <p class="fly-count" id="count">0 of 4,620 km</p>
-        <p class="fly-join" id="join"><a class="btn-app mail" href="https://josef-ami.github.io/mach-daemon-web/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80" target="_blank" rel="noopener noreferrer"><img class="android-icon" src="img/android.svg" alt="" width="20" height="20" aria-hidden="true">Join the Club</a></p>
+        <p class="fly-join" id="join"><a class="btn-app mail" href="https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80" target="_blank" rel="noopener noreferrer"><img class="android-icon" src="img/android.svg" alt="" width="20" height="20" aria-hidden="true">Join the Club</a></p>
         <p class="small" id="join-note">Android only for now.</p>
         <p class="fly-privacy">Distance only. Speed doesn't count. Your rides stay private. Only the club's total is shown.</p>
       </div>
@@ -700,15 +793,15 @@
   <!-- 5. Log -->
   <section class="log-sec" id="log" aria-label="Build log">
     <div class="log-inner">
-      <h2>Log</h2>
-      <div data-log="3"><!-- AUTO:LOG-HOME:START -->
+      <h2 data-reveal>Log</h2>
+      <div data-log="3" data-reveal><!-- AUTO:LOG-HOME:START -->
 <article class="entry">
-  <a class="entry-date" href="/log#2026-12-27"><time datetime="2026-12-27">27 December 2026</time></a>
+  <a class="entry-date" href="/log#2026-12-27"><svg class="entry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/></svg><time datetime="2026-12-27">27 December 2026</time></a>
   <p class="entry-words">Nothing built yet. First cut next.</p>
 </article>
 <!-- AUTO:LOG-HOME:END --></div>
       <p class="log-more"><a class="link-quiet" href="/log">All Build Log Entries</a></p>
-      <div class="follow-build">
+      <div class="follow-build" data-reveal>
         <p class="follow-label">Follow the Build</p>
         <a class="social-btn" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
         <a class="social-btn" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg>Facebook</a>
@@ -719,29 +812,41 @@
   <!-- 6. Why Us -->
   <section class="why" id="why" aria-label="Why Us">
     <div class="why-inner">
-      <h2>Why Us</h2>
-      <div class="why-grid">
-        <div class="why-block">
+      <h2 data-reveal>Why Us</h2>
+      <div class="why-grid" data-reveal-group>
+        <div class="why-block" data-reveal>
+          <span class="why-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-2.4 2-3.2z"/></svg>
+          </span>
           <h3>We've done this at a smaller scale.</h3>
           <p>We designed, built and programmed a self-driving car. It took bronze in Asia-Pacific.</p>
-          <a href="#builds">See What We've Built</a>
+          <a href="#builds"><span>See What We've Built</span><svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="why-block">
+        <div class="why-block" data-reveal>
+          <span class="why-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/><path d="M9.5 11l1.5-2 2 4 1.5-2"/></svg>
+          </span>
           <h3>You back a car and an app.</h3>
           <p>The car races at events. Mach Daemon is for riders and drivers all year.</p>
-          <a href="/mach-daemon">About Mach Daemon</a>
+          <a href="/mach-daemon"><span>About Mach Daemon</span><svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="why-block">
+        <div class="why-block" data-reveal>
+          <span class="why-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M15 14.2c2.8.2 5 2 5 4.8"/></svg>
+          </span>
           <h3>You won't be a small logo in a crowd.</h3>
           <p>Two people. 12 places. You deal with the people who build the car.</p>
         </div>
-        <div class="why-block">
+        <div class="why-block" data-reveal>
+          <span class="why-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </span>
           <h3>You see where it goes.</h3>
           <p>Every step is in the public log. Sponsors get a spending report every month.</p>
         </div>
       </div>
 
-      <div class="why-manifesto">
+      <div class="why-manifesto" data-reveal>
         <p class="why-q">Why our own team?</p>
         <p class="why-a"><span>Committees make minutes.</span><span>We make race cars.</span></p>
         <a class="btn-back why-back" href="/back">Back the Car</a>
@@ -759,7 +864,7 @@
       <canvas class="sponsor-canvas" role="img" aria-label="Preview of your company name on the race car side panel. Preview. Not a sponsor."></canvas>
       <p class="media-caption">Concept picture</p>
     </div>
-    <div class="sponsor-copy">
+    <div class="sponsor-copy" data-reveal>
       <h2>Your name on the car.</h2>
       <p class="sponsor-places">12 places open.</p>
       <label class="sr-only" for="sponsor-name-home">Your company or name</label>
@@ -805,5 +910,6 @@
 
 <script src="js/site.js" defer></script>
 <script src="js/wings.js" defer></script>
+<script src="js/motion.js" defer></script>
 </body>
 </html>

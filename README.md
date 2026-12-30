@@ -15,7 +15,7 @@ Upload the photo to the `photos` folder first (**Add file > Upload files**). Mak
 
 When the car drives, add its Mach Daemon run on a line of its own. It shows as "See the Run":
 
-    run: https://josef-ami.github.io/mach-daemon-web/#/run/THE-RUN-ID
+    run: https://machd.pages.dev/#/run/THE-RUN-ID
 
 **Mark a part built:** open `data/parts.json`, find the part, change `"designed"` to `"built"` and rewrite its line.
 The part turns gold, lights up in First light, and the percentage and sky move up by themselves. Keep every quote mark and comma.

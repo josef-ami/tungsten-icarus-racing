@@ -23,10 +23,14 @@
 
   const isPhone = () => window.matchMedia('(max-width: 760px), (max-aspect-ratio: 4/5)').matches;
   const coarseMql = window.matchMedia('(pointer: coarse)');
+  let dragMode = coarseMql.matches;
   let glideTau = coarseMql.matches ? 0.022 : 0.050;
-  try {
-    coarseMql.addEventListener('change', e => { glideTau = e.matches ? 0.022 : 0.050; });
-  } catch {}
+  const partItems = [...section.querySelectorAll('.film-part')];
+  const chipBtns = [...section.querySelectorAll('.film-chip')];
+  const chipsRow = section.querySelector('.film-chips');
+  const hintEl = section.querySelector('.film-hint');
+  const heroHeading = section.querySelector('.film-start');
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   const saveData = Boolean(conn && (conn.saveData || ['slow-2g', '2g'].includes(conn.effectiveType)));
@@ -34,9 +38,6 @@
 
   const params = new URLSearchParams(window.location.search);
   const forcedFilm = params.get('film'); // 'a' | 'b' | null
-
-  const partItems = [...section.querySelectorAll('.film-part')];
-  const heroHeading = section.querySelector('.film-start');
 
   // Ranges match baked part-highlight transitions in car.mp4:
   //   0.000..0.085 : "The real design." (normal full-car light, no highlight)
@@ -92,6 +93,16 @@
     state.activeClip = activeIdx;
     if (heroHeading) heroHeading.classList.toggle('is-on', showStart);
     partItems.forEach((el, idx) => el.classList.toggle('is-on', idx === activeIdx));
+    chipBtns.forEach((btn, idx) => {
+      const on = idx === activeIdx;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (dragMode && chipsRow && activeIdx >= 0 && chipBtns[activeIdx]) {
+      const btn = chipBtns[activeIdx];
+      const left = btn.offsetLeft - (chipsRow.clientWidth - btn.offsetWidth) / 2;
+      chipsRow.scrollTo({ left: Math.max(0, left), behavior: reducedMotion ? 'instant' : 'smooth' });
+    }
   };
 
   const setFallbackStill = (kind, idx) => {
@@ -820,21 +831,195 @@
     }
   };
 
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const partMid = idx => {
+    const [lo, hi] = PART_RANGES[idx] || [0, 0];
+    return clamp01((lo + Math.min(1, hi)) * 0.5);
+  };
+
+  let hintDismissed = false;
+  let peekStarted = false;
+  let peekActive = false;
+  let peekStartMs = 0;
+  let isDragging = false;
+  let manualOverride = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let dragStartP = 0;
+  let dragLocked = false;
+  let dragPointerId = null;
+  let lastDragX = 0;
+  let lastDragT = 0;
+  let dragVel = 0;
+
+  const dismissHint = () => {
+    if (hintDismissed) return;
+    hintDismissed = true;
+    hintEl?.classList.add('is-hidden');
+  };
+
+  const cancelPeek = () => {
+    peekActive = false;
+  };
+
+  const applyDragMode = () => {
+    section.classList.toggle('film--drag', dragMode);
+    if (dragMode) {
+      state.dragMode = true;
+    } else {
+      state.dragMode = false;
+      sticky?.classList.remove('is-dragging');
+      isDragging = false;
+      dragLocked = false;
+      dragPointerId = null;
+    }
+    measure();
+    window.__SCROLL_HUB__?.wake();
+  };
+
+  const selectPart = idx => {
+    const clampedIdx = Math.max(0, Math.min(PART_RANGES.length - 1, idx));
+    const mid = partMid(clampedIdx);
+    cancelPeek();
+    dismissHint();
+    if (dragMode) {
+      manualOverride = true;
+      targetP = mid;
+      lastTickMs = 0;
+      window.__SCROLL_HUB__?.wake();
+    } else {
+      measure();
+      const destY = secTop + mid * secScrollable;
+      window.scrollTo({ top: destY, behavior: reducedMotion ? 'instant' : 'smooth' });
+    }
+  };
+
+  chipBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => selectPart(idx));
+  });
+
+  if (sticky) {
+    sticky.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const cur = partIndexFor(dragMode ? targetP : currentP);
+        const next = e.key === 'ArrowRight'
+          ? (cur < 0 ? 0 : Math.min(PART_RANGES.length - 1, cur + 1))
+          : (cur <= 0 ? 0 : cur - 1);
+        selectPart(next);
+      }
+    });
+
+    sticky.addEventListener('pointerdown', e => {
+      if (!dragMode) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target?.closest?.('.film-chips')) return;
+      dragPointerId = e.pointerId;
+      dragStartX = lastDragX = e.clientX;
+      dragStartY = e.clientY;
+      dragStartP = targetP;
+      lastDragT = performance.now();
+      dragVel = 0;
+      dragLocked = false;
+      isDragging = false;
+    });
+
+    sticky.addEventListener('pointermove', e => {
+      if (!dragMode || e.pointerId !== dragPointerId) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      if (!dragLocked) {
+        if (Math.hypot(dx, dy) < 6) return;
+        if (Math.abs(dx) <= Math.abs(dy) * 1.15) {
+          // Vertical scroll gesture: release tracking immediately so page scrolls smoothly
+          dragPointerId = null;
+          return;
+        }
+        dragLocked = true;
+        isDragging = true;
+        manualOverride = true;
+        cancelPeek();
+        dismissHint();
+        sticky.classList.add('is-dragging');
+        try { sticky.setPointerCapture(e.pointerId); } catch {}
+      }
+      const w = Math.max(180, sticky.clientWidth || window.innerWidth);
+      const nextP = clamp01(dragStartP - dx / (w * 1.5));
+      const now = performance.now();
+      const dt = Math.max(0.008, (now - lastDragT) / 1000);
+      const stepDx = e.clientX - lastDragX;
+      const instVel = (-stepDx / (w * 1.5)) / dt;
+      dragVel = dragVel * 0.6 + instVel * 0.4;
+      lastDragX = e.clientX;
+      lastDragT = now;
+      targetP = nextP;
+      currentP = nextP;
+      syncFrame();
+    });
+
+    const endDrag = e => {
+      if (e.pointerId !== dragPointerId) return;
+      if (dragLocked) {
+        const fling = Math.max(-0.28, Math.min(0.28, dragVel * 0.25));
+        if (Math.abs(fling) > 0.004) {
+          targetP = clamp01(targetP + fling);
+        }
+        sticky.classList.remove('is-dragging');
+        try { sticky.releasePointerCapture(e.pointerId); } catch {}
+        lastTickMs = 0;
+        window.__SCROLL_HUB__?.wake();
+      }
+      dragPointerId = null;
+      dragLocked = false;
+      isDragging = false;
+    };
+    sticky.addEventListener('pointerup', endDrag);
+    sticky.addEventListener('pointercancel', endDrag);
+  }
+
+  try {
+    coarseMql.addEventListener('change', e => {
+      glideTau = e.matches ? 0.022 : 0.050;
+      dragMode = e.matches;
+      applyDragMode();
+    });
+  } catch {}
+
   const onFrame = (now, scrollY) => {
-    targetP = getProgress(scrollY);
-    if (stillsOnly || !onScreen) {
-      currentP = targetP;
-      updateCaptions(currentP, partIndexFor(currentP));
-      if (stillsOnly) setFallbackStill(state.kind, partIndexFor(currentP));
-      state.progress = currentP;
-      state.targetFrame = Math.round(targetP * (state.totalFrames - 1));
-      return false;
+    if (!dragMode) {
+      targetP = getProgress(scrollY);
+      if (stillsOnly || !onScreen) {
+        currentP = targetP;
+        updateCaptions(currentP, partIndexFor(currentP));
+        if (stillsOnly) setFallbackStill(state.kind, partIndexFor(currentP));
+        state.progress = currentP;
+        state.targetFrame = Math.round(targetP * (state.totalFrames - 1));
+        return false;
+      }
+    } else {
+      if (stillsOnly && !manualOverride && !isDragging) {
+        updateCaptions(currentP, partIndexFor(currentP));
+        setFallbackStill(state.kind, partIndexFor(currentP));
+        state.progress = currentP;
+        state.targetFrame = Math.round(targetP * (state.totalFrames - 1));
+        return false;
+      }
+      if (peekActive) {
+        const pe = (now - peekStartMs) / 1200;
+        if (pe >= 1) {
+          peekActive = false;
+          targetP = 0;
+        } else {
+          targetP = 0.06 * Math.sin(pe * Math.PI);
+        }
+      }
     }
 
     const dt = lastTickMs ? Math.min(0.08, Math.max(0.004, (now - lastTickMs) / 1000)) : 0.016;
     lastTickMs = now;
     // Touch drag is natively smooth (settle ~0.10s); desktop mouse wheel gets smooth ~0.23s glide
-    const k = 1 - Math.exp(-dt / glideTau);
+    const tau = dragMode && !isDragging ? 0.065 : glideTau;
+    const k = 1 - Math.exp(-dt / tau);
     const diff = targetP - currentP;
     const settled = Math.abs(diff) < 0.0008;
     currentP = settled ? targetP : currentP + diff * k;
@@ -842,13 +1027,13 @@
     syncFrame();
     if (blitDirty && activeMethod === 'a') blitBestAvailable();
 
-    // Keep ticking while gliding OR while waiting for a newly decoded frame/bitmap to blit
+    // Keep ticking while gliding, peeking, dragging, OR waiting for a newly decoded frame/bitmap to blit
     const waitingForFrame =
       activeMethod === 'a' &&
       mp4 &&
       lastDrawnIdx !== wantIdx &&
       (inFlightGops.size > 0 || pendingBitmaps.size > 0 || blitDirty);
-    if (settled && !waitingForFrame) {
+    if (settled && !peekActive && !isDragging && !waitingForFrame) {
       lastTickMs = 0;
       return false;
     }
@@ -859,7 +1044,9 @@
     if (state.started) return;
     state.started = true;
     measure();
-    currentP = targetP = getProgress(window.scrollY);
+    if (!dragMode) {
+      currentP = targetP = getProgress(window.scrollY);
+    }
     if (stillsOnly) {
       setFallbackStill(state.kind, partIndexFor(currentP));
       updateCaptions(currentP, partIndexFor(currentP));
@@ -878,6 +1065,11 @@
         clearTimeout(trimTimer);
         trimTimer = 0;
         activate();
+        if (dragMode && !peekStarted && !reducedMotion && !hintDismissed && !manualOverride && currentP < 0.01) {
+          peekStarted = true;
+          peekActive = true;
+          peekStartMs = performance.now();
+        }
         lastTickMs = 0;
         window.__SCROLL_HUB__?.wake();
       } else if (activeMethod === 'a' && frameCache.size > 4) {
@@ -915,7 +1107,7 @@
     }
   });
 
-  measure();
+  applyDragMode();
   if (window.__SCROLL_HUB__) {
     window.__SCROLL_HUB__.register({
       name: 'film',
@@ -934,10 +1126,11 @@
 
   // Deterministic seek API for tests & verification recordings
   window.__FILM_SET_PROGRESS__ = p => {
+    cancelPeek();
     targetP = Math.max(0, Math.min(1, Number(p) || 0));
     currentP = targetP;
     syncFrame();
   };
 
-  updateCaptions(getProgress(window.scrollY), partIndexFor(getProgress(window.scrollY)));
+  updateCaptions(dragMode ? currentP : getProgress(window.scrollY), partIndexFor(dragMode ? currentP : getProgress(window.scrollY)));
 })();

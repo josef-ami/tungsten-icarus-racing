@@ -201,7 +201,7 @@
     labelsCtx.beginPath(); labelsCtx.arc(tx, ty, 2.8 * dpr, 0, Math.PI * 2); labelsCtx.fill();
 
     const fs = Math.round(Math.max(12, Math.min(17, cw * 0.012)));
-    labelsCtx.font = `500 ${fs}px "JetBrains Mono", ui-monospace, monospace`;
+    labelsCtx.font = `600 ${fs}px "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif`;
     labelsCtx.lineWidth = Math.max(3, fs * 0.28);
     labelsCtx.strokeStyle = 'rgba(5, 7, 12, 0.92)';
     labelsCtx.fillStyle = '#E8EAED';

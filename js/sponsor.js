@@ -103,16 +103,16 @@
     ctx.drawImage(photo, 0, 0, W, H);
 
     const displayText = cleanName(nameText);
-    const labelText = displayText || 'YOUR NAME';
+    const labelText = (displayText || 'YOUR NAME').toUpperCase();
 
     octx.clearRect(0, 0, ow, oh);
-    let fontSize = 112;
-    octx.font = `700 ${fontSize}px "Chakra Petch", system-ui, sans-serif`;
+    let fontSize = 132;
+    octx.font = `800 ${fontSize}px "Big Shoulders Display", "IBM Plex Sans Condensed", system-ui, sans-serif`;
     const maxW = ow * 0.84;
     const measured = octx.measureText(labelText).width;
     if (measured > maxW) {
-      fontSize = Math.max(46, Math.floor(fontSize * (maxW / measured)));
-      octx.font = `700 ${fontSize}px "Chakra Petch", system-ui, sans-serif`;
+      fontSize = Math.max(54, Math.floor(fontSize * (maxW / measured)));
+      octx.font = `800 ${fontSize}px "Big Shoulders Display", "IBM Plex Sans Condensed", system-ui, sans-serif`;
     }
 
     octx.textAlign = 'center';
@@ -121,9 +121,9 @@
     octx.fillText(labelText, ow * 0.5, oh * 0.46);
 
     // ALWAYS draw "Preview. Not a sponsor." tightly anchored directly next to the name
-    octx.font = '500 26px "JetBrains Mono", ui-monospace, monospace';
+    octx.font = '600 26px "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif';
     octx.fillStyle = 'rgba(240, 238, 232, 0.88)';
-    octx.fillText('Preview. Not a sponsor.', ow * 0.5, oh * 0.46 + fontSize * 0.72 + 12);
+    octx.fillText('PREVIEW. NOT A SPONSOR.', ow * 0.5, oh * 0.46 + fontSize * 0.62 + 12);
 
     // 36x5 perspective strip warp modulated by garage light beam (4x faster than 72x10, visually identical)
     const STRIPS = 36;
@@ -222,8 +222,8 @@
         const run = () => {
           if (document.fonts?.load) {
             Promise.all([
-              document.fonts.load('700 64px "Chakra Petch"'),
-              document.fonts.load('500 26px "JetBrains Mono"'),
+              document.fonts.load('800 64px "Big Shoulders Display"'),
+              document.fonts.load('600 26px "IBM Plex Sans Condensed"'),
             ]).catch(() => {}).finally(syncImmediate);
           } else {
             syncImmediate();

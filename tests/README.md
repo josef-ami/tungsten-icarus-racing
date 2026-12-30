@@ -13,5 +13,6 @@ Then run:
     node tests/seo-geo.mjs /tmp/tir-shots 9405
     node tests/why-us.mjs /tmp/tir-shots 9406
     node tests/crew-icon-speed.mjs /tmp/tir-shots 9407
+    node tests/film-drag.mjs /tmp/tir-shots 9408
 
 `tests/club.mjs` is kept unchanged from `main` to guarantee `distance()` and the club counter stay intact.

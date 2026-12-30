@@ -15,7 +15,7 @@ mode='slow';await go('?slow',9000);ok('timeout',(await count())==='123 of 4,620 
 await js(`localStorage.removeItem('club-km-${id}')`);mode='zero';await go('?zero',600);ok('zero shows 0 of 4,620 km',(await count())==='0 of 4,620 km');
 await js(`localStorage.removeItem('club-km-${id}')`);mode='ok';await go('?ok',600);ok('ok',(await count())==='1,234 of 4,620 km');
 ok('apikey only',hdr.includes('apikey')&&!hdr.includes('authorization'));
-ok('join link',await js(`document.querySelector('#join a').href==='https://josef-ami.github.io/mach-daemon-web/#/club/${id}'&&document.querySelector('#fly').textContent.includes('Android only for now.')`));
+ok('join link',await js(`document.querySelector('#join a').href==='https://machd.pages.dev/#/club/${id}'&&document.querySelector('#fly').textContent.includes('Android only for now.')`));
 // Smaller number after a larger one moves text and map back calmly
 await js(`document.querySelector('#fly').scrollIntoView({behavior:'instant'})`);await sleep(500);
 await js(`window.__CLUB_SHOW__(456)`);await sleep(150);
