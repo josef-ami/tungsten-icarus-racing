@@ -176,7 +176,7 @@
         backLink.href = name ? `/back?name=${encodeURIComponent(name)}` : '/back';
       }
       mailLinks.forEach(a => {
-        const base = 'mailto:syedsubehsadiksholok@gmail.com?subject=';
+        const base = 'mailto:team@tungstenicarus.com?subject=';
         const subj = name ? `Meghnad deck - ${name}` : 'Meghnad deck';
         a.href = base + encodeURIComponent(subj);
       });

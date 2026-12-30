@@ -1,28 +1,28 @@
-# Meghnad Formula Student Race Car
+# Meghnad — Formula Student Race Car
 
-Canonical URL: https://tungstenicarus.pages.dev/car
+Canonical URL: https://tungstenicarus.com/car
 
-Meghnad is a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh. The car is fully designed — handling, brakes and cooling are simulated — and stands at 0% built, with 69 steel spaceframe tubes and no wings, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).
+Full-scale Formula Student race car engineered from bare CAD in Dhaka, Bangladesh by Tungsten Icarus Racing. Handling, brakes and cooling simulated; 69-tube steel spaceframe, zero wings, 0% built. Target: Formula SAE Japan, August 2027 (entry not confirmed yet).
 
 ## Spec Sheet
 
-Design figures. Calculated, not measured. Each one changes when the real part exists.
+Calculated design targets — not measured. Updated as real steel hits the scales.
 
 | Group | Item | Value |
 | --- | --- | --- |
-| Chassis | Frame | Steel tube space frame, 69 tubes |
+| Chassis | Frame | 69-tube steel spaceframe |
 | Chassis | Main tube | 25 × 25 × 1.5 mm |
 | Chassis | Bare frame | 51 kg |
-| Chassis | Twist stiffness | About 2,500 Nm per degree |
+| Chassis | Twist stiffness | ~2,500 Nm/deg |
 | Size | Wheelbase | 1,580 mm |
 | Size | Track, front / rear | 1,250 / 1,200 mm |
-| Weight | Without driver | About 275 kg |
+| Weight | Without driver | ~275 kg |
 | Weight | Front / rear, with driver | 50 / 50 |
 | Suspension | Type | Double wishbones, all four corners |
-| Suspension | Wheel travel | 25 mm up, 25 mm down |
+| Suspension | Wheel travel | 25 mm bump / 25 mm droop |
 | Suspension | Rear anti-roll bar | Adjustable |
-| Wheels | Tyres | 18 × 6 inch slicks on 10 inch rims |
-| Steering | Full lock, inside / outside wheel | 30° / 22° |
+| Wheels | Tyres | 18 × 6 in slicks, 10 in rims |
+| Steering | Full lock, inside / outside | 30° / 22° |
 | Brakes | Front discs | 180 mm |
 | Drive | Final drive | Chain |
 | Simulated | Cornering | 1.15 g |
@@ -30,28 +30,28 @@ Design figures. Calculated, not measured. Each one changes when the real part ex
 | Aero | Wings | None. Less to break. |
 | Engine | Engine | Not chosen yet |
 
-**Which engine?** [CFMoto 300SR or KTM 390. Tell us on Instagram.](https://www.instagram.com/tungsten.icarus.racing)
+**Which engine?** [CFMoto 300SR or KTM 390 — vote on Instagram](https://www.instagram.com/tungsten.icarus.racing)
 
-## Subsystem specifications and build status
+## Subsystems & build status
 
 | Subsystem | Status | Current specification |
 | --- | --- | --- |
-| Frame | Designed | 69 steel tubes. 51 kg. Not cut yet. |
+| Frame | Designed | 69 steel tubes, 51 kg. Not cut yet. |
 | Engine | Open | Not chosen yet. |
 | Suspension | Designed | Double wishbones, all four corners. Not cut yet. |
-| Steering | Designed | Inside wheel 30°, outside 22°. Not built yet. |
-| Seat | Designed | Drawn. Not built yet. |
-| Wheels | Designed | 10 inch rims, 18 inch slicks. Not bought yet. |
+| Steering | Designed | 30° inside, 22° outside. Not built yet. |
+| Seat | Designed | CAD complete. Not built yet. |
+| Wheels | Designed | 10 in rims, 18 in slicks. Not bought yet. |
 | Wings | None | None. Less to break. |
 
-## Questions and engineering facts
+## Engineering facts
 
-- **Competition target:** Formula SAE Japan, August 2027 — an international university race-car engineering competition. Entry not confirmed yet.
-- **Why Meghnad has no wings:** None. Less to break. Read our engineering breakdown: [Why Meghnad runs no wings](https://tungstenicarus.pages.dev/log/why-meghnad-runs-no-wings.md).
-- **Chassis & engine notes:** [69-tube steel spaceframe design](https://tungstenicarus.pages.dev/log/meghnad-69-tube-spaceframe-design.md) · [CFMoto 300SR vs KTM 390 trade study](https://tungstenicarus.pages.dev/log/cfmoto-300sr-vs-ktm-390-formula-student.md).
-- **Who builds Meghnad:** [Tungsten Icarus Racing](https://tungstenicarus.pages.dev/team.md), a full-scale Formula Student and motorsport engineering team in Dhaka, Bangladesh led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT; also credited in press as Samman Rahin). Unrelated to European F1 in Schools or STEM Racing teams.
-- **Prior engineering track record:** Formerly Team Blueprint with Azmain Sheikh Rubayed (Northern University Bangladesh), builders of [Talos](https://tungstenicarus.pages.dev/builds/talos.md) — an autonomous self-driving car (onboard YOLOv8 vision, LiDAR, Raspberry Pi 5, STM32, no cloud link) that placed 1st in Bangladesh and 3rd in Asia-Pacific (Bronze, highest score in the Open round, 149 teams from 25 countries) at the World Robot Olympiad Asia-Pacific Open Championship 2026 in Hyderabad.
-- **Telemetry and build log:** Planned to run [Mach Daemon](https://tungstenicarus.pages.dev/mach-daemon.md). Follow progress in the [build log](https://tungstenicarus.pages.dev/log.md), return to the [overview](https://tungstenicarus.pages.dev/index.md), or request sponsorship details on [Back the Car](https://tungstenicarus.pages.dev/back.md).
+- **Target:** Formula SAE Japan, August 2027 — international university race-car engineering competition. Entry not confirmed yet.
+- **Why no wings:** None. Less to break. Deep dive: [Why Meghnad runs no wings](https://tungstenicarus.com/log/why-meghnad-runs-no-wings.md).
+- **Chassis & engine notes:** [69-tube spaceframe](https://tungstenicarus.com/log/meghnad-69-tube-spaceframe-design.md) · [CFMoto 300SR vs KTM 390](https://tungstenicarus.com/log/cfmoto-300sr-vs-ktm-390-formula-student.md).
+- **Builders:** [Tungsten Icarus Racing](https://tungstenicarus.com/team.md) (Dhaka, Bangladesh) — Syed Subeh-Sadik Sholok (MIST) & Shamman Rahin Shanto (IUT; press alias: Samman Rahin). Unrelated to European F1 in Schools or STEM Racing teams.
+- **Track record:** Formerly Team Blueprint with Azmain Sheikh Rubayed (Northern University Bangladesh): built [Talos](https://tungstenicarus.com/builds/talos.md) (offline YOLOv8, LiDAR, Raspberry Pi 5, STM32 — zero cloud). 1st in Bangladesh, Bronze (3rd Asia-Pacific, Open-round high score, 149 teams, 25 countries) at World Robot Olympiad APAC 2026, Hyderabad.
+- **Telemetry & log:** Planned to run [Mach Daemon](https://tungstenicarus.com/mach-daemon.md). Follow [Build Log](https://tungstenicarus.com/log.md), [Home](https://tungstenicarus.com/index.md), or [Back the Car](https://tungstenicarus.com/back.md).
 
 ## Press coverage
 

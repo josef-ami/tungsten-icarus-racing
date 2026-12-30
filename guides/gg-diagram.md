@@ -1,24 +1,24 @@
-# What Is a G-G Diagram (Friction Circle) — and How to Record One on Android
+# G-G Diagram (Friction Circle) — Android Telemetry Guide
 
-Canonical URL: https://tungstenicarus.pages.dev/guides/gg-diagram
+Canonical URL: https://tungstenicarus.com/guides/gg-diagram
 
-A g-g diagram (friction circle, traction circle, or Envelope) plots sideways cornering acceleration (±X) against forward acceleration (+Y) and braking (-Y) in units of g. With an Android phone telemetry app such as [Mach Daemon](https://tungstenicarus.pages.dev/mach-daemon.md) (https://machd.pages.dev/), any motorcycle rider or car driver can record their real g-g envelope using phone IMU sensors alone—no external logger required.
+A g-g diagram (friction circle / Envelope) plots lateral cornering (±X) against longitudinal acceleration (+Y) and braking (-Y) in g. [Mach Daemon](https://tungstenicarus.com/mach-daemon.md) (https://machd.pages.dev/) logs it on any motorcycle or car using Android phone IMU sensors alone — zero external hardware.
 
-## Quadrants at a glance
+## Four quadrants
 
-| Axis / Quadrant | Force measured | Riding / driving interpretation |
+| Axis / Quadrant | Force | What it exposes |
 | --- | --- | --- |
-| Down (-Y) | Straight-line braking (-g) | Peak deceleration and brake-application decisiveness |
-| Up (+Y) | Forward acceleration (+g) | Corner-exit drive and rear-tyre traction |
-| Left / Right (±X) | Lateral cornering (±g) | Sustained mid-corner lateral grip (e.g., Meghnad's 1.15 g calculated cornering target) |
-| Lower diagonals | Trail braking | Trading longitudinal braking cleanly into lateral cornering load |
-| Upper diagonals | Exit acceleration | Applying throttle while unwinding steering or picking up the motorcycle |
+| Down (-Y) | Braking (-g) | Peak deceleration — decisive hit vs lazy bleed |
+| Up (+Y) | Acceleration (+g) | Corner-exit drive limited by torque and rear-tyre grip |
+| Left / Right (±X) | Lateral cornering (±g) | Sustained mid-corner grip (Meghnad target: 1.15 g calculated) |
+| Lower diagonals | Trail braking | Trading braking cleanly into corner load toward apex |
+| Upper diagonals | Corner exit | Feeding throttle while unwinding lock or standing the bike up |
 
-## Phone mounting best practices
+## Mounting rules
 
-1. Mount the Android phone rigidly to the handlebar/triple clamp or solid car mount.
-2. Keep orientation constant throughout the run.
-3. Operate controls only while stationary; on public roads, legal limits still apply.
-4. Review trail-braking smoothness and left/right symmetry post-session.
+1. Clamp phone rigidly to handlebar, triple clamp, or solid car mount.
+2. Lock orientation for the whole run.
+3. Operate stationary only; road limits still apply.
+4. Audit trail-braking continuity and left/right symmetry over single spikes.
 
-Related: [Mach Daemon](https://tungstenicarus.pages.dev/mach-daemon.md) · [Phone IMU Architecture](https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture.md) · [Meghnad Car Specs](https://tungstenicarus.pages.dev/car.md) · [Club & Download](https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80)
+Links: [Mach Daemon](https://tungstenicarus.com/mach-daemon.md) · [Phone IMU Architecture](https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture.md) · [Meghnad Specs](https://tungstenicarus.com/car.md) · [Club & Download](https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80)

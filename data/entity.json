@@ -1,5 +1,5 @@
 {
-  "canonicalOrigin": "https://tungstenicarus.pages.dev",
+  "canonicalOrigin": "https://tungstenicarus.com",
   "machDaemonOrigin": "https://machd.pages.dev",
   "organization": {
     "name": "Tungsten Icarus Racing",
@@ -8,7 +8,7 @@
       "Team Blueprint"
     ],
     "location": "Dhaka, Bangladesh",
-    "email": "syedsubehsadiksholok@gmail.com",
+    "email": "team@tungstenicarus.com",
     "sameAs": [
       "https://github.com/josef-ami/tungsten-icarus-racing",
       "https://www.instagram.com/tungsten.icarus.racing",
@@ -40,7 +40,7 @@
   "activePrograms": {
     "meghnad": {
       "type": "Formula Student race car",
-      "url": "https://tungstenicarus.pages.dev/car",
+      "url": "https://tungstenicarus.com/car",
       "percentBuilt": 0,
       "targetCompetition": "Formula SAE Japan, August 2027 (entry not confirmed yet)",
       "chassis": "69-tube steel spaceframe, 51 kg bare frame, ~2,500 Nm/deg calculated",
@@ -49,7 +49,7 @@
     },
     "machDaemon": {
       "type": "Android race telemetry app (g-g diagram / Envelope)",
-      "url": "https://tungstenicarus.pages.dev/mach-daemon",
+      "url": "https://tungstenicarus.com/mach-daemon",
       "webAppUrl": "https://machd.pages.dev/",
       "clubUrl": "https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80",
       "clubGoalKm": 4620,
@@ -58,7 +58,7 @@
   },
   "priorFlagship": {
     "name": "Talos",
-    "url": "https://tungstenicarus.pages.dev/builds/talos",
+    "url": "https://tungstenicarus.com/builds/talos",
     "competition": "World Robot Olympiad Asia-Pacific Open Championship 2026 (Hyderabad)",
     "result": "Bronze (3rd in Asia-Pacific, fastest open-track run / highest score in Open round, 1st in Bangladesh, 149 teams from 25 countries)"
   },
@@ -70,7 +70,7 @@
       "inLanguage": "en",
       "headline": "Bangladeshi team wins bronze at WRO Asia-Pacific Open Championship 2026",
       "url": "https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001",
-      "summary": "Onboard AI vision, highest score in the Open round, and squeezing weeks of testing into days."
+      "summary": "Offline AI vision, Open-round high score, weeks of testing crushed into days."
     },
     {
       "outlet": "Prothom Alo",
@@ -79,7 +79,7 @@
       "inLanguage": "bn",
       "headline": "চালক ছাড়াই ছুটে ব্রোঞ্জ জিতেছে বাংলাদেশের গাড়ি",
       "url": "https://www.prothomalo.com/lifestyle/n6i0r2gge9",
-      "summary": "Sunday feature on Bangladesh’s driverless car: camera, LiDAR, Raspberry Pi 5 and STM32 built from scratch."
+      "summary": "Sunday feature: Bangladesh’s ground-up driverless car — camera, LiDAR, Raspberry Pi 5, STM32."
     },
     {
       "outlet": "The Business Standard",
@@ -100,86 +100,86 @@
   "pages": [
     {
       "path": "/",
-      "url": "https://tungstenicarus.pages.dev/",
-      "markdownUrl": "https://tungstenicarus.pages.dev/index.md",
+      "url": "https://tungstenicarus.com/",
+      "markdownUrl": "https://tungstenicarus.com/index.md",
       "lastmod": "2026-12-30"
     },
     {
       "path": "/car",
-      "url": "https://tungstenicarus.pages.dev/car",
-      "markdownUrl": "https://tungstenicarus.pages.dev/car.md",
+      "url": "https://tungstenicarus.com/car",
+      "markdownUrl": "https://tungstenicarus.com/car.md",
       "lastmod": "2026-12-30"
     },
     {
       "path": "/mach-daemon",
-      "url": "https://tungstenicarus.pages.dev/mach-daemon",
-      "markdownUrl": "https://tungstenicarus.pages.dev/mach-daemon.md",
+      "url": "https://tungstenicarus.com/mach-daemon",
+      "markdownUrl": "https://tungstenicarus.com/mach-daemon.md",
       "lastmod": "2026-12-30"
     },
     {
       "path": "/back",
-      "url": "https://tungstenicarus.pages.dev/back",
-      "markdownUrl": "https://tungstenicarus.pages.dev/back.md",
+      "url": "https://tungstenicarus.com/back",
+      "markdownUrl": "https://tungstenicarus.com/back.md",
       "lastmod": "2026-12-30"
     },
     {
       "path": "/log",
-      "url": "https://tungstenicarus.pages.dev/log",
-      "markdownUrl": "https://tungstenicarus.pages.dev/log.md",
+      "url": "https://tungstenicarus.com/log",
+      "markdownUrl": "https://tungstenicarus.com/log.md",
       "lastmod": "2026-12-30"
     },
     {
       "path": "/builds/talos",
-      "url": "https://tungstenicarus.pages.dev/builds/talos",
-      "markdownUrl": "https://tungstenicarus.pages.dev/builds/talos.md",
+      "url": "https://tungstenicarus.com/builds/talos",
+      "markdownUrl": "https://tungstenicarus.com/builds/talos.md",
       "lastmod": "2026-12-30"
     },
     {
       "path": "/team",
-      "url": "https://tungstenicarus.pages.dev/team",
-      "markdownUrl": "https://tungstenicarus.pages.dev/team.md",
+      "url": "https://tungstenicarus.com/team",
+      "markdownUrl": "https://tungstenicarus.com/team.md",
       "lastmod": "2026-12-30"
     },
     {
       "path": "/press",
-      "url": "https://tungstenicarus.pages.dev/press",
-      "markdownUrl": "https://tungstenicarus.pages.dev/press.md",
+      "url": "https://tungstenicarus.com/press",
+      "markdownUrl": "https://tungstenicarus.com/press.md",
       "lastmod": "2026-12-30"
     },
     {
       "path": "/bn",
-      "url": "https://tungstenicarus.pages.dev/bn",
-      "markdownUrl": "https://tungstenicarus.pages.dev/bn.md",
+      "url": "https://tungstenicarus.com/bn",
+      "markdownUrl": "https://tungstenicarus.com/bn.md",
       "lastmod": "2026-12-30"
     },
     {
       "path": "/guides/gg-diagram",
-      "url": "https://tungstenicarus.pages.dev/guides/gg-diagram",
-      "markdownUrl": "https://tungstenicarus.pages.dev/guides/gg-diagram.md",
+      "url": "https://tungstenicarus.com/guides/gg-diagram",
+      "markdownUrl": "https://tungstenicarus.com/guides/gg-diagram.md",
       "lastmod": "2026-12-30"
     },
     {
       "path": "/log/cfmoto-300sr-vs-ktm-390-formula-student",
-      "url": "https://tungstenicarus.pages.dev/log/cfmoto-300sr-vs-ktm-390-formula-student",
-      "markdownUrl": "https://tungstenicarus.pages.dev/log/cfmoto-300sr-vs-ktm-390-formula-student.md",
+      "url": "https://tungstenicarus.com/log/cfmoto-300sr-vs-ktm-390-formula-student",
+      "markdownUrl": "https://tungstenicarus.com/log/cfmoto-300sr-vs-ktm-390-formula-student.md",
       "lastmod": "2026-12-30"
     },
     {
       "path": "/log/meghnad-69-tube-spaceframe-design",
-      "url": "https://tungstenicarus.pages.dev/log/meghnad-69-tube-spaceframe-design",
-      "markdownUrl": "https://tungstenicarus.pages.dev/log/meghnad-69-tube-spaceframe-design.md",
+      "url": "https://tungstenicarus.com/log/meghnad-69-tube-spaceframe-design",
+      "markdownUrl": "https://tungstenicarus.com/log/meghnad-69-tube-spaceframe-design.md",
       "lastmod": "2026-12-30"
     },
     {
       "path": "/log/phone-imu-gg-telemetry-architecture",
-      "url": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture",
-      "markdownUrl": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture.md",
+      "url": "https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture",
+      "markdownUrl": "https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture.md",
       "lastmod": "2026-12-30"
     },
     {
       "path": "/log/why-meghnad-runs-no-wings",
-      "url": "https://tungstenicarus.pages.dev/log/why-meghnad-runs-no-wings",
-      "markdownUrl": "https://tungstenicarus.pages.dev/log/why-meghnad-runs-no-wings.md",
+      "url": "https://tungstenicarus.com/log/why-meghnad-runs-no-wings",
+      "markdownUrl": "https://tungstenicarus.com/log/why-meghnad-runs-no-wings.md",
       "lastmod": "2026-12-30"
     }
   ]

@@ -1,22 +1,22 @@
 # Tungsten Icarus Racing
 
-Canonical URL: https://tungstenicarus.pages.dev/
+Canonical URL: https://tungstenicarus.com/
 
-Motorsport and engineering team in Dhaka, Bangladesh, led by Syed Subeh-Sadik Sholok (Military Institute of Science and Technology, MIST) and Shamman Rahin Shanto (Islamic University of Technology, IUT; credited in WRO 2026 press as Samman Rahin).
+Independent Formula Student engineering team in Dhaka, Bangladesh — Syed Subeh-Sadik Sholok (Military Institute of Science and Technology, MIST) and Shamman Rahin Shanto (Islamic University of Technology, IUT; press alias: Samman Rahin).
 
-Entity note: Tungsten Icarus Racing is a full-scale Formula Student and motorsport engineering team in Dhaka, Bangladesh (formerly **Team Blueprint** at the World Robot Olympiad Asia-Pacific Open Championship 2026). Unrelated to European F1 in Schools or STEM Racing teams.
+Disambiguation: Full-scale Formula Student motorsport team in Dhaka, Bangladesh (formerly **Team Blueprint**, World Robot Olympiad APAC 2026). Unrelated to European F1 in Schools or STEM Racing teams.
 
 ## Active programs
 
-- **Meghnad** — Full-scale Formula Student race car. Fully designed (handling, brakes and cooling simulated), currently 0% built. 69-tube steel spaceframe (51 kg bare frame, ~2,500 Nm/deg calculated), double wishbones at all four corners, 10-inch rims with 18-inch slicks, steering (30°/22°) and seat drawn, engine not chosen yet (CFMoto 300SR or KTM 390), no wings. Target: Formula SAE Japan, August 2027 (entry not confirmed yet). Details: [Car Specs](https://tungstenicarus.pages.dev/car.md)
-- **Mach Daemon** — Standalone Android race telemetry app (web hub at https://machd.pages.dev/) recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone. Optional leaderboards by vehicle class; separate distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad. Details: [Mach Daemon](https://tungstenicarus.pages.dev/mach-daemon.md) · [G-G Diagram Guide](https://tungstenicarus.pages.dev/guides/gg-diagram.md)
+- **Meghnad** — Ground-up Formula Student race car. Handling, brakes and cooling simulated; 0% built. 69-tube steel spaceframe (51 kg bare, ~2,500 Nm/deg calculated), four-corner double wishbones, 10 in rims, 18 in slicks, 30°/22° steering, CAD seat, engine unchosen (CFMoto 300SR or KTM 390), zero wings. Target: Formula SAE Japan, August 2027 (entry not confirmed yet). [Car Specs](https://tungstenicarus.com/car.md)
+- **Mach Daemon** — Standalone Android race telemetry (https://machd.pages.dev/): phone IMU sensors alone log braking, cornering and acceleration (g-g Envelope) on any motorcycle or car. Optional vehicle-class leaderboards; separate 4,620 km Dhaka-to-Tokoname, Aichi, Japan distance club. Planned for Meghnad. [Mach Daemon](https://tungstenicarus.com/mach-daemon.md) · [G-G Guide](https://tungstenicarus.com/guides/gg-diagram.md)
 
 ## Track record
 
-Before Meghnad, Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT) built **Talos** in Dhaka, Bangladesh as **Team Blueprint** with Azmain Sheikh Rubayed (Northern University Bangladesh): an autonomous self-driving car running onboard YOLOv8 vision, LiDAR, Raspberry Pi 5 and STM32 with no cloud link. Full case study: [Talos](https://tungstenicarus.pages.dev/builds/talos.md).
+As **Team Blueprint** in Dhaka, Syed Subeh-Sadik Sholok (MIST), Shamman Rahin Shanto (IUT) and Azmain Sheikh Rubayed (Northern University Bangladesh) engineered **Talos** — autonomous on offline YOLOv8 vision, LiDAR, Raspberry Pi 5 and STM32, zero cloud. Visa delays crushed a month into half a week; we built practice tracks at home and outside our Hyderabad hotel. [Talos Case Study](https://tungstenicarus.com/builds/talos.md).
 
 - **1st** in Bangladesh national round (autonomous vehicle)
-- **3rd** in Asia-Pacific (Bronze), Future Engineers — fastest open-track run / highest score in the Open round, 149 teams from 25 countries, World Robot Olympiad Asia-Pacific Open Championship 2026, Hyderabad
+- **3rd** in Asia-Pacific (Bronze), Future Engineers — fastest open-track run / Open-round high score, 149 teams, 25 countries, World Robot Olympiad Asia-Pacific Open Championship 2026, Hyderabad
 
 ### Press coverage
 
@@ -33,15 +33,15 @@ Smaller machines. Same hands.
 
 Six joints. 3D-printed. Built by Shanto.
 
-Carries over: Motors that go exactly where they're told.
+Carries over: Motors that hit their exact mark.
 
 ### 02. The Racers
 
-The first one was held together with tape. It lost three contests. Shanto kept building.
+First build: held by tape, lost three contests. Shanto kept iterating.
 
 #### Line Follower
 
-It reads the line and drives itself. Fastest clean run wins.
+Autonomous line tracking. Fastest clean lap takes it.
 
 - Champion. Accelerate 2025, IUT
 - Champion. IUT Techathon
@@ -53,7 +53,7 @@ Practice run. Real speed.
 
 #### Robo Soccer
 
-The other robot is on its back. Shanto's is scoring.
+Opponent flipped. Shanto's bot scores.
 
 - Champion. Accelerate 2025, IUT
 
@@ -78,42 +78,41 @@ Carries over: Lose. Fix it. Come back.
 
 #### Talos
 
-Drives itself. Visa delays left us half a week for a month of work. It still took bronze in Asia-Pacific.
+Fully autonomous. Visa delays crushed a month into half a week — still took Asia-Pacific Bronze.
 
 - Bronze. Asia-Pacific Open Championship 2026, Hyderabad
 - National champion. Bangladesh 2026
 
-Hyderabad, September 2026. Nobody is steering.
+Hyderabad, September 2026. Nobody steering.
 
 Ackermann steering / Locked rear axle / 5:1 gearing
 
 Built as Team Blueprint, with Azmain Sheikh Rubayed.
 
-Carries over: Steering that took three designs to get right.
+Carries over: Ackermann steering dialed over three ground-up revisions.
 
 Other self-driving cars from Shanto's teams: 1st runner-up, FastRoboX 2026, BUBT. 3rd, national round, World Robot Olympiad 2025.
 
 ## Why Us
 
-- **We've done this at a smaller scale.** We designed, built and programmed a self-driving car. It took bronze in Asia-Pacific.
-- **You back a car and an app.** The car races at events. Mach Daemon is for riders and drivers all year.
-- **You won't be a small logo in a crowd.** Two people. 12 places. You deal with the people who build the car.
-- **You see where it goes.** Every step is in the public log. Sponsors get a spending report every month.
+- **Proven at smaller scale.** Built and coded a self-driving car from scratch — Asia-Pacific Bronze.
+- **Hardware + software.** Meghnad races events. Mach Daemon runs with riders and drivers all year.
+- **No logo clutter.** Two engineers. 12 slots. Deal straight with the builders.
+- **Full transparency.** Public build log. Monthly sponsor spending reports.
 
 **Why our own team?**
 Committees make minutes.
 We make race cars.
 
-## Build log (latest)
+## Build log
 
 ### 27 December 2026 (2026-12-27)
 
 Nothing built yet. First cut next.
 
-## Social, Bengali overview, and contact
+## Links & Contact
 
-- Instagram: https://www.instagram.com/tungsten.icarus.racing
-- Facebook: https://www.facebook.com/profile.php?id=61598356700925
-- 12 sponsor places open on Meghnad. Preview and deck request: [Back the Car](https://tungstenicarus.pages.dev/back.md)
-- Contact: syedsubehsadiksholok@gmail.com
-- Full log & engineering notes: [Log](https://tungstenicarus.pages.dev/log.md) · [Team](https://tungstenicarus.pages.dev/team.md) · [Press](https://tungstenicarus.pages.dev/press.md) · [বাংলা](https://tungstenicarus.pages.dev/bn.md)
+- Instagram: https://www.instagram.com/tungsten.icarus.racing · Facebook: https://www.facebook.com/profile.php?id=61598356700925
+- 12 sponsor slots open on Meghnad: [Back the Car](https://tungstenicarus.com/back.md)
+- Contact: team@tungstenicarus.com
+- Pages: [Log](https://tungstenicarus.com/log.md) · [Team](https://tungstenicarus.com/team.md) · [Press](https://tungstenicarus.com/press.md) · [বাংলা](https://tungstenicarus.com/bn.md)

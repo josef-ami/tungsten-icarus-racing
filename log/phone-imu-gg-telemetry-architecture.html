@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- AUTO:HEAD-META:START -->
 <title>Phone IMU G-G Telemetry Architecture — Mach Daemon</title>
-<meta name="description" content="How Mach Daemon records braking, cornering, and acceleration g-g diagrams on Android using phone sensors alone, with private runs and distance clubs.">
-<link rel="canonical" href="https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture">
+<meta name="description" content="How Mach Daemon turns Android phone IMU sensors into a motorsport g-g friction circle — zero external hardware, private by default.">
+<link rel="canonical" href="https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture">
 <link rel="alternate" type="text/markdown" href="/log/phone-imu-gg-telemetry-architecture.md" title="Phone-only g-g race telemetry architecture (Markdown)">
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Tungsten Icarus Racing — Build Log &amp; Engineering Notes">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tungsten Icarus Racing">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Phone IMU G-G Telemetry Architecture — Mach Daemon">
-<meta property="og:description" content="How Mach Daemon records braking, cornering, and acceleration g-g diagrams on Android using phone sensors alone, with private runs and distance clubs.">
-<meta property="og:url" content="https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture">
-<meta property="og:image" content="https://tungstenicarus.pages.dev/img/share-mach-daemon.jpg">
+<meta property="og:description" content="How Mach Daemon turns Android phone IMU sensors into a motorsport g-g friction circle — zero external hardware, private by default.">
+<meta property="og:url" content="https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture">
+<meta property="og:image" content="https://tungstenicarus.com/img/share-mach-daemon.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mach Daemon g-g envelope telemetry plot showing braking, cornering, and acceleration forces">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Phone IMU G-G Telemetry Architecture — Mach Daemon">
-<meta name="twitter:description" content="How Mach Daemon records braking, cornering, and acceleration g-g diagrams on Android using phone sensors alone, with private runs and distance clubs.">
-<meta name="twitter:image" content="https://tungstenicarus.pages.dev/img/share-mach-daemon.jpg">
+<meta name="twitter:description" content="How Mach Daemon turns Android phone IMU sensors into a motorsport g-g friction circle — zero external hardware, private by default.">
+<meta name="twitter:image" content="https://tungstenicarus.com/img/share-mach-daemon.jpg">
 <meta name="twitter:image:alt" content="Mach Daemon g-g envelope telemetry plot showing braking, cornering, and acceleration forces">
 <script type="application/ld+json">
 {
@@ -33,22 +33,22 @@
         "Organization",
         "SportsTeam"
       ],
-      "@id": "https://tungstenicarus.pages.dev/#organization",
+      "@id": "https://tungstenicarus.com/#organization",
       "name": "Tungsten Icarus Racing",
       "alternateName": [
         "Tungsten Icarus",
         "Team Blueprint"
       ],
-      "description": "Independent Formula Student motorsport and engineering team in Dhaka, Bangladesh building Meghnad (a 69-tube steel spaceframe race car targeting Formula SAE Japan 2027, entry not confirmed yet) and Mach Daemon (an Android g-g race telemetry app). Founded by the 2026 World Robot Olympiad Asia-Pacific Open Championship bronze medallists (formerly Team Blueprint).",
-      "url": "https://tungstenicarus.pages.dev/",
+      "description": "Dhaka's independent Formula Student engineering team: Meghnad (69-tube steel spaceframe targeting Formula SAE Japan 2027; entry not confirmed yet) and Mach Daemon (phone-only Android g-g telemetry). Built by the 2026 World Robot Olympiad Asia-Pacific Bronze medallists (formerly Team Blueprint).",
+      "url": "https://tungstenicarus.com/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://tungstenicarus.pages.dev/img/icon-512.png",
+        "url": "https://tungstenicarus.com/img/icon-512.png",
         "width": 512,
         "height": 512
       },
-      "image": "https://tungstenicarus.pages.dev/img/share.jpg",
-      "email": "syedsubehsadiksholok@gmail.com",
+      "image": "https://tungstenicarus.com/img/share.jpg",
+      "email": "team@tungstenicarus.com",
       "sport": "Formula Student",
       "knowsLanguage": [
         "en",
@@ -70,18 +70,18 @@
       "award": "Bronze Medal (3rd in Asia-Pacific, 1st in Bangladesh, highest score in the Open round), Future Engineers, World Robot Olympiad Asia-Pacific Open Championship 2026 (as Team Blueprint)",
       "founder": [
         {
-          "@id": "https://tungstenicarus.pages.dev/#sholok"
+          "@id": "https://tungstenicarus.com/#sholok"
         },
         {
-          "@id": "https://tungstenicarus.pages.dev/#shanto"
+          "@id": "https://tungstenicarus.com/#shanto"
         }
       ],
       "member": [
         {
-          "@id": "https://tungstenicarus.pages.dev/#sholok"
+          "@id": "https://tungstenicarus.com/#sholok"
         },
         {
-          "@id": "https://tungstenicarus.pages.dev/#shanto"
+          "@id": "https://tungstenicarus.com/#shanto"
         }
       ],
       "sameAs": [
@@ -137,68 +137,68 @@
     },
     {
       "@type": "Person",
-      "@id": "https://tungstenicarus.pages.dev/#sholok",
+      "@id": "https://tungstenicarus.com/#sholok",
       "name": "Syed Subeh-Sadik Sholok",
       "alternateName": [
         "Sholok"
       ],
-      "url": "https://tungstenicarus.pages.dev/team#sholok",
+      "url": "https://tungstenicarus.com/team#sholok",
       "affiliation": {
         "@type": "CollegeOrUniversity",
         "name": "Military Institute of Science and Technology (MIST)",
         "url": "https://mist.ac.bd/"
       },
       "memberOf": {
-        "@id": "https://tungstenicarus.pages.dev/#organization"
+        "@id": "https://tungstenicarus.com/#organization"
       }
     },
     {
       "@type": "Person",
-      "@id": "https://tungstenicarus.pages.dev/#shanto",
+      "@id": "https://tungstenicarus.com/#shanto",
       "name": "Shamman Rahin Shanto",
       "alternateName": [
         "Shanto",
         "Samman Rahin"
       ],
-      "url": "https://tungstenicarus.pages.dev/team#shanto",
+      "url": "https://tungstenicarus.com/team#shanto",
       "affiliation": {
         "@type": "CollegeOrUniversity",
         "name": "Islamic University of Technology (IUT)",
         "url": "https://www.iutoic-dhaka.edu/"
       },
       "memberOf": {
-        "@id": "https://tungstenicarus.pages.dev/#organization"
+        "@id": "https://tungstenicarus.com/#organization"
       }
     },
     {
       "@type": "WebSite",
-      "@id": "https://tungstenicarus.pages.dev/#website",
-      "url": "https://tungstenicarus.pages.dev/",
+      "@id": "https://tungstenicarus.com/#website",
+      "url": "https://tungstenicarus.com/",
       "name": "Tungsten Icarus Racing",
       "inLanguage": [
         "en",
         "bn"
       ],
       "publisher": {
-        "@id": "https://tungstenicarus.pages.dev/#organization"
+        "@id": "https://tungstenicarus.com/#organization"
       }
     },
     {
       "@type": "Vehicle",
-      "@id": "https://tungstenicarus.pages.dev/#meghnad",
+      "@id": "https://tungstenicarus.com/#meghnad",
       "name": "Meghnad",
       "vehicleConfiguration": "Formula Student race car",
       "manufacturer": {
-        "@id": "https://tungstenicarus.pages.dev/#organization"
+        "@id": "https://tungstenicarus.com/#organization"
       },
-      "description": "Full-scale Formula Student race car designed in Dhaka, Bangladesh: 69-tube steel spaceframe (51 kg bare frame, ~2,500 Nm/deg calculated stiffness), double wishbones at all four corners, 10-inch rims with 18-inch slicks, steering (30°/22°) and seat drawn, engine not chosen yet (CFMoto 300SR or KTM 390), no wings. Currently 0% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).",
-      "image": "https://tungstenicarus.pages.dev/img/share-car.jpg",
-      "url": "https://tungstenicarus.pages.dev/car",
+      "description": "Full-scale Formula Student race car engineered in Dhaka: 69-tube steel spaceframe (51 kg bare, ~2,500 Nm/deg calculated), four-corner double wishbones, 10 in rims, 18 in slicks, 30°/22° steering, CAD seat, engine unchosen (CFMoto 300SR or KTM 390), zero wings. 0% built; target Formula SAE Japan, August 2027 (entry not confirmed yet).",
+      "image": "https://tungstenicarus.com/img/share-car.jpg",
+      "url": "https://tungstenicarus.com/car",
       "additionalProperty": [
         {
           "@type": "PropertyValue",
           "name": "Chassis: Frame",
-          "value": "Steel tube space frame, 69 tubes"
+          "value": "69-tube steel spaceframe"
         },
         {
           "@type": "PropertyValue",
@@ -213,7 +213,7 @@
         {
           "@type": "PropertyValue",
           "name": "Chassis: Twist stiffness",
-          "value": "About 2,500 Nm per degree"
+          "value": "~2,500 Nm/deg"
         },
         {
           "@type": "PropertyValue",
@@ -228,7 +228,7 @@
         {
           "@type": "PropertyValue",
           "name": "Weight: Without driver",
-          "value": "About 275 kg"
+          "value": "~275 kg"
         },
         {
           "@type": "PropertyValue",
@@ -243,7 +243,7 @@
         {
           "@type": "PropertyValue",
           "name": "Suspension: Wheel travel",
-          "value": "25 mm up, 25 mm down"
+          "value": "25 mm bump / 25 mm droop"
         },
         {
           "@type": "PropertyValue",
@@ -253,11 +253,11 @@
         {
           "@type": "PropertyValue",
           "name": "Wheels: Tyres",
-          "value": "18 × 6 inch slicks on 10 inch rims"
+          "value": "18 × 6 in slicks, 10 in rims"
         },
         {
           "@type": "PropertyValue",
-          "name": "Steering: Full lock, inside / outside wheel",
+          "name": "Steering: Full lock, inside / outside",
           "value": "30° / 22°"
         },
         {
@@ -294,22 +294,22 @@
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://tungstenicarus.pages.dev/#mach-daemon",
+      "@id": "https://tungstenicarus.com/#mach-daemon",
       "name": "Mach Daemon",
       "applicationCategory": "SportsApplication",
       "operatingSystem": "Android",
       "softwareRequirements": "Android smartphone with built-in inertial sensors",
       "installUrl": "https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80",
       "sameAs": "https://machd.pages.dev/",
-      "url": "https://tungstenicarus.pages.dev/mach-daemon",
-      "screenshot": "https://tungstenicarus.pages.dev/img/share-mach-daemon.jpg",
-      "description": "Standalone Android race telemetry app by Tungsten Icarus Racing (web hub at machd.pages.dev) recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone, with optional leaderboards by vehicle class and a separate distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad.",
+      "url": "https://tungstenicarus.com/mach-daemon",
+      "screenshot": "https://tungstenicarus.com/img/share-mach-daemon.jpg",
+      "description": "Standalone Android race telemetry engineered by Tungsten Icarus Racing (machd.pages.dev): phone IMU sensors alone log braking, cornering and acceleration (g-g Envelope) on any motorcycle or car, with optional vehicle-class leaderboards and a separate 4,620 km Dhaka-to-Tokoname, Aichi, Japan distance club. Planned for Meghnad.",
       "featureList": [
-        "Braking, cornering, and acceleration g-g diagram (Envelope) recording",
-        "Phone-only IMU sensors with no external logger required",
-        "Works on any motorcycle or car",
-        "Private-by-default runs with optional vehicle-class leaderboards",
-        "Separate distance-only club (4,620 km Dhaka to Tokoname, Aichi, Japan)"
+        "Braking, cornering, and acceleration g-g Envelope logging",
+        "Phone IMU only — zero external logger",
+        "Any motorcycle or car",
+        "Private-by-default runs; optional vehicle-class leaderboards",
+        "Separate 4,620 km Dhaka-to-Tokoname, Aichi, Japan distance club"
       ],
       "offers": {
         "@type": "Offer",
@@ -317,42 +317,42 @@
         "priceCurrency": "USD"
       },
       "author": {
-        "@id": "https://tungstenicarus.pages.dev/#organization"
+        "@id": "https://tungstenicarus.com/#organization"
       },
       "publisher": {
-        "@id": "https://tungstenicarus.pages.dev/#organization"
+        "@id": "https://tungstenicarus.com/#organization"
       }
     },
     {
       "@type": "TechArticle",
-      "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#article",
+      "@id": "https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture#article",
       "headline": "Phone-only g-g race telemetry architecture",
-      "description": "How Mach Daemon records braking, cornering, and acceleration g-g diagrams on Android using phone sensors alone, with private runs and distance clubs.",
-      "image": "https://tungstenicarus.pages.dev/img/share-mach-daemon.jpg",
+      "description": "How Mach Daemon turns Android phone IMU sensors into a motorsport g-g friction circle — zero external hardware, private by default.",
+      "image": "https://tungstenicarus.com/img/share-mach-daemon.jpg",
       "datePublished": "2026-12-30",
       "dateModified": "2026-12-30",
       "inLanguage": "en",
       "author": {
-        "@id": "https://tungstenicarus.pages.dev/#sholok"
+        "@id": "https://tungstenicarus.com/#sholok"
       },
       "publisher": {
-        "@id": "https://tungstenicarus.pages.dev/#organization"
+        "@id": "https://tungstenicarus.com/#organization"
       },
       "mainEntityOfPage": {
-        "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#webpage"
+        "@id": "https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture#webpage"
       }
     },
     {
       "@type": "WebPage",
-      "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#webpage",
-      "url": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture",
+      "@id": "https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture#webpage",
+      "url": "https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture",
       "name": "Phone IMU G-G Telemetry Architecture — Mach Daemon",
-      "description": "How Mach Daemon records braking, cornering, and acceleration g-g diagrams on Android using phone sensors alone, with private runs and distance clubs.",
+      "description": "How Mach Daemon turns Android phone IMU sensors into a motorsport g-g friction circle — zero external hardware, private by default.",
       "inLanguage": "en",
       "dateModified": "2026-12-30",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://tungstenicarus.pages.dev/img/share-mach-daemon.jpg",
+        "url": "https://tungstenicarus.com/img/share-mach-daemon.jpg",
         "width": 1200,
         "height": 630
       },
@@ -364,39 +364,39 @@
         ]
       },
       "isPartOf": {
-        "@id": "https://tungstenicarus.pages.dev/#website"
+        "@id": "https://tungstenicarus.com/#website"
       },
       "breadcrumb": {
-        "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#breadcrumb"
+        "@id": "https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture#breadcrumb"
       },
       "about": {
-        "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#article"
+        "@id": "https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture#article"
       },
       "mainEntity": {
-        "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#article"
+        "@id": "https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture#article"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture#breadcrumb",
+      "@id": "https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://tungstenicarus.pages.dev/"
+          "item": "https://tungstenicarus.com/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Log",
-          "item": "https://tungstenicarus.pages.dev/log"
+          "item": "https://tungstenicarus.com/log"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Phone-only g-g race telemetry architecture",
-          "item": "https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture"
+          "item": "https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture"
         }
       ]
     }
@@ -453,27 +453,27 @@
   <section class="page-block">
     <p class="article-meta"><span><a href="/log">Build Log</a></span><span>Published <time datetime="2026-12-30">30 December 2026</time></span><span>By Syed Subeh-Sadik Sholok (MIST)</span></p>
     <h1>Phone-only g-g race telemetry architecture</h1>
-    <p class="page-bluf">Mach Daemon is an Android race telemetry app engineered by Tungsten Icarus Racing (web hub at machd.pages.dev) that records braking, cornering, and acceleration g-g diagrams on any motorcycle or car using only smartphone IMU sensors, keeping individual rides private by default alongside a separate distance-only club.</p>
+    <p class="page-bluf">Mach Daemon (machd.pages.dev) turns Android phone IMU sensors into a motorsport g-g friction circle on any bike or car — zero external hardware, private by default, alongside a separate distance-only club.</p>
     <article class="article-body">
-<h2>Recording a friction circle without external hardware</h2>
-<p>Dedicated motorsport data loggers combine external accelerometers, GPS receivers, wiring looms, and desktop analysis suites. While accurate, that barrier keeps most everyday track-day riders, kart drivers, and student teams from ever inspecting their braking and cornering traces.</p>
-<p>Mach Daemon uses the inertial sensors already inside an Android phone to capture two horizontal axes—lateral cornering acceleration (<code>latG</code>) and longitudinal braking/acceleration (<code>lonG</code>)—forming the classic g-g diagram (which Mach Daemon calls the <strong>Envelope</strong>).</p>
-<h2>Signal shaping and trace structure</h2>
-<p>Smartphone accelerometers sit on vibrating handlebars, tanks, or dashboards, so raw sensor output contains high-frequency engine and road chatter. To turn raw samples into a readable driving record:</p>
-<div class="spec-table-wrap"><table class="spec-table"><thead><tr><th scope="col">Pipeline stage</th><th scope="col">Design approach</th><th scope="col">Engineering reason</th></tr></thead><tbody>
-<tr><td>Sampling cadence</td><td>20 to 25 points per second</td><td>Captures braking transients and mid-corner transitions cleanly without bloated logs</td></tr>
-<tr><td>Light smoothing</td><td>~0.3 second window</td><td>Rejects chassis buzz and engine vibration while preserving genuine braking and cornering peaks</td></tr>
-<tr><td>Compact representation</td><td>Rounded <code>0.01 g</code> <code>[latG, lonG]</code> pairs</td><td>Keeps a 25 to 40 second highlight trace under 15 KB with zero location or identity metadata embedded</td></tr>
-<tr><td>Privacy boundary</td><td>Runs start private; user opts into vehicle-class leaderboards</td><td>Prevents accidental sharing of home routes, timestamps, or personal travel patterns</td></tr>
-<tr><td>Distance club separation</td><td>Club tracks total kilometres only (4,620 km Dhaka to Tokoname, Aichi, Japan)</td><td>Keeps community distance milestones completely separate from competitive leaderboards</td></tr>
+<h2>Zero-hardware friction circle</h2>
+<p>Dedicated loggers demand external accelerometers, GPS modules, wiring looms, and desktop suites — locking out everyday track riders, karters, and student teams.</p>
+<p>Mach Daemon taps Android inertial sensors to log lateral cornering (<code>latG</code>) against longitudinal braking/acceleration (<code>lonG</code>), plotting the g-g friction circle (<strong>Envelope</strong>).</p>
+<h2>Signal &amp; privacy pipeline</h2>
+<p>Handlebars, tanks, and dashboards vibrate hard, burying real corner load in engine/road chatter.</p>
+<div class="spec-table-wrap"><table class="spec-table"><thead><tr><th scope="col">Stage</th><th scope="col">Design</th><th scope="col">Rationale</th></tr></thead><tbody>
+<tr><td>Sample rate</td><td>20–25 points/sec</td><td>Captures braking transients &amp; corner transitions cleanly</td></tr>
+<tr><td>Smoothing</td><td>~0.3 s window</td><td>Strips engine/chassis buzz while preserving real g peaks</td></tr>
+<tr><td>Trace format</td><td><code>0.01 g</code> <code>[latG, lonG]</code> pairs</td><td>25–40 s trace under 15 KB; zero location or ID metadata</td></tr>
+<tr><td>Privacy</td><td>Private by default; opt-in class leaderboards</td><td>Zero accidental route, timestamp, or habit leaks</td></tr>
+<tr><td>Distance club</td><td>4,620 km Dhaka–Tokoname, Aichi, Japan (km only)</td><td>Fully decoupled from competitive leaderboards</td></tr>
 </tbody></table></div>
-<h2>Rigid mounting still governs sensor accuracy</h2>
-<p>No filter can fix a phone sliding across a passenger seat or bouncing inside a loose tank bag. Whether you mount an Android phone on a motorcycle triple clamp/handlebar or inside a car cabin, rigid mechanical coupling to the vehicle frame—and keeping orientation consistent during a run—is what separates a crisp traction boundary from noisy scatter.</p>
-<h2>Planned integration with Meghnad</h2>
-<p>Mach Daemon is built as a standalone app for any rider or driver today, and it is also the telemetry foundation we plan to run on <a href="/car">Meghnad</a> once track testing begins in Dhaka. Individual recorded test runs will link directly inside our public <a href="/log">Build Log</a>.</p>
-<p>Learn how to interpret your own trace in our <a href="/guides/gg-diagram">G-G Diagram Guide</a>, inspect app capabilities on <a href="/mach-daemon">Mach Daemon</a>, or join the Road-to-Japan distance club at <a href="https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80" target="_blank" rel="noopener noreferrer">machd.pages.dev</a>.</p>
+<h2>Rigid mount beats software filtering</h2>
+<p>No filter fixes a phone sliding on a seat or bouncing in a tank bag. Rigid mounting to a triple clamp, handlebar, or cabin chassis — orientation locked — separates clean traction data from scatter.</p>
+<h2>Meghnad integration</h2>
+<p>Standalone for riders today, Mach Daemon is planned for <a href="/car">Meghnad</a> Dhaka track testing, with live runs linked in the <a href="/log">Build Log</a>.</p>
+<p><a href="/guides/gg-diagram">G-G Guide</a> · <a href="/mach-daemon">Mach Daemon</a> · <a href="https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80" target="_blank" rel="noopener noreferrer">Join Club</a>.</p>
     </article>
-    <p class="page-note">Engineered in Dhaka, Bangladesh by <a href="/team">Tungsten Icarus Racing</a> — Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT).</p>
+    <p class="page-note">Engineered in Dhaka by <a href="/team">Tungsten Icarus Racing</a> — Syed Subeh-Sadik Sholok (MIST) &amp; Shamman Rahin Shanto (IUT).</p>
     <div class="page-links">
       <a href="/log">All Build Log &amp; Notes</a>
       <a href="/car">Meghnad Specs</a>
@@ -486,7 +486,7 @@
 <footer class="foot">
   <div class="foot-inner">
     <p class="foot-team">Tungsten Icarus Racing — Motorsport and engineering, Bangladesh</p>
-    <p class="foot-contact">Contact: <a href="mailto:syedsubehsadiksholok@gmail.com">syedsubehsadiksholok@gmail.com</a></p>
+    <p class="foot-contact">Contact: <a href="mailto:team@tungstenicarus.com">team@tungstenicarus.com</a></p>
     <nav class="foot-nav" aria-label="Footer">
       <a href="/">Home</a>
       <a href="/car">Car Specs</a>

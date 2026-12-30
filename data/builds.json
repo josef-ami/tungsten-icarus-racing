@@ -6,7 +6,7 @@
       "id": "scarlette",
       "num": "01",
       "name": "SCARLETTE, the robot arm",
-      "carryover": "Motors that go exactly where they're told.",
+      "carryover": "Motors that hit their exact mark.",
       "projects": [
         {
           "id": "scarlette-arm",
@@ -29,7 +29,7 @@
       "id": "racers",
       "num": "02",
       "name": "The Racers",
-      "line": "The first one was held together with tape. It lost three contests. Shanto kept building.",
+      "line": "First build: held by tape, lost three contests. Shanto kept iterating.",
       "also": "Also: Champion, robo sumo. CYBERNAUTS 2026, NSU",
       "credit": "Won by Team Blueprint, Shanto's robotics team at IUT.",
       "carryover": "Lose. Fix it. Come back.",
@@ -44,7 +44,7 @@
         {
           "id": "line-follower",
           "name": "Line Follower",
-          "words": "It reads the line and drives itself. Fastest clean run wins.",
+          "words": "Autonomous line tracking. Fastest clean lap takes it.",
           "results": [
             { "text": "Champion. Accelerate 2025, IUT" },
             { "text": "Champion. IUT Techathon" },
@@ -74,7 +74,7 @@
         {
           "id": "robo-soccer",
           "name": "Robo Soccer",
-          "words": "The other robot is on its back. Shanto's is scoring.",
+          "words": "Opponent flipped. Shanto's bot scores.",
           "results": [
             { "text": "Champion. Accelerate 2025, IUT" }
           ],
@@ -121,7 +121,7 @@
       "num": "03",
       "name": "Self-Driving Cars",
       "credit": "Built as Team Blueprint, with Azmain Sheikh Rubayed.",
-      "carryover": "Steering that took three designs to get right.",
+      "carryover": "Ackermann steering dialed over three ground-up revisions.",
       "otherNote": "Other self-driving cars from Shanto's teams: 1st runner-up, FastRoboX 2026, BUBT. 3rd, national round, World Robot Olympiad 2025.",
       "otherPhoto": {
         "src": "img/builds/fastrobox-cheque.webp",
@@ -133,12 +133,12 @@
         {
           "id": "talos-car",
           "name": "Talos",
-          "words": "Drives itself. Visa delays left us half a week for a month of work. It still took bronze in Asia-Pacific.",
+          "words": "Fully autonomous. Visa delays crushed a month into half a week — still took Asia-Pacific Bronze.",
           "results": [
             { "text": "Bronze. Asia-Pacific Open Championship 2026, Hyderabad" },
             { "text": "National champion. Bangladesh 2026" }
           ],
-          "caption": "Hyderabad, September 2026. Nobody is steering.",
+          "caption": "Hyderabad, September 2026. Nobody steering.",
           "specLine": "Ackermann steering / Locked rear axle / 5:1 gearing",
           "media": {
             "type": "video",

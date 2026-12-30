@@ -1,31 +1,31 @@
-# Mach Daemon Race Telemetry App
+# Mach Daemon — Race Telemetry App
 
-Canonical URL: https://tungstenicarus.pages.dev/mach-daemon
+Canonical URL: https://tungstenicarus.com/mach-daemon
 
-Mach Daemon is a standalone Android race telemetry app built by Tungsten Icarus Racing in Dhaka, Bangladesh (web app & club hub at https://machd.pages.dev/). Using only a phone, it records how hard a rider or driver brakes, corners and accelerates (g-g diagram / Envelope) on any motorcycle or car, alongside a private distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan. Unrelated to operating-system Mach kernel daemons.
+Standalone Android race telemetry engineered in Dhaka, Bangladesh by Tungsten Icarus Racing (https://machd.pages.dev/). Phone IMU sensors alone log braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car — plus a private 4,620 km Dhaka-to-Tokoname, Aichi, Japan distance club. Unrelated to OS Mach kernel daemons.
 
-Club and Android early-version download page: https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80
+Club & Android early build: https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80
 
-Android only for now. For the track and the road. The limits still apply.
+Android only for now. Track and road — limits still apply.
 
-## Capabilities at a glance
+## Capabilities
 
 | Capability | Details |
 | --- | --- |
-| Axes recorded | Braking, cornering and acceleration (g-g diagram / Envelope) |
-| Platform | Android — early version out now |
-| Web app & club hub | https://machd.pages.dev/ |
-| Hardware required | Phone sensors only, no external logger needed |
-| Compatible vehicles | Any motorcycle or car |
-| Leaderboards | By vehicle class, for bikes and cars. Runs start private. You choose what goes public. |
-| Privacy and club | The club counts distance only, and shows only its total. Leaderboards are separate. |
-| Race car integration | Planned for use on Meghnad |
+| Axes | Braking, cornering, acceleration (g-g diagram / Envelope) |
+| Platform | Android — early build live |
+| Web hub | https://machd.pages.dev/ |
+| Hardware | Phone IMU only — zero external logger |
+| Vehicles | Any motorcycle or car |
+| Leaderboards | Optional, by vehicle class (bikes & cars). Runs start private; you choose what publishes. |
+| Club & privacy | Separate distance-only club; club total only. |
+| Meghnad | Planned for Meghnad track testing |
 
-## Questions and answers
+## Key details
 
-- **What a g-g diagram (Envelope) shows:** Sideways cornering force across, braking down and acceleration up — the same style of corner-by-corner record racing teams review, recorded directly on your phone. Full guide: [G-G Diagram Guide](https://tungstenicarus.pages.dev/guides/gg-diagram.md) · [Phone IMU Telemetry Architecture](https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture.md).
-- **Bike and car compatibility:** Works on any motorcycle or car with only an Android phone. An early version is out now through the club page at https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80.
-- **Privacy and road safety:** Runs start private. You choose what goes public. The club counts distance only. For the track and the road.
-- **Who builds Mach Daemon:** Built by [Tungsten Icarus Racing](https://tungstenicarus.pages.dev/team.md) in Dhaka, Bangladesh — Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT), World Robot Olympiad Asia-Pacific 2026 bronze medallists (as Team Blueprint).
+- **G-G Envelope:** Lateral cornering across, braking down, acceleration up — race-team telemetry straight from your phone. [G-G Guide](https://tungstenicarus.com/guides/gg-diagram.md) · [Phone IMU Architecture](https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture.md).
+- **Compatibility:** Any motorcycle or car with an Android phone. Early build live at https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80.
+- **Privacy & limits:** Runs start private; you choose what goes public. Club logs distance only. For track and road.
+- **Engineers:** [Tungsten Icarus Racing](https://tungstenicarus.com/team.md) (Dhaka, Bangladesh) — Syed Subeh-Sadik Sholok (MIST) & Shamman Rahin Shanto (IUT), World Robot Olympiad APAC 2026 Bronze medallists (Team Blueprint).
 
-Related: [Home](https://tungstenicarus.pages.dev/index.md) · [Car Specs](https://tungstenicarus.pages.dev/car.md) · [G-G Guide](https://tungstenicarus.pages.dev/guides/gg-diagram.md) · [Log](https://tungstenicarus.pages.dev/log.md) · [Back the Car](https://tungstenicarus.pages.dev/back.md)
+Links: [Home](https://tungstenicarus.com/index.md) · [Car Specs](https://tungstenicarus.com/car.md) · [G-G Guide](https://tungstenicarus.com/guides/gg-diagram.md) · [Log](https://tungstenicarus.com/log.md) · [Back the Car](https://tungstenicarus.com/back.md)

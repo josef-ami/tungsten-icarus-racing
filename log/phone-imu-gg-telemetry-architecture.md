@@ -1,34 +1,34 @@
 # Phone-only g-g race telemetry architecture
 
-Canonical URL: https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture
+Canonical URL: https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture
 Published: 2026-12-30
 
-Mach Daemon is an Android race telemetry app engineered by Tungsten Icarus Racing (web hub at machd.pages.dev) that records braking, cornering, and acceleration g-g diagrams on any motorcycle or car using only smartphone IMU sensors, keeping individual rides private by default alongside a separate distance-only club.
+Mach Daemon (machd.pages.dev) turns Android phone IMU sensors into a motorsport g-g friction circle on any bike or car — zero external hardware, private by default, alongside a separate distance-only club.
 
-## Recording a friction circle without external hardware
+## Zero-hardware friction circle
 
-Dedicated motorsport data loggers combine external accelerometers, GPS receivers, wiring looms, and desktop analysis suites. While accurate, that barrier keeps most everyday track-day riders, kart drivers, and student teams from ever inspecting their braking and cornering traces.
+Dedicated loggers demand external accelerometers, GPS modules, wiring looms, and desktop suites — locking out everyday track riders, karters, and student teams.
 
-Mach Daemon uses the inertial sensors already inside an Android phone to capture two horizontal axes—lateral cornering acceleration (`latG`) and longitudinal braking/acceleration (`lonG`)—forming the classic g-g diagram (which Mach Daemon calls the **Envelope**).
+Mach Daemon taps Android inertial sensors to log lateral cornering (`latG`) against longitudinal braking/acceleration (`lonG`), plotting the g-g friction circle (**Envelope**).
 
-## Signal shaping and trace structure
+## Signal & privacy pipeline
 
-Smartphone accelerometers sit on vibrating handlebars, tanks, or dashboards, so raw sensor output contains high-frequency engine and road chatter. To turn raw samples into a readable driving record:
+Handlebars, tanks, and dashboards vibrate hard, burying real corner load in engine/road chatter.
 
-| Pipeline stage | Design approach | Engineering reason |
+| Stage | Design | Rationale |
 | --- | --- | --- |
-| Sampling cadence | 20 to 25 points per second | Captures braking transients and mid-corner transitions cleanly without bloated logs |
-| Light smoothing | ~0.3 second window | Rejects chassis buzz and engine vibration while preserving genuine braking and cornering peaks |
-| Compact representation | Rounded `0.01 g` `[latG, lonG]` pairs | Keeps a 25 to 40 second highlight trace under 15 KB with zero location or identity metadata embedded |
-| Privacy boundary | Runs start private; user opts into vehicle-class leaderboards | Prevents accidental sharing of home routes, timestamps, or personal travel patterns |
-| Distance club separation | Club tracks total kilometres only (4,620 km Dhaka to Tokoname, Aichi, Japan) | Keeps community distance milestones completely separate from competitive leaderboards |
+| Sample rate | 20–25 points/sec | Captures braking transients & corner transitions cleanly |
+| Smoothing | ~0.3 s window | Strips engine/chassis buzz while preserving real g peaks |
+| Trace format | `0.01 g` `[latG, lonG]` pairs | 25–40 s trace under 15 KB; zero location or ID metadata |
+| Privacy | Private by default; opt-in class leaderboards | Zero accidental route, timestamp, or habit leaks |
+| Distance club | 4,620 km Dhaka–Tokoname, Aichi, Japan (km only) | Fully decoupled from competitive leaderboards |
 
-## Rigid mounting still governs sensor accuracy
+## Rigid mount beats software filtering
 
-No filter can fix a phone sliding across a passenger seat or bouncing inside a loose tank bag. Whether you mount an Android phone on a motorcycle triple clamp/handlebar or inside a car cabin, rigid mechanical coupling to the vehicle frame—and keeping orientation consistent during a run—is what separates a crisp traction boundary from noisy scatter.
+No filter fixes a phone sliding on a seat or bouncing in a tank bag. Rigid mounting to a triple clamp, handlebar, or cabin chassis — orientation locked — separates clean traction data from scatter.
 
-## Planned integration with Meghnad
+## Meghnad integration
 
-Mach Daemon is built as a standalone app for any rider or driver today, and it is also the telemetry foundation we plan to run on [Meghnad](/car) once track testing begins in Dhaka. Individual recorded test runs will link directly inside our public [Build Log](/log).
+Standalone for riders today, Mach Daemon is planned for [Meghnad](/car) Dhaka track testing, with live runs linked in the [Build Log](/log).
 
-Learn how to interpret your own trace in our [G-G Diagram Guide](/guides/gg-diagram), inspect app capabilities on [Mach Daemon](/mach-daemon), or join the Road-to-Japan distance club at [machd.pages.dev](https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80).
+[G-G Guide](/guides/gg-diagram) · [Mach Daemon](/mach-daemon) · [Join Club](https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80).

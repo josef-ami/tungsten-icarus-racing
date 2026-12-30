@@ -41,7 +41,7 @@ const PAGES = [
   { path: 'log/phone-imu-gg-telemetry-architecture', file: 'log/phone-imu-gg-telemetry-architecture.html', url: `${origin}/log/phone-imu-gg-telemetry-architecture`, md: '/log/phone-imu-gg-telemetry-architecture.md', minWords: 200, lang: 'en', ogImg: '/img/share-mach-daemon.jpg' },
 ];
 
-ok('site.json origin matches Cloudflare Pages domain', origin === 'https://tungstenicarus.pages.dev', origin);
+ok('site.json origin matches production domain', origin === 'https://tungstenicarus.com', origin);
 
 const decodeEntities = s =>
   s

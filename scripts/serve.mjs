@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.argv[2]) || 8000;
 const HOST = '127.0.0.1';
-const PROD_ORIGIN = 'https://tungstenicarus.pages.dev';
+const PROD_ORIGIN = 'https://tungstenicarus.com';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',

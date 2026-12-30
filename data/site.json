@@ -1,15 +1,15 @@
 {
-  "origin": "https://tungstenicarus.pages.dev",
+  "origin": "https://tungstenicarus.com",
   "machDaemonOrigin": "https://machd.pages.dev",
   "brandName": "Tungsten Icarus Racing",
   "alternateNames": ["Tungsten Icarus", "Team Blueprint"],
-  "description": "Independent Formula Student motorsport and engineering team in Dhaka, Bangladesh building Meghnad (a 69-tube steel spaceframe race car targeting Formula SAE Japan 2027, entry not confirmed yet) and Mach Daemon (an Android g-g race telemetry app). Founded by the 2026 World Robot Olympiad Asia-Pacific Open Championship bronze medallists (formerly Team Blueprint).",
+  "description": "Dhaka's independent Formula Student engineering team: Meghnad (69-tube steel spaceframe targeting Formula SAE Japan 2027; entry not confirmed yet) and Mach Daemon (phone-only Android g-g telemetry). Built by the 2026 World Robot Olympiad Asia-Pacific Bronze medallists (formerly Team Blueprint).",
   "location": {
     "city": "Dhaka",
     "country": "Bangladesh",
     "countryCode": "BD"
   },
-  "email": "syedsubehsadiksholok@gmail.com",
+  "email": "team@tungstenicarus.com",
   "clubUrl": "https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80",
   "instagram": "https://www.instagram.com/tungsten.icarus.racing",
   "facebook": "https://www.facebook.com/profile.php?id=61598356700925",
@@ -44,7 +44,7 @@
       "inLanguage": "en",
       "headline": "Bangladeshi team wins bronze at WRO Asia-Pacific Open Championship 2026",
       "url": "https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001",
-      "summary": "Onboard AI vision, highest score in the Open round, and squeezing weeks of testing into days."
+      "summary": "Offline AI vision, Open-round high score, weeks of testing crushed into days."
     },
     {
       "outlet": "Prothom Alo",
@@ -53,7 +53,7 @@
       "inLanguage": "bn",
       "headline": "চালক ছাড়াই ছুটে ব্রোঞ্জ জিতেছে বাংলাদেশের গাড়ি",
       "url": "https://www.prothomalo.com/lifestyle/n6i0r2gge9",
-      "summary": "Sunday feature on Bangladesh’s driverless car: camera, LiDAR, Raspberry Pi 5 and STM32 built from scratch."
+      "summary": "Sunday feature: Bangladesh’s ground-up driverless car — camera, LiDAR, Raspberry Pi 5, STM32."
     },
     {
       "outlet": "The Business Standard",

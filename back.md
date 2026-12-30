@@ -1,15 +1,15 @@
 # Sponsor Meghnad — Tungsten Icarus Racing
 
-Canonical URL: https://tungstenicarus.pages.dev/back
+Canonical URL: https://tungstenicarus.com/back
 
-Tungsten Icarus Racing in Dhaka, Bangladesh has 12 sponsor places open on Meghnad, a designed Formula Student race car (0% built) targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Built by the World Robot Olympiad Asia-Pacific 2026 bronze medallists (3rd in Asia-Pacific, Future Engineers — 149 teams from 25 countries).
+12 sponsor slots open on Meghnad — a ground-up Formula Student race car (0% built) engineered in Dhaka, Bangladesh for Formula SAE Japan, August 2027 (entry not confirmed yet) by World Robot Olympiad APAC 2026 Bronze medallists (3rd, Future Engineers, 149 teams, 25 countries).
 
 ## Why Us
 
-- **We've done this at a smaller scale.** We designed, built and programmed a self-driving car. It took bronze in Asia-Pacific.
-- **You back a car and an app.** The car races at events. Mach Daemon is for riders and drivers all year.
-- **You won't be a small logo in a crowd.** Two people. 12 places. You deal with the people who build the car.
-- **You see where it goes.** Every step is in the public log. Sponsors get a spending report every month.
+- **Proven at smaller scale.** Built and coded a self-driving car from scratch — Asia-Pacific Bronze.
+- **Hardware + software.** Meghnad races events. Mach Daemon runs with riders and drivers all year.
+- **No logo clutter.** Two engineers. 12 slots. Deal straight with the builders.
+- **Full transparency.** Public build log. Monthly sponsor spending reports.
 
 **Why our own team?**
 Committees make minutes.
@@ -19,21 +19,21 @@ We make race cars.
 
 | Item | Verified detail |
 | --- | --- |
-| Sponsor places | 12 places open on the car |
-| Track record | World Robot Olympiad Asia-Pacific Open Championship 2026 Bronze — 3rd in Asia-Pacific (Future Engineers), 149 teams from 25 countries, 1st in Bangladesh, highest score in the Open round (as Team Blueprint) |
-| National press | The Daily Star, Prothom Alo, The Business Standard, WRO Bangladesh, plus Bigganchinta, Kishor Alo and RTV |
-| Car status | Designed — handling, brakes and cooling simulated — 0% built |
-| Competition target | Formula SAE Japan, August 2027 — entry not confirmed yet |
-| Contact | syedsubehsadiksholok@gmail.com |
+| Sponsor slots | 12 open on the car |
+| Track record | World Robot Olympiad APAC 2026 Bronze — 3rd (Future Engineers), 149 teams, 25 countries, 1st in Bangladesh, Open-round high score (as Team Blueprint) |
+| National press | The Daily Star, Prothom Alo, The Business Standard, WRO Bangladesh, Bigganchinta, Kishor Alo, RTV |
+| Build status | Designed (handling, brakes, cooling simulated) — 0% built |
+| Target | Formula SAE Japan, August 2027 — entry not confirmed yet |
+| Contact | team@tungstenicarus.com |
 
-## Questions and answers
+## Key details
 
-- **Who we are:** An engineering team in Bangladesh building Meghnad, a Formula Student race car, alongside standalone race telemetry software (Mach Daemon). We won bronze at the World Robot Olympiad Asia-Pacific Open Championship 2026 in Hyderabad (3rd in Asia-Pacific, Future Engineers — 149 teams from 25 countries, highest score in the Open round, 1st in Bangladesh) with a self-driving car built from scratch. Led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT). See [Team](https://tungstenicarus.pages.dev/team.md) and [Talos](https://tungstenicarus.pages.dev/builds/talos.md).
-- **What a sponsor gets:** Your name on the car, in every build and race video, and beside the story. 12 places open. Full details are in the deck.
-- **Where the build stands:** Designed — handling, brakes and cooling are already simulated. 0% built. See [Car Specs](https://tungstenicarus.pages.dev/car.md) and the [build log](https://tungstenicarus.pages.dev/log.md).
-- **What Mach Daemon is:** [Mach Daemon](https://tungstenicarus.pages.dev/mach-daemon.md) (https://machd.pages.dev/) is the app we're building alongside the car. It gives any rider or driver the kind of record a racing team keeps. An early version is out now, for Android.
-- **Target:** Formula SAE Japan, August 2027 — an international university race-car engineering competition. Entry not confirmed yet.
-- **The deck:** Write to Sholok at syedsubehsadiksholok@gmail.com.
+- **Who we are:** Tungsten Icarus Racing (Dhaka, Bangladesh) — Syed Subeh-Sadik Sholok (MIST) & Shamman Rahin Shanto (IUT). Engineering Meghnad and Mach Daemon after World Robot Olympiad APAC 2026 Bronze in Hyderabad (3rd, Future Engineers — 149 teams, 25 countries, Open-round high score, 1st in Bangladesh) with a ground-up autonomous car. [Team](https://tungstenicarus.com/team.md) · [Talos](https://tungstenicarus.com/builds/talos.md).
+- **What sponsors get:** Your name on the car, in every build and race video, and beside the story. 12 slots open. Full terms in the deck.
+- **Build status:** Fully designed — handling, brakes and cooling simulated. 0% built. [Car Specs](https://tungstenicarus.com/car.md) · [Build Log](https://tungstenicarus.com/log.md).
+- **Mach Daemon:** [Mach Daemon](https://tungstenicarus.com/mach-daemon.md) (https://machd.pages.dev/) — standalone Android telemetry app (early build live) giving riders and drivers race-team g-g data.
+- **Target:** Formula SAE Japan, August 2027 — international university race-car competition. Entry not confirmed yet.
+- **The deck:** Write to Sholok at team@tungstenicarus.com.
 
 ## Press coverage
 

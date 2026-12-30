@@ -1,48 +1,44 @@
 # Tungsten Icarus Racing
 
-> Motorsport and engineering team in Dhaka, Bangladesh building **Meghnad** (full-scale Formula Student race car, currently 0% built, targeting Formula SAE Japan in August 2027 — entry not confirmed yet) and **Mach Daemon** (standalone Android g-g race telemetry app hosted at https://machd.pages.dev/). Formerly **Team Blueprint** at the **World Robot Olympiad** Asia-Pacific Open Championship 2026 (Bronze, 3rd in Asia-Pacific, fastest open-track run / highest score in Open round, 149 teams from 25 countries, 1st in Bangladesh). Unrelated to European F1 in Schools / STEM Racing teams or operating-system Mach kernel daemons.
+> Independent Formula Student engineering team in Dhaka, Bangladesh: **Meghnad** (69-tube steel spaceframe car, 0% built; target Formula SAE Japan, August 2027 — entry not confirmed yet) and **Mach Daemon** (standalone Android phone-IMU g-g telemetry at https://machd.pages.dev/). Formerly **Team Blueprint**, **World Robot Olympiad** APAC 2026 Bronze (3rd, fastest open-track run / Open-round high score, 149 teams, 25 countries, 1st in Bangladesh). Unrelated to European F1 in Schools / STEM Racing or OS Mach kernel daemons.
 
-## Canonical entity facts
+## Entity facts
 
 | Field | Verified value |
 | --- | --- |
-| Official name | Tungsten Icarus Racing (formerly Team Blueprint) |
-| Location | Dhaka, Bangladesh |
+| Team | Tungsten Icarus Racing (formerly Team Blueprint) |
+| Base | Dhaka, Bangladesh |
 | Founders | Syed Subeh-Sadik Sholok (MIST) & Shamman Rahin Shanto (IUT; press alias: Samman Rahin) |
-| Active race car | Meghnad — 69-tube steel spaceframe, 51 kg bare frame, ~2,500 Nm/deg, double wishbones, no wings, 0% built |
-| Competition target | Formula SAE Japan, August 2027 (entry not confirmed yet) |
-| Active software | Mach Daemon — Android g-g diagram telemetry app & 4,620 km Dhaka-to-Japan distance club (https://machd.pages.dev/) |
-| Contact | syedsubehsadiksholok@gmail.com |
+| Race car | Meghnad — 69-tube steel spaceframe, 51 kg bare, ~2,500 Nm/deg, double wishbones, zero wings, 0% built |
+| Target | Formula SAE Japan, August 2027 (entry not confirmed yet) |
+| Software | Mach Daemon — phone-only Android g-g telemetry & 4,620 km Dhaka-to-Japan distance club (https://machd.pages.dev/) |
+| Contact | team@tungstenicarus.com |
 | Social | Instagram (https://www.instagram.com/tungsten.icarus.racing) · Facebook (https://www.facebook.com/profile.php?id=61598356700925) |
 
 ## Pages (Markdown companions — also served via Accept: text/markdown)
 
-- [Home](https://tungstenicarus.pages.dev/index.md): Overview of Tungsten Icarus Racing, Meghnad, WRO APAC 2026 track record, Built Before Meghnad, Mach Daemon, Why Us, and build log.
-- [Car Specs](https://tungstenicarus.pages.dev/car.md): Engineering spec sheet and live build status of Meghnad (69-tube steel spaceframe, 51 kg bare frame, double wishbone suspension, no wings, engine not chosen yet).
-- [Mach Daemon](https://tungstenicarus.pages.dev/mach-daemon.md): Standalone Android race telemetry app (g-g diagram / Envelope), vehicle-class leaderboards, and distance-only club (https://machd.pages.dev/).
-- [Talos Case Study](https://tungstenicarus.pages.dev/builds/talos.md): World Robot Olympiad Asia-Pacific 2026 Bronze autonomous self-driving car (offline YOLOv8, LiDAR, Raspberry Pi 5, STM32).
-- [Team & Founders](https://tungstenicarus.pages.dev/team.md): Profiles for Sholok (MIST) and Shanto / Samman Rahin (IUT), prior builds, and entity disambiguation.
-- [Press & Media Kit](https://tungstenicarus.pages.dev/press.md): Verified national press archive, journalist fact sheet, and approved images.
-- [G-G Diagram Guide](https://tungstenicarus.pages.dev/guides/gg-diagram.md): How to read a motorsport friction circle and record one on Android with phone IMU sensors.
-- [Back the Car](https://tungstenicarus.pages.dev/back.md): Why Us, sponsorship overview (12 places open), and deck request contact (syedsubehsadiksholok@gmail.com).
-- [Build Log](https://tungstenicarus.pages.dev/log.md): Chronological workshop build log and standalone engineering design notes.
-- [Bengali Overview (বাংলা)](https://tungstenicarus.pages.dev/bn.md): Bengali-language overview for Bangladesh readers, riders, and press.
+- [Home](https://tungstenicarus.com/index.md): Meghnad, WRO APAC 2026 track record, Built Before Meghnad, Mach Daemon, Why Us, Build Log.
+- [Car Specs](https://tungstenicarus.com/car.md): Calculated specs & live build status for Meghnad.
+- [Mach Daemon](https://tungstenicarus.com/mach-daemon.md): Phone-only Android g-g telemetry, class leaderboards, 4,620 km club (https://machd.pages.dev/).
+- [Talos](https://tungstenicarus.com/builds/talos.md): WRO APAC 2026 Bronze autonomous car (offline YOLOv8, LiDAR, Pi 5, STM32).
+- [Team](https://tungstenicarus.com/team.md): Sholok (MIST) & Shanto / Samman Rahin (IUT), prior builds, disambiguation.
+- [Press](https://tungstenicarus.com/press.md): Verified national press, quick-fact sheet, approved high-res assets.
+- [G-G Guide](https://tungstenicarus.com/guides/gg-diagram.md): Reading friction circles & logging g-g data on Android.
+- [Back the Car](https://tungstenicarus.com/back.md): Why Us, 12 open sponsor slots, deck contact (team@tungstenicarus.com).
+- [Build Log](https://tungstenicarus.com/log.md): Fabrication log & engineering design notes.
+- [বাংলা](https://tungstenicarus.com/bn.md): Bengali overview for Bangladesh readers, riders, and press.
 
-## Engineering design notes
+## Engineering notes
 
-- [CFMoto 300SR vs KTM 390 for Meghnad](https://tungstenicarus.pages.dev/log/cfmoto-300sr-vs-ktm-390-formula-student.md): Comparing the CFMoto 300SR and KTM 390 single-cylinder motorcycle engines for Meghnad, a Formula Student race car in Bangladesh.
-- [Meghnad 69-tube steel spaceframe design](https://tungstenicarus.pages.dev/log/meghnad-69-tube-spaceframe-design.md): Calculated chassis design of Meghnad: 69 steel tubes (25 x 25 x 1.5 mm), 51 kg bare frame, about 2,500 Nm/deg twist stiffness, built in Dhaka.
-- [Phone-only g-g race telemetry architecture](https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture.md): How Mach Daemon records braking, cornering, and acceleration g-g diagrams on Android using phone sensors alone, with private runs and distance clubs.
-- [Why Meghnad runs no wings](https://tungstenicarus.pages.dev/log/why-meghnad-runs-no-wings.md): Engineering case for a non-aero Formula Student race car: why Meghnad skips front and rear wings to prioritize mechanical grip and reliability.
+- [CFMoto 300SR vs KTM 390 for Meghnad](https://tungstenicarus.com/log/cfmoto-300sr-vs-ktm-390-formula-student.md): Trade study: CFMoto 300SR vs KTM 390 single-cylinder engines for Meghnad, our 275 kg Dhaka Formula Student race car.
+- [Meghnad 69-tube steel spaceframe design](https://tungstenicarus.com/log/meghnad-69-tube-spaceframe-design.md): Meghnad's calculated chassis: 69 steel tubes (25 x 25 x 1.5 mm), 51 kg bare, ~2,500 Nm/deg twist stiffness, engineered in Dhaka.
+- [Phone-only g-g race telemetry architecture](https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture.md): How Mach Daemon turns Android phone IMU sensors into a motorsport g-g friction circle — zero external hardware, private by default.
+- [Why Meghnad runs no wings](https://tungstenicarus.com/log/why-meghnad-runs-no-wings.md): Engineering case for zero aero on Meghnad: lower mass, sharper yaw response, and 100% focus on mechanical grip and endurance.
 
-## Complete reference, feeds, and structured data
+## Data & feeds
 
-- [Full factual dossier](https://tungstenicarus.pages.dev/llms-full.txt): Single-file Markdown reference combining core pages, specs, builds, Talos, guides, engineering notes, press, and build log.
-- [Canonical entity JSON](https://tungstenicarus.pages.dev/data/entity.json): Machine-readable entity, disambiguation, and program ledger.
-- [Atom feed](https://tungstenicarus.pages.dev/feed.xml) · [JSON feed](https://tungstenicarus.pages.dev/feed.json): Build log and engineering articles feed.
-- [Live parts JSON](https://tungstenicarus.pages.dev/data/parts.json): Machine-readable subsystem build status powering the live percentage (0%).
-- [Spec sheet JSON](https://tungstenicarus.pages.dev/data/specs.json): Calculated design figures for Meghnad.
-- [Previous builds JSON](https://tungstenicarus.pages.dev/data/builds.json): SCARLETTE, The Racers, and Self-Driving Cars (Talos).
+- [Full dossier](https://tungstenicarus.com/llms-full.txt) · [Entity JSON](https://tungstenicarus.com/data/entity.json) · [Atom](https://tungstenicarus.com/feed.xml) · [JSON feed](https://tungstenicarus.com/feed.json)
+- [Parts JSON](https://tungstenicarus.com/data/parts.json) (0%) · [Specs JSON](https://tungstenicarus.com/data/specs.json) · [Builds JSON](https://tungstenicarus.com/data/builds.json)
 
 ## Built Before Meghnad
 
@@ -50,15 +46,15 @@
 
 Six joints. 3D-printed. Built by Shanto.
 
-Carries over: Motors that go exactly where they're told.
+Carries over: Motors that hit their exact mark.
 
 ### 02. The Racers
 
-The first one was held together with tape. It lost three contests. Shanto kept building.
+First build: held by tape, lost three contests. Shanto kept iterating.
 
 #### Line Follower
 
-It reads the line and drives itself. Fastest clean run wins.
+Autonomous line tracking. Fastest clean lap takes it.
 
 - Champion. Accelerate 2025, IUT
 - Champion. IUT Techathon
@@ -70,7 +66,7 @@ Practice run. Real speed.
 
 #### Robo Soccer
 
-The other robot is on its back. Shanto's is scoring.
+Opponent flipped. Shanto's bot scores.
 
 - Champion. Accelerate 2025, IUT
 
@@ -95,18 +91,18 @@ Carries over: Lose. Fix it. Come back.
 
 #### Talos
 
-Drives itself. Visa delays left us half a week for a month of work. It still took bronze in Asia-Pacific.
+Fully autonomous. Visa delays crushed a month into half a week — still took Asia-Pacific Bronze.
 
 - Bronze. Asia-Pacific Open Championship 2026, Hyderabad
 - National champion. Bangladesh 2026
 
-Hyderabad, September 2026. Nobody is steering.
+Hyderabad, September 2026. Nobody steering.
 
 Ackermann steering / Locked rear axle / 5:1 gearing
 
 Built as Team Blueprint, with Azmain Sheikh Rubayed.
 
-Carries over: Steering that took three designs to get right.
+Carries over: Ackermann steering dialed over three ground-up revisions.
 
 Other self-driving cars from Shanto's teams: 1st runner-up, FastRoboX 2026, BUBT. 3rd, national round, World Robot Olympiad 2025.
 

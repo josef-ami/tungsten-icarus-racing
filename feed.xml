@@ -1,52 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <id>https://tungstenicarus.pages.dev/</id>
+  <id>https://tungstenicarus.com/</id>
   <title>Tungsten Icarus Racing — Meghnad Build Log &amp; Engineering Notes</title>
-  <subtitle>Chronological build log and engineering articles for Meghnad (Formula Student race car, Dhaka, Bangladesh) and Mach Daemon telemetry.</subtitle>
-  <link href="https://tungstenicarus.pages.dev/feed.xml" rel="self" type="application/atom+xml"/>
-  <link href="https://tungstenicarus.pages.dev/log" rel="alternate" type="text/html"/>
+  <subtitle>Unfiltered build log and engineering notes for Meghnad (Formula Student, Dhaka) and Mach Daemon telemetry.</subtitle>
+  <link href="https://tungstenicarus.com/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://tungstenicarus.com/log" rel="alternate" type="text/html"/>
   <updated>2026-12-30T00:00:00Z</updated>
   <author><name>Tungsten Icarus Racing</name></author>
   <entry>
-    <id>https://tungstenicarus.pages.dev/log/cfmoto-300sr-vs-ktm-390-formula-student</id>
+    <id>https://tungstenicarus.com/log/cfmoto-300sr-vs-ktm-390-formula-student</id>
     <title>CFMoto 300SR vs KTM 390 for Meghnad</title>
-    <link href="https://tungstenicarus.pages.dev/log/cfmoto-300sr-vs-ktm-390-formula-student" rel="alternate" type="text/html"/>
+    <link href="https://tungstenicarus.com/log/cfmoto-300sr-vs-ktm-390-formula-student" rel="alternate" type="text/html"/>
     <published>2026-12-30T00:00:00Z</published>
     <updated>2026-12-30T00:00:00Z</updated>
     <author><name>Tungsten Icarus Racing</name></author>
-    <summary>Meghnad's engine has not been chosen yet. Tungsten Icarus Racing is weighing two single-cylinder motorcycle platforms—the CFMoto 300SR and the KTM 390—for our 275 kg chain-drive Formula Student race car in Dhaka, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).</summary>
+    <summary>Engine unchosen. Weighing two single-cylinders — CFMoto 300SR vs KTM 390 — for Meghnad (~275 kg, chain drive, Dhaka; target Formula SAE Japan, August 2027 — entry not confirmed yet).</summary>
   </entry>
   <entry>
-    <id>https://tungstenicarus.pages.dev/log/meghnad-69-tube-spaceframe-design</id>
+    <id>https://tungstenicarus.com/log/meghnad-69-tube-spaceframe-design</id>
     <title>Meghnad 69-tube steel spaceframe design</title>
-    <link href="https://tungstenicarus.pages.dev/log/meghnad-69-tube-spaceframe-design" rel="alternate" type="text/html"/>
+    <link href="https://tungstenicarus.com/log/meghnad-69-tube-spaceframe-design" rel="alternate" type="text/html"/>
     <published>2026-12-30T00:00:00Z</published>
     <updated>2026-12-30T00:00:00Z</updated>
     <author><name>Shamman Rahin Shanto</name></author>
-    <summary>Meghnad is built around a 69-tube steel spaceframe engineered in Dhaka, Bangladesh by Tungsten Icarus Racing: 25 x 25 x 1.5 mm main tubes, 51 kg bare frame mass, and about 2,500 Nm per degree of calculated torsional stiffness, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).</summary>
+    <summary>69-tube steel spaceframe engineered in Dhaka by Tungsten Icarus Racing: 25 x 25 x 1.5 mm main tubes, 51 kg bare, ~2,500 Nm/deg calculated stiffness. Target: Formula SAE Japan, August 2027 (entry not confirmed yet).</summary>
   </entry>
   <entry>
-    <id>https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture</id>
+    <id>https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture</id>
     <title>Phone-only g-g race telemetry architecture</title>
-    <link href="https://tungstenicarus.pages.dev/log/phone-imu-gg-telemetry-architecture" rel="alternate" type="text/html"/>
+    <link href="https://tungstenicarus.com/log/phone-imu-gg-telemetry-architecture" rel="alternate" type="text/html"/>
     <published>2026-12-30T00:00:00Z</published>
     <updated>2026-12-30T00:00:00Z</updated>
     <author><name>Syed Subeh-Sadik Sholok</name></author>
-    <summary>Mach Daemon is an Android race telemetry app engineered by Tungsten Icarus Racing (web hub at machd.pages.dev) that records braking, cornering, and acceleration g-g diagrams on any motorcycle or car using only smartphone IMU sensors, keeping individual rides private by default alongside a separate distance-only club.</summary>
+    <summary>Mach Daemon (machd.pages.dev) turns Android phone IMU sensors into a motorsport g-g friction circle on any bike or car — zero external hardware, private by default, alongside a separate distance-only club.</summary>
   </entry>
   <entry>
-    <id>https://tungstenicarus.pages.dev/log/why-meghnad-runs-no-wings</id>
+    <id>https://tungstenicarus.com/log/why-meghnad-runs-no-wings</id>
     <title>Why Meghnad runs no wings</title>
-    <link href="https://tungstenicarus.pages.dev/log/why-meghnad-runs-no-wings" rel="alternate" type="text/html"/>
+    <link href="https://tungstenicarus.com/log/why-meghnad-runs-no-wings" rel="alternate" type="text/html"/>
     <published>2026-12-30T00:00:00Z</published>
     <updated>2026-12-30T00:00:00Z</updated>
     <author><name>Syed Subeh-Sadik Sholok</name></author>
-    <summary>Meghnad runs zero aerodynamic wings by deliberate design choice. By eliminating front and rear wings, Tungsten Icarus Racing keeps mass near 275 kg, avoids fragile composite mounts, and puts 100% of our two-person engineering budget into a stiff steel spaceframe, double wishbones, brakes, and cooling for Formula SAE Japan 2027 (entry not confirmed yet).</summary>
+    <summary>Zero wings by deliberate choice. Skipping aero holds mass near ~275 kg, kills fragile composite mounts, and puts 100% of two builders' hours into spaceframe, wishbones, brakes, and cooling for Formula SAE Japan 2027 (entry not confirmed yet).</summary>
   </entry>
   <entry>
-    <id>https://tungstenicarus.pages.dev/log#2026-12-27</id>
+    <id>https://tungstenicarus.com/log#2026-12-27</id>
     <title>Workshop Log — 27 December 2026</title>
-    <link href="https://tungstenicarus.pages.dev/log#2026-12-27" rel="alternate" type="text/html"/>
+    <link href="https://tungstenicarus.com/log#2026-12-27" rel="alternate" type="text/html"/>
     <published>2026-12-27T00:00:00Z</published>
     <updated>2026-12-27T00:00:00Z</updated>
     <author><name>Tungsten Icarus Racing</name></author>

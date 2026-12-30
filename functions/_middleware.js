@@ -4,7 +4,7 @@
 // - Implements proactive Accept: text/markdown content negotiation for AI agents using pre-rendered .md companions
 // - Emits Vary: Accept, Link (alternate markdown / canonical), Content-Signal, and X-Markdown-Tokens headers
 
-const PROD_HOST = 'tungstenicarus.pages.dev';
+const PROD_HOST = 'tungstenicarus.com';
 
 const MD_ROUTES = new Map([
   ['/', '/index.md'],

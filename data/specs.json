@@ -1,14 +1,14 @@
 {
   "heading": "Spec Sheet",
-  "note": "Design figures. Calculated, not measured. Each one changes when the real part exists.",
+  "note": "Calculated design targets — not measured. Updated as real steel hits the scales.",
   "groups": [
     {
       "group": "Chassis",
       "items": [
-        { "label": "Frame", "value": "Steel tube space frame, 69 tubes" },
+        { "label": "Frame", "value": "69-tube steel spaceframe" },
         { "label": "Main tube", "value": "25 × 25 × 1.5 mm" },
         { "label": "Bare frame", "value": "51 kg" },
-        { "label": "Twist stiffness", "value": "About 2,500 Nm per degree" }
+        { "label": "Twist stiffness", "value": "~2,500 Nm/deg" }
       ]
     },
     {
@@ -21,7 +21,7 @@
     {
       "group": "Weight",
       "items": [
-        { "label": "Without driver", "value": "About 275 kg" },
+        { "label": "Without driver", "value": "~275 kg" },
         { "label": "Front / rear, with driver", "value": "50 / 50" }
       ]
     },
@@ -29,20 +29,20 @@
       "group": "Suspension",
       "items": [
         { "label": "Type", "value": "Double wishbones, all four corners" },
-        { "label": "Wheel travel", "value": "25 mm up, 25 mm down" },
+        { "label": "Wheel travel", "value": "25 mm bump / 25 mm droop" },
         { "label": "Rear anti-roll bar", "value": "Adjustable" }
       ]
     },
     {
       "group": "Wheels",
       "items": [
-        { "label": "Tyres", "value": "18 × 6 inch slicks on 10 inch rims" }
+        { "label": "Tyres", "value": "18 × 6 in slicks, 10 in rims" }
       ]
     },
     {
       "group": "Steering",
       "items": [
-        { "label": "Full lock, inside / outside wheel", "value": "30° / 22°" }
+        { "label": "Full lock, inside / outside", "value": "30° / 22°" }
       ]
     },
     {
@@ -79,7 +79,7 @@
   ],
   "enginePrompt": {
     "heading": "Which engine?",
-    "text": "CFMoto 300SR or KTM 390. Tell us on Instagram.",
+    "text": "CFMoto 300SR or KTM 390 — vote on Instagram",
     "url": "https://www.instagram.com/tungsten.icarus.racing"
   }
 }

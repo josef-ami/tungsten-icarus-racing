@@ -184,5 +184,5 @@ Disallow: /private/
 Disallow: /tests/
 Disallow: /scripts/
 
-Sitemap: https://tungstenicarus.pages.dev/sitemap.xml
-Sitemap: https://tungstenicarus.pages.dev/video-sitemap.xml
+Sitemap: https://tungstenicarus.com/sitemap.xml
+Sitemap: https://tungstenicarus.com/video-sitemap.xml

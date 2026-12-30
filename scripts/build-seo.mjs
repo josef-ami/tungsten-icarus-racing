@@ -814,7 +814,7 @@ const meghnadNode = {
   name: 'Meghnad',
   vehicleConfiguration: 'Formula Student race car',
   manufacturer: { '@id': ORG_ID },
-  description: `Full-scale Formula Student race car designed in Dhaka, Bangladesh: 69-tube steel spaceframe (51 kg bare frame, ~2,500 Nm/deg calculated stiffness), double wishbones at all four corners, 10-inch rims with 18-inch slicks, steering (30°/22°) and seat drawn, engine not chosen yet (CFMoto 300SR or KTM 390), no wings. Currently ${pct}% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).`,
+  description: `Full-scale Formula Student race car engineered in Dhaka: 69-tube steel spaceframe (51 kg bare, ~2,500 Nm/deg calculated), four-corner double wishbones, 10 in rims, 18 in slicks, 30°/22° steering, CAD seat, engine unchosen (CFMoto 300SR or KTM 390), zero wings. ${pct}% built; target Formula SAE Japan, August 2027 (entry not confirmed yet).`,
   image: `${origin}/img/share-car.jpg`,
   url: `${origin}/car`,
   additionalProperty: specAdditionalProperties,
@@ -832,13 +832,13 @@ const machDaemonNode = {
   url: `${origin}/mach-daemon`,
   screenshot: `${origin}/img/share-mach-daemon.jpg`,
   description:
-    'Standalone Android race telemetry app by Tungsten Icarus Racing (web hub at machd.pages.dev) recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone, with optional leaderboards by vehicle class and a separate distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad.',
+    'Standalone Android race telemetry engineered by Tungsten Icarus Racing (machd.pages.dev): phone IMU sensors alone log braking, cornering and acceleration (g-g Envelope) on any motorcycle or car, with optional vehicle-class leaderboards and a separate 4,620 km Dhaka-to-Tokoname, Aichi, Japan distance club. Planned for Meghnad.',
   featureList: [
-    'Braking, cornering, and acceleration g-g diagram (Envelope) recording',
-    'Phone-only IMU sensors with no external logger required',
-    'Works on any motorcycle or car',
-    'Private-by-default runs with optional vehicle-class leaderboards',
-    'Separate distance-only club (4,620 km Dhaka to Tokoname, Aichi, Japan)',
+    'Braking, cornering, and acceleration g-g Envelope logging',
+    'Phone IMU only — zero external logger',
+    'Any motorcycle or car',
+    'Private-by-default runs; optional vehicle-class leaderboards',
+    'Separate 4,620 km Dhaka-to-Tokoname, Aichi, Japan distance club',
   ],
   offers: {
     '@type': 'Offer',
@@ -856,14 +856,14 @@ const talosNode = {
   vehicleConfiguration: 'Autonomous self-driving competition vehicle (World Robot Olympiad Future Engineers)',
   manufacturer: { '@id': ORG_ID },
   description:
-    'Autonomous self-driving car built in Dhaka, Bangladesh as Team Blueprint (Syed Subeh-Sadik Sholok, Shamman Rahin Shanto, and Azmain Sheikh Rubayed) running onboard YOLOv8 vision, LiDAR, Raspberry Pi 5, and STM32 with no cloud link. Won 1st in Bangladesh and 3rd (Bronze, fastest open-track run / highest score in Open round) across 149 teams from 25 countries at the World Robot Olympiad Asia-Pacific Open Championship 2026 in Hyderabad.',
+    'Ground-up autonomous racer engineered in Dhaka as Team Blueprint (Syed Subeh-Sadik Sholok, Shamman Rahin Shanto, Azmain Sheikh Rubayed): offline YOLOv8 vision, LiDAR, Raspberry Pi 5, STM32 — zero cloud. 1st in Bangladesh and 3rd (Bronze, fastest open-track run / Open-round high score, 149 teams, 25 countries) at World Robot Olympiad APAC 2026, Hyderabad.',
   image: `${origin}/img/share-talos.jpg`,
   url: `${origin}/builds/talos`,
   additionalProperty: [
-    { '@type': 'PropertyValue', name: 'Steering', value: 'Ackermann steering' },
+    { '@type': 'PropertyValue', name: 'Steering', value: 'Ackermann steering (3 iterations)' },
     { '@type': 'PropertyValue', name: 'Drive', value: 'Locked rear axle, 5:1 gearing' },
-    { '@type': 'PropertyValue', name: 'Compute & Sensors', value: 'Onboard YOLOv8 vision, LiDAR, Raspberry Pi 5, STM32 (offline)' },
-    { '@type': 'PropertyValue', name: 'Competition Result', value: 'Bronze (3rd in Asia-Pacific, 1st in Bangladesh), WRO APAC 2026 Hyderabad' },
+    { '@type': 'PropertyValue', name: 'Compute & Sensors', value: 'Offline YOLOv8 vision, LiDAR, Raspberry Pi 5, STM32 (zero cloud)' },
+    { '@type': 'PropertyValue', name: 'Competition Result', value: 'Bronze (3rd Asia-Pacific, 1st Bangladesh), WRO APAC 2026 Hyderabad' },
   ],
 };
 
@@ -1042,39 +1042,39 @@ const talosProject = buildsData.builds.find(b => b.id === 'talos')?.projects?.[0
 const talosGallery = talosProject?.gallery || [];
 
 const talosMainHtml = `  <section class="page-block">
-    <h1>Talos — Autonomous Self-Driving Car (WRO 2026 Bronze)</h1>
-    <p class="page-bluf">Talos is the autonomous self-driving competition vehicle engineered in Dhaka, Bangladesh by Team Blueprint — Syed Subeh-Sadik Sholok (MIST), Shamman Rahin Shanto (IUT, credited in press as Samman Rahin), and Azmain Sheikh Rubayed (Northern University Bangladesh). Running offline YOLOv8 vision, LiDAR, Raspberry Pi 5, and STM32 with no cloud link, Talos won 1st in Bangladesh and 3rd (Bronze, fastest open-track run / highest score in the Open round) across 149 teams from 25 countries at the World Robot Olympiad Asia-Pacific Open Championship 2026 in Hyderabad.</p>
+    <h1>Talos — Autonomous Car (WRO 2026 Bronze)</h1>
+    <p class="page-bluf">Ground-up autonomous racer built in Dhaka by Team Blueprint — Syed Subeh-Sadik Sholok (MIST), Shamman Rahin Shanto (IUT; press: Samman Rahin), and Azmain Sheikh Rubayed (Northern University Bangladesh). 1st in Bangladesh; World Robot Olympiad APAC 2026 Bronze in Hyderabad.</p>
 
     <div class="video-frame">
       <video controls playsinline muted preload="metadata" poster="/img/builds/talos-run-still.webp" width="624" height="256" aria-label="Talos navigating past coloured pillars on the competition track in Hyderabad">
         <source src="/img/builds/talos-run.mp4" type="video/mp4">
       </video>
-      <p class="page-note">Hyderabad, September 2026. Nobody is steering. Visa delays left half a week for a month of work; we built a practice track at home and another beside our hotel in Hyderabad.</p>
+      <p class="page-note">Hyderabad, September 2026. Nobody steering. Visa delays crushed a month into half a week — built practice tracks at home and outside our Hyderabad hotel.</p>
     </div>
 
-    <h2>Engineering architecture</h2>
+    <h2>Architecture</h2>
     <div class="spec-table-wrap">
       <table class="spec-table">
         <thead>
           <tr>
             <th scope="col">Subsystem</th>
-            <th scope="col">Verified specification</th>
+            <th scope="col">Verified spec</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Steering</td><td>Ackermann steering geometry (took three design iterations to dial in)</td></tr>
-          <tr><td>Drivetrain</td><td>Locked rear axle with 5:1 gearing</td></tr>
-          <tr><td>Perception</td><td>Onboard camera running offline YOLOv8 computer vision + LiDAR below</td></tr>
-          <tr><td>Compute &amp; control</td><td>Raspberry Pi 5 paired with STM32 microcontroller — zero cloud dependency</td></tr>
-          <tr><td>Competition category</td><td>World Robot Olympiad (WRO) Future Engineers 2026</td></tr>
-          <tr><td>Bangladesh national round</td><td>1st place (National Champion, Bangladesh 2026)</td></tr>
-          <tr><td>Asia-Pacific Open Championship</td><td>3rd place (Bronze), fastest open-track run / highest score in the Open round — 149 teams from 25 countries, Hyderabad</td></tr>
+          <tr><td>Steering</td><td>Ackermann — dialed over 3 ground-up revisions</td></tr>
+          <tr><td>Drivetrain</td><td>Locked rear axle, 5:1 gearing</td></tr>
+          <tr><td>Perception</td><td>Offline YOLOv8 camera + lower-mounted LiDAR</td></tr>
+          <tr><td>Compute</td><td>Raspberry Pi 5 + STM32 — zero cloud</td></tr>
+          <tr><td>Category</td><td>World Robot Olympiad (WRO) Future Engineers 2026</td></tr>
+          <tr><td>Bangladesh</td><td>1st — National Champion 2026</td></tr>
+          <tr><td>Asia-Pacific</td><td>3rd (Bronze), fastest open-track run / Open-round high score — 149 teams, 25 countries, Hyderabad</td></tr>
           <tr><td>Builders</td><td>Team Blueprint: Syed Subeh-Sadik Sholok (MIST), Shamman Rahin Shanto / Samman Rahin (IUT), Azmain Sheikh Rubayed (NUB)</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Hardware gallery</h2>
+    <h2>Hardware</h2>
     <div class="talos-gallery-grid">
 ${talosGallery
   .map(
@@ -1086,16 +1086,16 @@ ${talosGallery
   .join('\n')}
     </div>
 
-    <h2>From Talos to Meghnad and Mach Daemon</h2>
-    <p class="page-note">After the World Robot Olympiad Asia-Pacific Open Championship 2026 podium, Sholok and Shanto founded <a href="/team">Tungsten Icarus Racing</a> in Dhaka to take the same hardware, steering, embedded-systems, and deadline discipline to full scale: <a href="/car">Meghnad</a> (a 69-tube steel spaceframe Formula Student race car targeting Formula SAE Japan in August 2027 — entry not confirmed yet) and <a href="/mach-daemon">Mach Daemon</a> (a standalone Android g-g race telemetry app). Read the verified national media reports in our <a href="/press">press archive</a>, follow fabrication in the <a href="/log">build log</a>, or review open sponsorship slots on <a href="/back">Back the Car</a>.</p>
+    <h2>Next: Meghnad &amp; Mach Daemon</h2>
+    <p class="page-note">Post-Hyderabad, Sholok and Shanto founded <a href="/team">Tungsten Icarus Racing</a> in Dhaka to build full-scale motorsport hardware: <a href="/car">Meghnad</a> (69-tube Formula Student car; Formula SAE Japan, August 2027 — entry not confirmed yet) and <a href="/mach-daemon">Mach Daemon</a>. <a href="/press">Press</a> · <a href="/log">Log</a> · <a href="/back">Back the Car</a>.</p>
   </section>`;
 
 const teamMainHtml = `  <section class="page-block">
     <h1>Team &amp; Founders — Tungsten Icarus Racing</h1>
-    <p class="page-bluf">Tungsten Icarus Racing is an independent Formula Student motorsport and engineering team based in Dhaka, Bangladesh, founded by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT). Formerly Team Blueprint at the World Robot Olympiad Asia-Pacific Open Championship 2026 (Bronze, 3rd in Asia-Pacific, Future Engineers), we are building Meghnad — a full-scale Formula Student race car targeting Formula SAE Japan in August 2027 (entry not confirmed yet) — alongside Mach Daemon, an Android race telemetry app.</p>
+    <p class="page-bluf">Independent Dhaka Formula Student team founded by Syed Subeh-Sadik Sholok (MIST) &amp; Shamman Rahin Shanto (IUT) — formerly Team Blueprint (World Robot Olympiad APAC 2026 Bronze, 3rd, Future Engineers). Engineering Meghnad (Formula SAE Japan, August 2027 — entry not confirmed yet) and Mach Daemon telemetry.</p>
 
     <div class="callout-box">
-      <p><strong>Entity disambiguation:</strong> Tungsten Icarus Racing is a full-scale Formula Student and motorsport engineering outfit in Dhaka, Bangladesh. We are unrelated to European F1 in Schools or STEM Racing miniature-car teams, and our Android telemetry app <a href="/mach-daemon">Mach Daemon</a> (hosted at <a href="${escapeAttr(machDaemonOrigin)}/" target="_blank" rel="noopener noreferrer">machd.pages.dev</a>) is motorsport software unrelated to operating-system Mach kernel daemons.</p>
+      <p><strong>Disambiguation:</strong> Full-scale Formula Student team in Dhaka — unrelated to European F1 in Schools or STEM Racing. <a href="/mach-daemon">Mach Daemon</a> (<a href="${escapeAttr(machDaemonOrigin)}/" target="_blank" rel="noopener noreferrer">machd.pages.dev</a>) is motorsport telemetry, unrelated to OS Mach kernel daemons.</p>
     </div>
 
     <h2>Founders</h2>
@@ -1105,12 +1105,12 @@ const teamMainHtml = `  <section class="page-block">
           <tr>
             <th scope="col">Founder</th>
             <th scope="col">University</th>
-            <th scope="col">Verified background &amp; press aliases</th>
+            <th scope="col">Track record &amp; aliases</th>
           </tr>
         </thead>
         <tbody>
-          <tr id="sholok"><td>Syed Subeh-Sadik Sholok</td><td><a href="https://mist.ac.bd/" target="_blank" rel="noopener noreferrer">Military Institute of Science and Technology (MIST)</a></td><td>Co-founder, Tungsten Icarus Racing; co-builder of <a href="/builds/talos">Talos</a> (World Robot Olympiad APAC 2026 Bronze as Team Blueprint).</td></tr>
-          <tr id="shanto"><td>Shamman Rahin Shanto</td><td><a href="https://www.iutoic-dhaka.edu/" target="_blank" rel="noopener noreferrer">Islamic University of Technology (IUT)</a></td><td>Co-founder, Tungsten Icarus Racing; credited in WRO 2026 press and WRO Bangladesh records as <strong>Samman Rahin</strong>. Builder of SCARLETTE (6-joint robot arm), championship line-follower/robo-soccer/RC racing robots, and <a href="/builds/talos">Talos</a>.</td></tr>
+          <tr id="sholok"><td>Syed Subeh-Sadik Sholok</td><td><a href="https://mist.ac.bd/" target="_blank" rel="noopener noreferrer">Military Institute of Science and Technology (MIST)</a></td><td>Co-founder; co-builder of <a href="/builds/talos">Talos</a> (WRO APAC 2026 Bronze, Team Blueprint).</td></tr>
+          <tr id="shanto"><td>Shamman Rahin Shanto</td><td><a href="https://www.iutoic-dhaka.edu/" target="_blank" rel="noopener noreferrer">Islamic University of Technology (IUT)</a></td><td>Co-founder; press &amp; WRO Bangladesh alias: <strong>Samman Rahin</strong>. Builder of SCARLETTE (6-joint robot arm), championship line-follower/robo-soccer/RC racers, and <a href="/builds/talos">Talos</a>.</td></tr>
         </tbody>
       </table>
     </div>
@@ -1127,45 +1127,45 @@ const teamMainHtml = `  <section class="page-block">
     </div>
 
     <h2>Why our own team?</h2>
-    <p class="page-note">Committees make minutes. We make race cars. Running a two-person independent team means sponsors speak directly with the people designing, cutting, welding, and coding the car, with every step published in the public <a href="/log">build log</a> and monthly spending reports for backers.</p>
+    <p class="page-note">Committees make minutes. We make race cars. Two engineers design, cut, weld and code every system — direct sponsor line, public <a href="/log">build log</a>, monthly spending reports.</p>
 
-    <h2>Previous hardware track record</h2>
+    <h2>Hardware track record</h2>
     <dl class="qa-list">
       <div>
         <dt>01. SCARLETTE, the robot arm</dt>
-        <dd>Six joints. 3D-printed. Built by Shanto. Carries over: motors that go exactly where they are told.</dd>
+        <dd>Six joints. 3D-printed. Built by Shanto. Carryover: motors hitting exact marks.</dd>
       </div>
       <div>
         <dt>02. The Racers (Team Blueprint, IUT)</dt>
-        <dd>Line Follower (Champion at Accelerate 2025 IUT &amp; IUT Techathon; 1st runner-up at IGNITION 2026 KUET; 2nd runner-up at Traction BRAC University; 3rd at Techatron UAP), Robo Soccer (Champion at Accelerate 2025 IUT), RC Racing (Champion at Accelerate 2025 IUT; 2nd in Death Race at IUT Techathon), and Robo Sumo Champion at CYBERNAUTS 2026 NSU.</dd>
+        <dd>Line Follower (Champion: Accelerate 2025 IUT, IUT Techathon; 1st runner-up: IGNITION 2026 KUET; 2nd runner-up: Traction BRAC University; 3rd: Techatron UAP), Robo Soccer (Champion: Accelerate 2025 IUT), RC Racing (Champion: Accelerate 2025 IUT; 2nd, Death Race: IUT Techathon), Robo Sumo (Champion: CYBERNAUTS 2026 NSU).</dd>
       </div>
       <div>
         <dt>03. Self-Driving Cars — Talos</dt>
-        <dd>Built with Azmain Sheikh Rubayed (Northern University Bangladesh): 1st in Bangladesh and Bronze (3rd in Asia-Pacific, fastest open-track run) at the World Robot Olympiad Asia-Pacific Open Championship 2026. Inspect the full <a href="/builds/talos">Talos case study</a> and <a href="/press">verified press coverage</a>.</dd>
+        <dd>With Azmain Sheikh Rubayed (Northern University Bangladesh): 1st Bangladesh, Bronze (3rd APAC, fastest open-track run), World Robot Olympiad APAC 2026. <a href="/builds/talos">Case study</a> · <a href="/press">Press</a>.</dd>
       </div>
     </dl>
 
     <div class="page-links">
-      <a href="/">Home Overview</a>
-      <a href="/car">Meghnad Car Specs</a>
-      <a href="/mach-daemon">Mach Daemon App</a>
-      <a href="/press">Press &amp; Media Kit</a>
+      <a href="/">Home</a>
+      <a href="/car">Car Specs</a>
+      <a href="/mach-daemon">Mach Daemon</a>
+      <a href="/press">Press</a>
       <a href="/back">Back the Car</a>
     </div>
   </section>`;
 
 const pressMainHtml = `  <section class="page-block">
-    <h1>Press Coverage &amp; Media Kit</h1>
-    <p class="page-bluf">Verified national and international media coverage of the Tungsten Icarus Racing founders (formerly Team Blueprint) winning Bronze at the World Robot Olympiad Asia-Pacific Open Championship 2026 in Hyderabad, plus downloadable high-resolution images and verified facts for journalists covering Meghnad and Mach Daemon.</p>
+    <h1>Press &amp; Media Kit</h1>
+    <p class="page-bluf">Verified coverage of our World Robot Olympiad APAC 2026 Bronze run in Hyderabad (Team Blueprint), quick facts, and approved assets for Meghnad &amp; Mach Daemon.</p>
 
-    <h2>Verified published articles</h2>
+    <h2>Published coverage</h2>
     <div class="spec-table-wrap">
       <table class="spec-table">
         <thead>
           <tr>
             <th scope="col">Outlet</th>
             <th scope="col">Date</th>
-            <th scope="col">Article &amp; verified summary</th>
+            <th scope="col">Article &amp; summary</th>
           </tr>
         </thead>
         <tbody>
@@ -1175,32 +1175,32 @@ ${(site.press || [])
       `          <tr><td>${escapeHtml(item.outlet)}</td><td>${escapeHtml(item.dateLabel)}</td><td><a href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer"${item.inLanguage === 'bn' ? ' lang="bn"' : ''}>${escapeHtml(item.headline)}</a><br>${escapeHtml(item.summary)}</td></tr>`
   )
   .join('\n')}
-          <tr><td>Additional outlets</td><td>2026</td><td>Recorded by <a href="${escapeAttr(site.wroBangladeshUrl)}" target="_blank" rel="noopener noreferrer">World Robot Olympiad Bangladesh (wrobd.org)</a> and covered by Bigganchinta, Kishor Alo, and RTV.</td></tr>
+          <tr><td>Other outlets</td><td>2026</td><td><a href="${escapeAttr(site.wroBangladeshUrl)}" target="_blank" rel="noopener noreferrer">WRO Bangladesh (wrobd.org)</a> · Bigganchinta · Kishor Alo · RTV.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Journalist quick-fact sheet</h2>
+    <h2>Fact sheet</h2>
     <div class="spec-table-wrap">
       <table class="spec-table">
         <thead>
           <tr>
-            <th scope="col">Fact</th>
+            <th scope="col">Field</th>
             <th scope="col">Verified detail</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Team name</td><td>Tungsten Icarus Racing (formerly Team Blueprint at WRO 2026)</td></tr>
-          <tr><td>Location</td><td>Dhaka, Bangladesh</td></tr>
-          <tr><td>Founders</td><td>Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT; credited in WRO 2026 press as Samman Rahin)</td></tr>
-          <tr><td>Active race car</td><td><a href="/car">Meghnad</a> — 69-tube steel spaceframe Formula Student race car, currently <span data-percent>${pct}%</span> built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet)</td></tr>
-          <tr><td>Active software</td><td><a href="/mach-daemon">Mach Daemon</a> — Android g-g race telemetry app and 4,620 km Dhaka-to-Japan distance club (<a href="${escapeAttr(machDaemonOrigin)}/" target="_blank" rel="noopener noreferrer">machd.pages.dev</a>)</td></tr>
-          <tr><td>Media &amp; sponsor contact</td><td><a href="mailto:${escapeAttr(site.email)}">${escapeHtml(site.email)}</a></td></tr>
+          <tr><td>Team</td><td>Tungsten Icarus Racing (formerly Team Blueprint, WRO 2026)</td></tr>
+          <tr><td>Base</td><td>Dhaka, Bangladesh</td></tr>
+          <tr><td>Founders</td><td>Syed Subeh-Sadik Sholok (MIST) &amp; Shamman Rahin Shanto (IUT; press: Samman Rahin)</td></tr>
+          <tr><td>Race car</td><td><a href="/car">Meghnad</a> — 69-tube steel spaceframe Formula Student car, <span data-percent>${pct}%</span> built; Formula SAE Japan, Aug 2027 (entry not confirmed yet)</td></tr>
+          <tr><td>Software</td><td><a href="/mach-daemon">Mach Daemon</a> — Android g-g telemetry &amp; 4,620 km Dhaka–Japan club (<a href="${escapeAttr(machDaemonOrigin)}/" target="_blank" rel="noopener noreferrer">machd.pages.dev</a>)</td></tr>
+          <tr><td>Contact</td><td><a href="mailto:${escapeAttr(site.email)}">${escapeHtml(site.email)}</a></td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Approved high-resolution media assets</h2>
+    <h2>Approved assets</h2>
     <div class="talos-gallery-grid">
       <figure>
         <img src="/img/crew/podium.webp" alt="Sholok, Azmain Sheikh Rubayed and Shanto on the World Robot Olympiad APAC 2026 podium holding the flag of Bangladesh" width="825" height="715" loading="lazy" decoding="async">
@@ -1208,25 +1208,25 @@ ${(site.press || [])
       </figure>
       <figure>
         <img src="/img/dawn/wide/fallback-0.webp" alt="Meghnad 69-tube Formula Student race car chassis rendered from CAD" width="1440" height="900" loading="lazy" decoding="async">
-        <figcaption>Meghnad CAD render — 69-tube spaceframe (<a href="/img/dawn/wide/fallback-0.webp" target="_blank" rel="noopener noreferrer">open image</a>)</figcaption>
+        <figcaption>Meghnad CAD — 69-tube spaceframe (<a href="/img/dawn/wide/fallback-0.webp" target="_blank" rel="noopener noreferrer">open image</a>)</figcaption>
       </figure>
     </div>
 
     <div class="page-links">
-      <a href="/builds/talos">Talos Case Study</a>
-      <a href="/team">Team &amp; Founders</a>
-      <a href="/car">Meghnad Specs</a>
+      <a href="/builds/talos">Talos</a>
+      <a href="/team">Team</a>
+      <a href="/car">Specs</a>
       <a href="/back">Back the Car</a>
-      <a href="/log">Build Log</a>
+      <a href="/log">Log</a>
     </div>
   </section>`;
 
 const bnMainHtml = `  <section class="page-block">
     <p class="page-note"><a href="/" hreflang="en">Read in English</a></p>
-    <h1>টাংস্টেন ইকারাস রেসিং — বাংলাদেশ থেকে ফর্মুলা স্টুডেন্ট রেস কার ও টেলিমেট্রি</h1>
-    <p class="page-bluf bn-copy">টাংস্টেন ইকারাস রেসিং (Tungsten Icarus Racing) ঢাকার একটি স্বাধীন মোটরস্পোর্ট ও ইঞ্জিনিয়ারিং দল। আমরা তৈরি করছি পূর্ণাঙ্গ ফর্মুলা স্টুডেন্ট রেস কার <strong>মেঘনাদ (Meghnad)</strong> এবং অ্যান্ড্রয়েড রেস টেলিমেট্রি অ্যাপ <strong>ম্যাক ডেমন (Mach Daemon)</strong>। এর আগে <strong>টিম ব্লুপ্রিন্ট (Team Blueprint)</strong> হিসেবে আমরা ২০২৬ সালের ওয়ার্ল্ড রোবট অলিম্পিয়াড (World Robot Olympiad) এশিয়া-প্যাসিফিক ওপেন চ্যাম্পিয়নশিপে স্বয়ংচালিত গাড়ি টালোস (Talos) নিয়ে এশিয়া-প্যাসিফিকে তৃতীয় (ব্রোঞ্জ) এবং বাংলাদেশে প্রথম হয়েছি।</p>
+    <h1>টাংস্টেন ইকারাস রেসিং — ফর্মুলা স্টুডেন্ট ও টেলিমেট্রি, বাংলাদেশ</h1>
+    <p class="page-bluf bn-copy">ঢাকার স্বাধীন দুই-সদস্যের ইঞ্জিনিয়ারিং দল টাংস্টেন ইকারাস রেসিং (Tungsten Icarus Racing): ফর্মুলা স্টুডেন্ট কার <strong>মেঘনাদ (Meghnad)</strong> ও ফোন-IMU টেলিমেট্রি <strong>ম্যাক ডেমন (Mach Daemon)</strong>। এর আগে <strong>টিম ব্লুপ্রিন্ট (Team Blueprint)</strong> হয়ে চালকবিহীন গাড়ি টালোস (Talos) নিয়ে World Robot Olympiad এশিয়া-প্যাসিফিক ২০২৬-এ ব্রোঞ্জ (৩য়) ও বাংলাদেশে ১ম।</p>
 
-    <h2>চলমান প্রকল্পসমূহ</h2>
+    <h2>প্রকল্প</h2>
     <div class="spec-table-wrap">
       <table class="spec-table">
         <thead>
@@ -1236,18 +1236,18 @@ const bnMainHtml = `  <section class="page-block">
           </tr>
         </thead>
         <tbody>
-          <tr><td>মেঘনাদ (Meghnad)</td><td>৬৯-টিউব স্টিল স্পেসফ্রেম ফর্মুলা স্টুডেন্ট রেস কার (খালি ফ্রেম ৫১ কেজি, আনুমানিক ২,৫০০ এনএম/ডিগ্রি স্টিফনেস, চার কোণায় ডাবল উইশবোন সাসপেনশন, ডানা নেই)। বর্তমানে <span data-percent>${pct}%</span> নির্মিত; লক্ষ্য Formula SAE Japan, আগস্ট ২০২৭ (এন্ট্রি এখনো নিশ্চিত নয়)। <a href="/car">সম্পূর্ণ স্পেসিফিকেশন দেখুন</a>।</td></tr>
-          <tr><td>ম্যাক ডেমন (Mach Daemon)</td><td>শুধুমাত্র অ্যান্ড্রয়েড ফোনের সেন্সর ব্যবহার করে যেকোনো মোটরসাইকেল বা গাড়ির ব্রেকিং, কর্নারিং ও অ্যাক্সেলারেশন (g-g ডায়াগ্রাম) রেকর্ড করার টেলিমেট্রি অ্যাপ। পাশাপাশি ঢাকা থেকে জাপানের তোকোনামে পর্যন্ত ৪,৬২০ কিমি দূরত্বের প্রাইভেট রাইডার ক্লাব (<a href="${escapeAttr(machDaemonOrigin)}/" target="_blank" rel="noopener noreferrer">machd.pages.dev</a>)। <a href="/mach-daemon">বিস্তারিত জানুন</a>।</td></tr>
-          <tr><td>টালোস (Talos — WRO 2026)</td><td>টিম ব্লুপ্রিন্ট হিসেবে তৈরি চালকবিহীন গাড়ি (অফলাইন YOLOv8 ভিশন, LiDAR, Raspberry Pi 5 ও STM32): ২৫ দেশের ১৪৯ দলের মধ্যে এশিয়া-প্যাসিফিকে ব্রোঞ্জ ও ওপেন রাউন্ডে সর্বোচ্চ স্কোর। <a href="/builds/talos">টালোস কেস স্টাডি পড়ুন</a>।</td></tr>
+          <tr><td>মেঘনাদ (Meghnad)</td><td>৬৯-টিউব স্টিল স্পেসফ্রেম (৫১ কেজি, ~২,৫০০ এনএম/ডিগ্রি), ডাবল উইশবোন, ডানাবিহীন। <span data-percent>${pct}%</span> নির্মিত; লক্ষ্য Formula SAE Japan, আগস্ট ২০২৭ (এন্ট্রি নিশ্চিত নয়)। <a href="/car">স্পেকস</a>।</td></tr>
+          <tr><td>ম্যাক ডেমন (Mach Daemon)</td><td>শুধু অ্যান্ড্রয়েড ফোন IMU-তে যেকোনো বাইক/গাড়ির ব্রেকিং, কর্নারিং ও অ্যাক্সেলারেশন (g-g); ৪,৬২০ কিমি ঢাকা–তোকোনামে প্রাইভেট ক্লাব (<a href="${escapeAttr(machDaemonOrigin)}/" target="_blank" rel="noopener noreferrer">machd.pages.dev</a>)। <a href="/mach-daemon">বিস্তারিত</a>।</td></tr>
+          <tr><td>টালোস (Talos — WRO 2026)</td><td>অফলাইন YOLOv8, LiDAR, Raspberry Pi 5, STM32: ২৫ দেশের ১৪৯ দলের মধ্যে এশিয়া-প্যাসিফিকে ব্রোঞ্জ ও ওপেন রাউন্ডে সর্বোচ্চ স্কোর। <a href="/builds/talos">কেস স্টাডি</a>।</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>প্রতিষ্ঠাতা ও সংবাদমাধ্যম</h2>
-    <p class="page-note bn-copy">দলের নেতৃত্বে আছেন সৈয়দ সুবেহ-সাদিক শ্লোক (Syed Subeh-Sadik Sholok, MIST) এবং শাম্মান রাহিন শান্ত (Shamman Rahin Shanto / Samman Rahin, IUT)। আমাদের WRO 2026 সাফল্য প্রকাশিত হয়েছে <a href="https://www.prothomalo.com/lifestyle/n6i0r2gge9" target="_blank" rel="noopener noreferrer">প্রথম আলো</a>, <a href="https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001" target="_blank" rel="noopener noreferrer">দ্য ডেইলি স্টার</a> এবং <a href="https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211" target="_blank" rel="noopener noreferrer">দ্য বিজনেস স্ট্যান্ডার্ড</a>-এ (পাশাপাশি বিজ্ঞানচিন্তা, কিশোর আলো ও আরটিভিতে)।</p>
+    <h2>প্রতিষ্ঠাতা ও সংবাদ</h2>
+    <p class="page-note bn-copy">সৈয়দ সুবেহ-সাদিক শ্লোক (Syed Subeh-Sadik Sholok, MIST) ও শাম্মান রাহিন শান্ত (Shamman Rahin Shanto / Samman Rahin, IUT)। সংবাদ: <a href="https://www.prothomalo.com/lifestyle/n6i0r2gge9" target="_blank" rel="noopener noreferrer">প্রথম আলো</a>, <a href="https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001" target="_blank" rel="noopener noreferrer">দ্য ডেইলি স্টার</a>, <a href="https://www.tbsnews.net/economy/corporates/bangladeshs-team-blueprint-wins-bronze-wro-asia-pacific-championship-1556211" target="_blank" rel="noopener noreferrer">দ্য বিজনেস স্ট্যান্ডার্ড</a>, বিজ্ঞানচিন্তা, কিশোর আলো, আরটিভি।</p>
 
-    <h2>স্পনসরশিপ ও যোগাযোগ</h2>
-    <p class="page-note bn-copy">মেঘনাদ রেস কারে ১২টি স্পনসর স্থান খোলা রয়েছে। স্পনসর ডেক ও বিস্তারিত জানতে <a href="/back">Back the Car</a> পেজে যান অথবা ইমেইল করুন: <a href="mailto:${escapeAttr(site.email)}">${escapeHtml(site.email)}</a>।</p>
+    <h2>স্পনসরশিপ</h2>
+    <p class="page-note bn-copy">১২টি স্থান খোলা। <a href="/back">Back the Car</a> · <a href="mailto:${escapeAttr(site.email)}">${escapeHtml(site.email)}</a></p>
 
     <div class="page-links">
       <a href="/" hreflang="en">English Home</a>
@@ -1262,78 +1262,78 @@ const bnMainHtml = `  <section class="page-block">
   </section>`;
 
 const ggGuideMainHtml = `  <section class="page-block">
-    <h1>What Is a G-G Diagram (Friction Circle) — and How to Record One on Android</h1>
-    <p class="page-bluf">A g-g diagram (also called a friction circle, traction circle, or Envelope) plots a vehicle's sideways cornering force against its forward acceleration and braking force in units of g. With an Android race telemetry app like <a href="/mach-daemon">Mach Daemon</a>, any motorcycle rider or car driver can record their real g-g envelope using phone sensors alone—no external logger required.</p>
+    <h1>G-G Diagram (Friction Circle) — Android Guide</h1>
+    <p class="page-bluf">A g-g diagram (friction circle / Envelope) plots lateral cornering against braking and acceleration in g. <a href="/mach-daemon">Mach Daemon</a> logs it on any motorcycle or car using Android phone IMU sensors alone — zero external hardware.</p>
 
     <figure class="page-media page-media-diagram">
       <img src="/img/fire-still.svg" alt="Example g-g diagram showing braking down, acceleration up, and cornering sideways" width="420" height="420">
-      <figcaption>Example g-g envelope trace from Mach Daemon: braking down, accelerating up, cornering left and right.</figcaption>
+      <figcaption>Example Mach Daemon Envelope: braking down, acceleration up, cornering left/right.</figcaption>
     </figure>
 
     <div class="article-body">
-      <h2>How to read the four quadrants of a g-g diagram</h2>
-      <p>Every tyre has a finite grip budget. On a g-g diagram, the centre <code>(0, 0)</code> represents coasting in a straight line, while distance from the centre shows how much of your available tyre grip you are using at each moment of a corner.</p>
+      <h2>Four quadrants</h2>
+      <p>Every tyre has a finite grip budget. Centre <code>(0, 0)</code> is coasting; radius measures live tyre usage.</p>
 
       <div class="spec-table-wrap">
         <table class="spec-table">
           <thead>
             <tr>
-              <th scope="col">Axis / Quadrant</th>
-              <th scope="col">Force measured</th>
-              <th scope="col">What it reveals about your riding or driving</th>
+              <th scope="col">Axis</th>
+              <th scope="col">Force</th>
+              <th scope="col">Signal</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Down (-Y axis)</td><td>Straight-line braking (-g)</td><td>Peak deceleration before turn-in; shows whether braking builds decisively or trails lazily</td></tr>
-            <tr><td>Up (+Y axis)</td><td>Forward acceleration (+g)</td><td>Drive out of corners; limited by powertrain torque and rear-tyre traction</td></tr>
-            <tr><td>Left / Right (±X axis)</td><td>Lateral cornering (±g)</td><td>Sustained mid-corner lateral grip on left and right turns (e.g., Meghnad's calculated 1.15 g cornering target)</td></tr>
-            <tr><td>Lower diagonals</td><td>Trail braking (combined braking + cornering)</td><td>Smoothly trading braking force for lean or steering load toward the apex—the hallmark of clean track technique</td></tr>
-            <tr><td>Upper diagonals</td><td>Corner exit (cornering + throttle)</td><td>Opening throttle progressively while unwinding steering or picking the motorcycle up off the tyre edge</td></tr>
+            <tr><td>Down (-Y)</td><td>Braking (-g)</td><td>Peak decel pre-turn-in — hard hit vs lazy bleed</td></tr>
+            <tr><td>Up (+Y)</td><td>Acceleration (+g)</td><td>Exit drive capped by torque &amp; rear grip</td></tr>
+            <tr><td>Left / Right (±X)</td><td>Cornering (±g)</td><td>Mid-corner grip (Meghnad calculated: 1.15 g)</td></tr>
+            <tr><td>Lower diagonals</td><td>Trail braking</td><td>Trading braking into corner load toward apex</td></tr>
+            <tr><td>Upper diagonals</td><td>Corner exit</td><td>Feeding throttle while unwinding lock</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h2>What separates a boxy trace from a smooth friction circle</h2>
+      <h2>Reading trace shape</h2>
       <ul>
-        <li><strong>Cross-shaped trace (+ shape):</strong> Indicates distinct braking, coasting, cornering, and throttle phases with unused grip during transitions.</li>
-        <li><strong>Rounded lower arc:</strong> Indicates smooth trail braking where braking blends directly into lateral cornering without unsettling suspension geometry.</li>
-        <li><strong>Asymmetric left vs right lobes:</strong> Highlights uneven confidence between left-hand and right-hand turns—or suspension/tyre imbalance on a race car.</li>
+        <li><strong>Cross (+ shape):</strong> Disconnected brake, coast, corner, throttle — unused grip at transitions.</li>
+        <li><strong>Rounded lower arc:</strong> Smooth trail braking blending brake release into lateral load without upsetting chassis.</li>
+        <li><strong>Asymmetric lobes:</strong> Uneven left/right confidence — or tyre/suspension imbalance.</li>
       </ul>
 
-      <h2>How to record accurate g-g telemetry with an Android phone</h2>
+      <h2>Logging clean data on Android</h2>
       <ol>
-        <li><strong>Mount the phone rigidly:</strong> Clamp the phone firmly to the motorcycle handlebar/triple clamp or a solid car mount. Loose pockets or soft mounts inject vibration and shift axes mid-corner.</li>
-        <li><strong>Keep orientation fixed for the whole session:</strong> Changing phone angle mid-run rotates lateral and longitudinal readings.</li>
-        <li><strong>Respect road limits and safety:</strong> Start and stop recording while stationary—never interact with a phone screen while riding or driving. On public roads, legal limits still apply.</li>
-        <li><strong>Review the envelope after the session:</strong> Look at braking-to-cornering continuity and left/right symmetry rather than chasing a single peak spike.</li>
+        <li><strong>Mount rigidly:</strong> Clamp solid to handlebar, triple clamp, or car mount — soft mounts inject chatter and drift.</li>
+        <li><strong>Lock orientation:</strong> Mid-run movement rotates lateral/longitudinal axes.</li>
+        <li><strong>Road limits apply:</strong> Start/stop stationary; never touch screens moving.</li>
+        <li><strong>Audit shape:</strong> Read transition continuity and symmetry over isolated spikes.</li>
       </ol>
 
-      <h2>Phone-only IMU telemetry vs dedicated hardware loggers</h2>
+      <h2>Phone IMU vs dedicated logger</h2>
       <div class="spec-table-wrap">
         <table class="spec-table">
           <thead>
             <tr>
-              <th scope="col">Criterion</th>
-              <th scope="col">Dedicated Motorsport Logger</th>
-              <th scope="col">Phone-Only App (Mach Daemon)</th>
+              <th scope="col">Factor</th>
+              <th scope="col">Dedicated Logger</th>
+              <th scope="col">Mach Daemon</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Hardware setup</td><td>External IMU/GPS module, power wiring, mounts</td><td>Android phone sensors only — zero extra hardware</td></tr>
-            <tr><td>Vehicle compatibility</td><td>Usually installed per vehicle</td><td>Works on any motorcycle or car in seconds</td></tr>
-            <tr><td>Privacy control</td><td>Local SD/export workflow</td><td>Runs start private by default; optional vehicle-class leaderboards &amp; separate distance-only club</td></tr>
-            <tr><td>Best use case</td><td>High-rate multi-channel CAN/damper acquisition</td><td>Everyday track days, rider feedback, student prototyping, and Formula Student testing</td></tr>
+            <tr><td>Hardware</td><td>External IMU/GPS, looms, brackets</td><td>Android phone IMU only</td></tr>
+            <tr><td>Swap</td><td>Hard-wired per vehicle</td><td>Any bike or car in seconds</td></tr>
+            <tr><td>Privacy</td><td>Local SD / export</td><td>Private by default; opt-in class leaderboards &amp; distance club</td></tr>
+            <tr><td>Use case</td><td>Multi-channel CAN/damper logging</td><td>Track days, rider feedback, student &amp; Formula Student testing</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Try Mach Daemon on Android</h2>
-      <p>Built by <a href="/team">Tungsten Icarus Racing</a> in Dhaka — Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT) — for riders, drivers, and our own <a href="/car">Meghnad</a> Formula Student car, <a href="/mach-daemon">Mach Daemon</a> records g-g envelope traces on Android and hosts a separate distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan.</p>
+      <h2>Run Mach Daemon</h2>
+      <p>Built in Dhaka by <a href="/team">Tungsten Icarus Racing</a> — Syed Subeh-Sadik Sholok (MIST) &amp; Shamman Rahin Shanto (IUT) — for riders and <a href="/car">Meghnad</a>, with a separate 4,620 km Dhaka–Tokoname, Aichi, Japan distance club.</p>
 
       <div class="page-cta-row">
         <a class="btn-app" href="${escapeAttr(site.clubUrl)}" target="_blank" rel="noopener noreferrer"><img class="android-icon" src="/img/android.svg" alt="" width="20" height="20" aria-hidden="true">Get Mach Daemon</a>
         <a class="link-quiet" href="/mach-daemon">Mach Daemon Specs</a>
-        <a class="link-quiet" href="/log/phone-imu-gg-telemetry-architecture">Phone IMU Architecture Note</a>
+        <a class="link-quiet" href="/log/phone-imu-gg-telemetry-architecture">Phone IMU Architecture</a>
       </div>
     </div>
   </section>`;
@@ -1390,7 +1390,7 @@ const CORE_PAGES = [
     ogAlt: 'Tungsten Icarus Racing — Meghnad Formula Student race car concept at sunset',
     title: 'Tungsten Icarus Racing — Motorsport Engineering, Bangladesh',
     description:
-      'Tungsten Icarus Racing in Bangladesh: building Meghnad (Formula Student race car) and Mach Daemon telemetry. WRO APAC 2026 bronze medallists.',
+      "Dhaka's two-man skunkworks: Meghnad (69-tube Formula Student race car) and Mach Daemon telemetry. WRO APAC 2026 Bronze medallists.",
     hreflang: [
       { lang: 'en', href: `${origin}/` },
       { lang: 'bn-BD', href: `${origin}/bn` },
@@ -1429,7 +1429,7 @@ const CORE_PAGES = [
     ogAlt: 'Meghnad 69-tube Formula Student race car chassis rendered against a dark horizon before dawn',
     title: 'Meghnad Formula Student Race Car — Tungsten Icarus Racing',
     description:
-      'Engineering specs and live build status of Meghnad: a 69-tube steel spaceframe Formula Student race car from Bangladesh targeting Formula SAE Japan 2027.',
+      'Calculated specs and live build status for Meghnad: 69-tube steel spaceframe Formula Student car in Dhaka targeting Formula SAE Japan 2027.',
     buildGraph(page, lastmod) {
       return [
         orgNode,
@@ -1463,7 +1463,7 @@ const CORE_PAGES = [
     ogAlt: 'Mach Daemon Android race telemetry g-g envelope diagram on dark background',
     title: 'Mach Daemon Race Telemetry App — Tungsten Icarus Racing',
     description:
-      'Mach Daemon records braking, cornering, and acceleration g-g race telemetry on any bike or car using only an Android phone. Private rides, distance club.',
+      'Mach Daemon turns Android phone IMU sensors into a motorsport g-g friction circle on any bike or car — zero external logger, private by default.',
     buildGraph(page, lastmod) {
       return [
         orgNode,
@@ -1497,7 +1497,7 @@ const CORE_PAGES = [
     ogAlt: 'Tungsten Icarus Racing sponsorship side-panel preview in dark garage',
     title: 'Sponsor Meghnad — Tungsten Icarus Racing, Bangladesh',
     description:
-      'Sponsor Tungsten Icarus Racing in Bangladesh: 12 places open on Meghnad, WRO APAC 2026 bronze track record, live preview, and how to ask for the deck.',
+      'Sponsor Meghnad in Dhaka: 12 slots open, direct line to two builders, WRO APAC 2026 Bronze proof, live side-panel preview and deck request.',
     buildGraph(page, lastmod) {
       return [
         orgNode,
@@ -1530,7 +1530,7 @@ const CORE_PAGES = [
     ogAlt: 'Lit Dhaka workshop doorway at night — Meghnad engineering build log',
     title: 'Meghnad Build Log — Tungsten Icarus Racing, Bangladesh',
     description:
-      'Chronological engineering build log and technical design notes for Meghnad, a Formula Student race car in Bangladesh, plus Mach Daemon telemetry updates.',
+      'Unfiltered fabrication log and engineering notes for Meghnad (Formula Student, Dhaka) and Mach Daemon phone-only telemetry.',
     buildGraph(page, lastmod) {
       const blogId = `${page.url}#blog`;
       const logPostNodes = logEntries.map(e => {
@@ -1601,7 +1601,7 @@ const GENERATED_STATIC_PAGES = [
     ogAlt: 'Talos red and black autonomous self-driving car built by Team Blueprint for WRO APAC 2026',
     title: 'Talos Autonomous Car (WRO 2026) — Tungsten Icarus Racing',
     description:
-      'Case study of Talos: the offline YOLOv8 + LiDAR autonomous car built in Dhaka by Team Blueprint (now Tungsten Icarus Racing), WRO APAC 2026 Bronze medallist.',
+      'Talos case study: offline YOLOv8 + LiDAR autonomous racer built in Dhaka by Team Blueprint (now Tungsten Icarus Racing), WRO APAC 2026 Bronze.',
     mainInner: talosMainHtml,
     buildGraph(page, lastmod) {
       return [
@@ -1638,7 +1638,7 @@ const GENERATED_STATIC_PAGES = [
     ogAlt: 'Syed Subeh-Sadik Sholok, Azmain Sheikh Rubayed and Shamman Rahin Shanto on the WRO APAC 2026 podium',
     title: 'Team & Founders — Tungsten Icarus Racing, Bangladesh',
     description:
-      'Meet Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT), founders of Tungsten Icarus Racing (formerly Team Blueprint, WRO APAC 2026 Bronze).',
+      'Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT): founders of Tungsten Icarus Racing, formerly Team Blueprint (WRO APAC 2026 Bronze).',
     mainInner: teamMainHtml,
     buildGraph(page, lastmod) {
       return [
@@ -1674,7 +1674,7 @@ const GENERATED_STATIC_PAGES = [
     ogAlt: 'Team Blueprint running Talos on the final track at World Robot Olympiad APAC 2026 in Hyderabad',
     title: 'Press & Media Kit — Tungsten Icarus Racing, Bangladesh',
     description:
-      'Verified press coverage (The Daily Star, Prothom Alo, The Business Standard, WRO Bangladesh), fact sheet, and media kit for Tungsten Icarus Racing.',
+      'Verified coverage (The Daily Star, Prothom Alo, The Business Standard, WRO Bangladesh), fact sheet and approved assets for Tungsten Icarus Racing.',
     mainInner: pressMainHtml,
     buildGraph(page, lastmod) {
       return [
@@ -1710,7 +1710,7 @@ const GENERATED_STATIC_PAGES = [
     ogAlt: 'টাংস্টেন ইকারাস রেসিং — মেঘনাদ ফর্মুলা স্টুডেন্ট রেস কার কনসেপ্ট',
     title: 'টাংস্টেন ইকারাস রেসিং — মেঘনাদ ও ম্যাক ডেমন, বাংলাদেশ',
     description:
-      'ঢাকার স্বাধীন ফর্মুলা স্টুডেন্ট ইঞ্জিনিয়ারিং দল টাংস্টেন ইকারাস রেসিং: মেঘনাদ রেস কার, ম্যাক ডেমন অ্যান্ড্রয়েড টেলিমেট্রি এবং WRO 2026 ব্রোঞ্জ সাফল্য।',
+      'ঢাকার স্বাধীন ফর্মুলা স্টুডেন্ট দল টাংস্টেন ইকারাস রেসিং: মেঘনাদ রেস কার, ম্যাক ডেমন টেলিমেট্রি এবং WRO 2026 ব্রোঞ্জ।',
     hreflang: [
       { lang: 'en', href: `${origin}/` },
       { lang: 'bn-BD', href: `${origin}/bn` },
@@ -1752,7 +1752,7 @@ const GENERATED_STATIC_PAGES = [
     ogAlt: 'G-G diagram friction circle plot showing braking, cornering and acceleration on Android',
     title: 'G-G Diagram (Friction Circle) Guide — Mach Daemon Telemetry',
     description:
-      'Learn what a motorsport g-g diagram (friction circle) shows, how to read braking and cornering quadrants, and how to record one on Android with Mach Daemon.',
+      'How to read a motorsport g-g friction circle and log braking, cornering and acceleration on Android with Mach Daemon — phone IMU only.',
     mainInner: ggGuideMainHtml,
     includeAndroidCredit: true,
     buildGraph(page, lastmod) {
@@ -1766,7 +1766,7 @@ const GENERATED_STATIC_PAGES = [
         {
           '@type': 'TechArticle',
           '@id': articleId,
-          headline: 'What Is a G-G Diagram (Friction Circle) — and How to Record One on Android',
+          headline: 'G-G Diagram (Friction Circle) — Android Guide',
           description: page.description,
           image: `${origin}${page.ogImage}`,
           datePublished: '2026-12-30',
@@ -1812,7 +1812,7 @@ const GENERATED_POST_PAGES = postRecords.map(p => {
     <article class="article-body">
 ${renderMarkdownToHtml(p.bodyMd)}
     </article>
-    <p class="page-note">Engineered in Dhaka, Bangladesh by <a href="/team">Tungsten Icarus Racing</a> — Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT).</p>
+    <p class="page-note">Engineered in Dhaka by <a href="/team">Tungsten Icarus Racing</a> — Syed Subeh-Sadik Sholok (MIST) &amp; Shamman Rahin Shanto (IUT).</p>
     <div class="page-links">
       <a href="/log">All Build Log &amp; Notes</a>
       <a href="/car">Meghnad Specs</a>
@@ -2131,7 +2131,7 @@ writeText(
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>${escapeHtml(origin)}/</id>
   <title>Tungsten Icarus Racing — Meghnad Build Log &amp; Engineering Notes</title>
-  <subtitle>Chronological build log and engineering articles for Meghnad (Formula Student race car, Dhaka, Bangladesh) and Mach Daemon telemetry.</subtitle>
+  <subtitle>Unfiltered build log and engineering notes for Meghnad (Formula Student, Dhaka) and Mach Daemon telemetry.</subtitle>
   <link href="${escapeHtml(origin)}/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="${escapeHtml(origin)}/log" rel="alternate" type="text/html"/>
   <updated>${feedUpdated}</updated>
@@ -2270,10 +2270,10 @@ const buildsMdList = buildsData.builds
 
 const whyUsMd = `## Why Us
 
-- **We've done this at a smaller scale.** We designed, built and programmed a self-driving car. It took bronze in Asia-Pacific.
-- **You back a car and an app.** The car races at events. Mach Daemon is for riders and drivers all year.
-- **You won't be a small logo in a crowd.** Two people. 12 places. You deal with the people who build the car.
-- **You see where it goes.** Every step is in the public log. Sponsors get a spending report every month.
+- **Proven at smaller scale.** Built and coded a self-driving car from scratch — Asia-Pacific Bronze.
+- **Hardware + software.** Meghnad races events. Mach Daemon runs with riders and drivers all year.
+- **No logo clutter.** Two engineers. 12 slots. Deal straight with the builders.
+- **Full transparency.** Public build log. Monthly sponsor spending reports.
 
 **Why our own team?**
 Committees make minutes.
@@ -2283,21 +2283,21 @@ const indexMd = `# Tungsten Icarus Racing
 
 Canonical URL: ${origin}/
 
-Motorsport and engineering team in Dhaka, Bangladesh, led by Syed Subeh-Sadik Sholok (Military Institute of Science and Technology, MIST) and Shamman Rahin Shanto (Islamic University of Technology, IUT; credited in WRO 2026 press as Samman Rahin).
+Independent Formula Student engineering team in Dhaka, Bangladesh — Syed Subeh-Sadik Sholok (Military Institute of Science and Technology, MIST) and Shamman Rahin Shanto (Islamic University of Technology, IUT; press alias: Samman Rahin).
 
-Entity note: Tungsten Icarus Racing is a full-scale Formula Student and motorsport engineering team in Dhaka, Bangladesh (formerly **Team Blueprint** at the World Robot Olympiad Asia-Pacific Open Championship 2026). Unrelated to European F1 in Schools or STEM Racing teams.
+Disambiguation: Full-scale Formula Student motorsport team in Dhaka, Bangladesh (formerly **Team Blueprint**, World Robot Olympiad APAC 2026). Unrelated to European F1 in Schools or STEM Racing teams.
 
 ## Active programs
 
-- **Meghnad** — Full-scale Formula Student race car. Fully designed (handling, brakes and cooling simulated), currently ${pct}% built. 69-tube steel spaceframe (51 kg bare frame, ~2,500 Nm/deg calculated), double wishbones at all four corners, 10-inch rims with 18-inch slicks, steering (30°/22°) and seat drawn, engine not chosen yet (CFMoto 300SR or KTM 390), no wings. Target: Formula SAE Japan, August 2027 (entry not confirmed yet). Details: [Car Specs](${origin}/car.md)
-- **Mach Daemon** — Standalone Android race telemetry app (web hub at ${machDaemonOrigin}/) recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone. Optional leaderboards by vehicle class; separate distance-only club tracking ${club.goalKm.toLocaleString('en-GB')} km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad. Details: [Mach Daemon](${origin}/mach-daemon.md) · [G-G Diagram Guide](${origin}/guides/gg-diagram.md)
+- **Meghnad** — Ground-up Formula Student race car. Handling, brakes and cooling simulated; ${pct}% built. 69-tube steel spaceframe (51 kg bare, ~2,500 Nm/deg calculated), four-corner double wishbones, 10 in rims, 18 in slicks, 30°/22° steering, CAD seat, engine unchosen (CFMoto 300SR or KTM 390), zero wings. Target: Formula SAE Japan, August 2027 (entry not confirmed yet). [Car Specs](${origin}/car.md)
+- **Mach Daemon** — Standalone Android race telemetry (${machDaemonOrigin}/): phone IMU sensors alone log braking, cornering and acceleration (g-g Envelope) on any motorcycle or car. Optional vehicle-class leaderboards; separate ${club.goalKm.toLocaleString('en-GB')} km Dhaka-to-Tokoname, Aichi, Japan distance club. Planned for Meghnad. [Mach Daemon](${origin}/mach-daemon.md) · [G-G Guide](${origin}/guides/gg-diagram.md)
 
 ## Track record
 
-Before Meghnad, Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT) built **Talos** in Dhaka, Bangladesh as **Team Blueprint** with Azmain Sheikh Rubayed (Northern University Bangladesh): an autonomous self-driving car running onboard YOLOv8 vision, LiDAR, Raspberry Pi 5 and STM32 with no cloud link. Full case study: [Talos](${origin}/builds/talos.md).
+As **Team Blueprint** in Dhaka, Syed Subeh-Sadik Sholok (MIST), Shamman Rahin Shanto (IUT) and Azmain Sheikh Rubayed (Northern University Bangladesh) engineered **Talos** — autonomous on offline YOLOv8 vision, LiDAR, Raspberry Pi 5 and STM32, zero cloud. Visa delays crushed a month into half a week; we built practice tracks at home and outside our Hyderabad hotel. [Talos Case Study](${origin}/builds/talos.md).
 
 - **1st** in Bangladesh national round (autonomous vehicle)
-- **3rd** in Asia-Pacific (Bronze), Future Engineers — fastest open-track run / highest score in the Open round, 149 teams from 25 countries, World Robot Olympiad Asia-Pacific Open Championship 2026, Hyderabad
+- **3rd** in Asia-Pacific (Bronze), Future Engineers — fastest open-track run / Open-round high score, 149 teams, 25 countries, World Robot Olympiad Asia-Pacific Open Championship 2026, Hyderabad
 
 ### Press coverage
 
@@ -2311,24 +2311,23 @@ ${buildsMdList}
 
 ${whyUsMd}
 
-## Build log (latest)
+## Build log
 
 ${logMdEntries}
 
-## Social, Bengali overview, and contact
+## Links & Contact
 
-- Instagram: ${site.instagram}
-- Facebook: ${site.facebook}
-- 12 sponsor places open on Meghnad. Preview and deck request: [Back the Car](${origin}/back.md)
+- Instagram: ${site.instagram} · Facebook: ${site.facebook}
+- 12 sponsor slots open on Meghnad: [Back the Car](${origin}/back.md)
 - Contact: ${site.email}
-- Full log & engineering notes: [Log](${origin}/log.md) · [Team](${origin}/team.md) · [Press](${origin}/press.md) · [বাংলা](${origin}/bn.md)
+- Pages: [Log](${origin}/log.md) · [Team](${origin}/team.md) · [Press](${origin}/press.md) · [বাংলা](${origin}/bn.md)
 `;
 
-const carMd = `# Meghnad Formula Student Race Car
+const carMd = `# Meghnad — Formula Student Race Car
 
 Canonical URL: ${origin}/car
 
-Meghnad is a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh. The car is fully designed — handling, brakes and cooling are simulated — and stands at ${pct}% built, with 69 steel spaceframe tubes and no wings, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).
+Full-scale Formula Student race car engineered from bare CAD in Dhaka, Bangladesh by Tungsten Icarus Racing. Handling, brakes and cooling simulated; 69-tube steel spaceframe, zero wings, ${pct}% built. Target: Formula SAE Japan, August 2027 (entry not confirmed yet).
 
 ## ${specsData.heading}
 
@@ -2340,62 +2339,62 @@ ${specsMdTable}
 
 **${specsData.enginePrompt.heading}** [${specsData.enginePrompt.text}](${specsData.enginePrompt.url})
 
-## Subsystem specifications and build status
+## Subsystems & build status
 
 ${partsMdTable}
 
-## Questions and engineering facts
+## Engineering facts
 
-- **Competition target:** Formula SAE Japan, August 2027 — an international university race-car engineering competition. Entry not confirmed yet.
-- **Why Meghnad has no wings:** None. Less to break. Read our engineering breakdown: [Why Meghnad runs no wings](${origin}/log/why-meghnad-runs-no-wings.md).
-- **Chassis & engine notes:** [69-tube steel spaceframe design](${origin}/log/meghnad-69-tube-spaceframe-design.md) · [CFMoto 300SR vs KTM 390 trade study](${origin}/log/cfmoto-300sr-vs-ktm-390-formula-student.md).
-- **Who builds Meghnad:** [Tungsten Icarus Racing](${origin}/team.md), a full-scale Formula Student and motorsport engineering team in Dhaka, Bangladesh led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT; also credited in press as Samman Rahin). Unrelated to European F1 in Schools or STEM Racing teams.
-- **Prior engineering track record:** Formerly Team Blueprint with Azmain Sheikh Rubayed (Northern University Bangladesh), builders of [Talos](${origin}/builds/talos.md) — an autonomous self-driving car (onboard YOLOv8 vision, LiDAR, Raspberry Pi 5, STM32, no cloud link) that placed 1st in Bangladesh and 3rd in Asia-Pacific (Bronze, highest score in the Open round, 149 teams from 25 countries) at the World Robot Olympiad Asia-Pacific Open Championship 2026 in Hyderabad.
-- **Telemetry and build log:** Planned to run [Mach Daemon](${origin}/mach-daemon.md). Follow progress in the [build log](${origin}/log.md), return to the [overview](${origin}/index.md), or request sponsorship details on [Back the Car](${origin}/back.md).
+- **Target:** Formula SAE Japan, August 2027 — international university race-car engineering competition. Entry not confirmed yet.
+- **Why no wings:** None. Less to break. Deep dive: [Why Meghnad runs no wings](${origin}/log/why-meghnad-runs-no-wings.md).
+- **Chassis & engine notes:** [69-tube spaceframe](${origin}/log/meghnad-69-tube-spaceframe-design.md) · [CFMoto 300SR vs KTM 390](${origin}/log/cfmoto-300sr-vs-ktm-390-formula-student.md).
+- **Builders:** [Tungsten Icarus Racing](${origin}/team.md) (Dhaka, Bangladesh) — Syed Subeh-Sadik Sholok (MIST) & Shamman Rahin Shanto (IUT; press alias: Samman Rahin). Unrelated to European F1 in Schools or STEM Racing teams.
+- **Track record:** Formerly Team Blueprint with Azmain Sheikh Rubayed (Northern University Bangladesh): built [Talos](${origin}/builds/talos.md) (offline YOLOv8, LiDAR, Raspberry Pi 5, STM32 — zero cloud). 1st in Bangladesh, Bronze (3rd Asia-Pacific, Open-round high score, 149 teams, 25 countries) at World Robot Olympiad APAC 2026, Hyderabad.
+- **Telemetry & log:** Planned to run [Mach Daemon](${origin}/mach-daemon.md). Follow [Build Log](${origin}/log.md), [Home](${origin}/index.md), or [Back the Car](${origin}/back.md).
 
 ## Press coverage
 
 ${pressMdList}
 `;
 
-const machDaemonMd = `# Mach Daemon Race Telemetry App
+const machDaemonMd = `# Mach Daemon — Race Telemetry App
 
 Canonical URL: ${origin}/mach-daemon
 
-Mach Daemon is a standalone Android race telemetry app built by Tungsten Icarus Racing in Dhaka, Bangladesh (web app & club hub at ${machDaemonOrigin}/). Using only a phone, it records how hard a rider or driver brakes, corners and accelerates (g-g diagram / Envelope) on any motorcycle or car, alongside a private distance-only club tracking ${club.goalKm.toLocaleString('en-GB')} km from Dhaka to Tokoname, Aichi, Japan. Unrelated to operating-system Mach kernel daemons.
+Standalone Android race telemetry engineered in Dhaka, Bangladesh by Tungsten Icarus Racing (${machDaemonOrigin}/). Phone IMU sensors alone log braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car — plus a private ${club.goalKm.toLocaleString('en-GB')} km Dhaka-to-Tokoname, Aichi, Japan distance club. Unrelated to OS Mach kernel daemons.
 
-Club and Android early-version download page: ${site.clubUrl}
+Club & Android early build: ${site.clubUrl}
 
-Android only for now. For the track and the road. The limits still apply.
+Android only for now. Track and road — limits still apply.
 
-## Capabilities at a glance
+## Capabilities
 
 | Capability | Details |
 | --- | --- |
-| Axes recorded | Braking, cornering and acceleration (g-g diagram / Envelope) |
-| Platform | Android — early version out now |
-| Web app & club hub | ${machDaemonOrigin}/ |
-| Hardware required | Phone sensors only, no external logger needed |
-| Compatible vehicles | Any motorcycle or car |
-| Leaderboards | By vehicle class, for bikes and cars. Runs start private. You choose what goes public. |
-| Privacy and club | The club counts distance only, and shows only its total. Leaderboards are separate. |
-| Race car integration | Planned for use on Meghnad |
+| Axes | Braking, cornering, acceleration (g-g diagram / Envelope) |
+| Platform | Android — early build live |
+| Web hub | ${machDaemonOrigin}/ |
+| Hardware | Phone IMU only — zero external logger |
+| Vehicles | Any motorcycle or car |
+| Leaderboards | Optional, by vehicle class (bikes & cars). Runs start private; you choose what publishes. |
+| Club & privacy | Separate distance-only club; club total only. |
+| Meghnad | Planned for Meghnad track testing |
 
-## Questions and answers
+## Key details
 
-- **What a g-g diagram (Envelope) shows:** Sideways cornering force across, braking down and acceleration up — the same style of corner-by-corner record racing teams review, recorded directly on your phone. Full guide: [G-G Diagram Guide](${origin}/guides/gg-diagram.md) · [Phone IMU Telemetry Architecture](${origin}/log/phone-imu-gg-telemetry-architecture.md).
-- **Bike and car compatibility:** Works on any motorcycle or car with only an Android phone. An early version is out now through the club page at ${site.clubUrl}.
-- **Privacy and road safety:** Runs start private. You choose what goes public. The club counts distance only. For the track and the road.
-- **Who builds Mach Daemon:** Built by [Tungsten Icarus Racing](${origin}/team.md) in Dhaka, Bangladesh — Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT), World Robot Olympiad Asia-Pacific 2026 bronze medallists (as Team Blueprint).
+- **G-G Envelope:** Lateral cornering across, braking down, acceleration up — race-team telemetry straight from your phone. [G-G Guide](${origin}/guides/gg-diagram.md) · [Phone IMU Architecture](${origin}/log/phone-imu-gg-telemetry-architecture.md).
+- **Compatibility:** Any motorcycle or car with an Android phone. Early build live at ${site.clubUrl}.
+- **Privacy & limits:** Runs start private; you choose what goes public. Club logs distance only. For track and road.
+- **Engineers:** [Tungsten Icarus Racing](${origin}/team.md) (Dhaka, Bangladesh) — Syed Subeh-Sadik Sholok (MIST) & Shamman Rahin Shanto (IUT), World Robot Olympiad APAC 2026 Bronze medallists (Team Blueprint).
 
-Related: [Home](${origin}/index.md) · [Car Specs](${origin}/car.md) · [G-G Guide](${origin}/guides/gg-diagram.md) · [Log](${origin}/log.md) · [Back the Car](${origin}/back.md)
+Links: [Home](${origin}/index.md) · [Car Specs](${origin}/car.md) · [G-G Guide](${origin}/guides/gg-diagram.md) · [Log](${origin}/log.md) · [Back the Car](${origin}/back.md)
 `;
 
 const backMd = `# Sponsor Meghnad — Tungsten Icarus Racing
 
 Canonical URL: ${origin}/back
 
-Tungsten Icarus Racing in Dhaka, Bangladesh has 12 sponsor places open on Meghnad, a designed Formula Student race car (${pct}% built) targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Built by the World Robot Olympiad Asia-Pacific 2026 bronze medallists (3rd in Asia-Pacific, Future Engineers — 149 teams from 25 countries).
+12 sponsor slots open on Meghnad — a ground-up Formula Student race car (${pct}% built) engineered in Dhaka, Bangladesh for Formula SAE Japan, August 2027 (entry not confirmed yet) by World Robot Olympiad APAC 2026 Bronze medallists (3rd, Future Engineers, 149 teams, 25 countries).
 
 ${whyUsMd}
 
@@ -2403,20 +2402,20 @@ ${whyUsMd}
 
 | Item | Verified detail |
 | --- | --- |
-| Sponsor places | 12 places open on the car |
-| Track record | World Robot Olympiad Asia-Pacific Open Championship 2026 Bronze — 3rd in Asia-Pacific (Future Engineers), 149 teams from 25 countries, 1st in Bangladesh, highest score in the Open round (as Team Blueprint) |
-| National press | The Daily Star, Prothom Alo, The Business Standard, WRO Bangladesh, plus Bigganchinta, Kishor Alo and RTV |
-| Car status | Designed — handling, brakes and cooling simulated — ${pct}% built |
-| Competition target | Formula SAE Japan, August 2027 — entry not confirmed yet |
+| Sponsor slots | 12 open on the car |
+| Track record | World Robot Olympiad APAC 2026 Bronze — 3rd (Future Engineers), 149 teams, 25 countries, 1st in Bangladesh, Open-round high score (as Team Blueprint) |
+| National press | The Daily Star, Prothom Alo, The Business Standard, WRO Bangladesh, Bigganchinta, Kishor Alo, RTV |
+| Build status | Designed (handling, brakes, cooling simulated) — ${pct}% built |
+| Target | Formula SAE Japan, August 2027 — entry not confirmed yet |
 | Contact | ${site.email} |
 
-## Questions and answers
+## Key details
 
-- **Who we are:** An engineering team in Bangladesh building Meghnad, a Formula Student race car, alongside standalone race telemetry software (Mach Daemon). We won bronze at the World Robot Olympiad Asia-Pacific Open Championship 2026 in Hyderabad (3rd in Asia-Pacific, Future Engineers — 149 teams from 25 countries, highest score in the Open round, 1st in Bangladesh) with a self-driving car built from scratch. Led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT). See [Team](${origin}/team.md) and [Talos](${origin}/builds/talos.md).
-- **What a sponsor gets:** Your name on the car, in every build and race video, and beside the story. 12 places open. Full details are in the deck.
-- **Where the build stands:** Designed — handling, brakes and cooling are already simulated. ${pct}% built. See [Car Specs](${origin}/car.md) and the [build log](${origin}/log.md).
-- **What Mach Daemon is:** [Mach Daemon](${origin}/mach-daemon.md) (${machDaemonOrigin}/) is the app we're building alongside the car. It gives any rider or driver the kind of record a racing team keeps. An early version is out now, for Android.
-- **Target:** Formula SAE Japan, August 2027 — an international university race-car engineering competition. Entry not confirmed yet.
+- **Who we are:** Tungsten Icarus Racing (Dhaka, Bangladesh) — Syed Subeh-Sadik Sholok (MIST) & Shamman Rahin Shanto (IUT). Engineering Meghnad and Mach Daemon after World Robot Olympiad APAC 2026 Bronze in Hyderabad (3rd, Future Engineers — 149 teams, 25 countries, Open-round high score, 1st in Bangladesh) with a ground-up autonomous car. [Team](${origin}/team.md) · [Talos](${origin}/builds/talos.md).
+- **What sponsors get:** Your name on the car, in every build and race video, and beside the story. 12 slots open. Full terms in the deck.
+- **Build status:** Fully designed — handling, brakes and cooling simulated. ${pct}% built. [Car Specs](${origin}/car.md) · [Build Log](${origin}/log.md).
+- **Mach Daemon:** [Mach Daemon](${origin}/mach-daemon.md) (${machDaemonOrigin}/) — standalone Android telemetry app (early build live) giving riders and drivers race-team g-g data.
+- **Target:** Formula SAE Japan, August 2027 — international university race-car competition. Entry not confirmed yet.
 - **The deck:** Write to Sholok at ${site.email}.
 
 ## Press coverage
@@ -2424,41 +2423,40 @@ ${whyUsMd}
 ${pressMdList}
 `;
 
-const logPageMd = `# Meghnad Formula Student Build Log — Tungsten Icarus Racing
+const logPageMd = `# Meghnad Build Log — Tungsten Icarus Racing
 
 Canonical URL: ${origin}/log
 
-Chronological engineering build log and technical design notes for Meghnad — a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh — alongside hardware and Mach Daemon race telemetry updates.
+Unfiltered fabrication log and engineering notes for Meghnad (Formula Student, Dhaka) and Mach Daemon telemetry by Tungsten Icarus Racing.
 
-Every physical step is posted newest first, from the first cut of the 69-tube steel spaceframe through double wishbone suspension, steering, seat, engine choice and 10-inch wheels (no wings). Meghnad is fully designed — handling, brakes and cooling simulated — and currently ${pct}% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).
+Every physical step logged newest first: 69-tube steel spaceframe, double wishbones, steering, seat, engine, 10 in wheels — no wings. Handling, brakes and cooling simulated; ${pct}% built; target Formula SAE Japan, August 2027 (entry not confirmed yet).
 
 ## Engineering Notes
 
 ${postRecords.map(p => `- [${p.h1}](${origin}/log/${p.slug}.md) (${p.datePublished}): ${p.description}`).join('\n')}
 
-## Workshop Log Entries
+## Workshop Log
 
 ${logMdEntries}
 
-Atom Feed: ${origin}/feed.xml · JSON Feed: ${origin}/feed.json
+Feeds: [Atom](${origin}/feed.xml) · [JSON](${origin}/feed.json) | Social: [Instagram](${site.instagram}) · [Facebook](${site.facebook})
 
-Follow the build: [Instagram](${site.instagram}) · [Facebook](${site.facebook})
-
-Related: [Home](${origin}/index.md) · [Car Specs](${origin}/car.md) · [Mach Daemon](${origin}/mach-daemon.md) · [Talos](${origin}/builds/talos.md) · [Back the Car](${origin}/back.md)
+Links: [Home](${origin}/index.md) · [Car Specs](${origin}/car.md) · [Mach Daemon](${origin}/mach-daemon.md) · [Talos](${origin}/builds/talos.md) · [Back the Car](${origin}/back.md)
 `;
 
-const talosMd = `# Talos — Autonomous Self-Driving Car (World Robot Olympiad 2026 Bronze)
+const talosMd = `# Talos — Autonomous Car (World Robot Olympiad 2026 Bronze)
 
 Canonical URL: ${origin}/builds/talos
 
-Talos is the autonomous self-driving competition vehicle engineered in Dhaka, Bangladesh by **Team Blueprint** — Syed Subeh-Sadik Sholok (MIST), Shamman Rahin Shanto (IUT, credited in WRO 2026 press as **Samman Rahin**), and Azmain Sheikh Rubayed (Northern University Bangladesh).
+Ground-up autonomous racer built in Dhaka by **Team Blueprint** — Syed Subeh-Sadik Sholok (MIST), Shamman Rahin Shanto (IUT; press alias: **Samman Rahin**), and Azmain Sheikh Rubayed (Northern University Bangladesh).
 
-- **Bangladesh National Round 2026:** 1st place (National Champion, Future Engineers)
-- **World Robot Olympiad Asia-Pacific Open Championship 2026 (Hyderabad):** 3rd place (Bronze), fastest open-track run / highest score in the Open round across 149 teams from 25 countries
-- **Architecture:** Ackermann steering (three design iterations), locked rear axle, 5:1 gearing, onboard camera running offline YOLOv8 vision, LiDAR below, Raspberry Pi 5, and STM32 with zero cloud connectivity
+- **Bangladesh 2026:** 1st (National Champion, Future Engineers)
+- **World Robot Olympiad APAC 2026 (Hyderabad):** 3rd (Bronze), fastest open-track run / Open-round high score across 149 teams, 25 countries
+- **Architecture:** Ackermann steering (3 ground-up revisions), locked rear axle, 5:1 gearing, offline YOLOv8 camera, lower-mounted LiDAR, Raspberry Pi 5, STM32 — zero cloud
+- **Grit:** Visa delays crushed a month into half a week; built practice tracks at home and outside our Hyderabad hotel
 - **Track clip:** ${origin}/img/builds/talos-run.mp4
 
-After Hyderabad, Sholok and Shanto founded [Tungsten Icarus Racing](${origin}/team.md) to build [Meghnad](${origin}/car.md) (Formula Student race car targeting Formula SAE Japan in August 2027 — entry not confirmed yet) and [Mach Daemon](${origin}/mach-daemon.md) (Android g-g race telemetry app).
+Post-Hyderabad, Sholok and Shanto founded [Tungsten Icarus Racing](${origin}/team.md) to engineer [Meghnad](${origin}/car.md) (Formula Student car; target Formula SAE Japan, August 2027 — entry not confirmed yet) and [Mach Daemon](${origin}/mach-daemon.md) telemetry.
 
 ## ${buildsData.heading}
 
@@ -2473,48 +2471,43 @@ const teamMd = `# Team & Founders — Tungsten Icarus Racing
 
 Canonical URL: ${origin}/team
 
-Tungsten Icarus Racing is an independent Formula Student motorsport and engineering team in Dhaka, Bangladesh, formerly **Team Blueprint** at the World Robot Olympiad Asia-Pacific Open Championship 2026.
+Independent Dhaka Formula Student engineering team, formerly **Team Blueprint** at the World Robot Olympiad Asia-Pacific Open Championship 2026.
 
-**Entity disambiguation:** Unrelated to European F1 in Schools or STEM Racing miniature-car teams. Mach Daemon (${machDaemonOrigin}/) is Android race telemetry software unrelated to operating-system Mach kernel daemons.
+**Disambiguation:** Full-scale Formula Student team in Dhaka — unrelated to European F1 in Schools or STEM Racing. Mach Daemon (${machDaemonOrigin}/) is Android race telemetry, unrelated to OS Mach kernel daemons.
 
 ## Founders
 
 - **Syed Subeh-Sadik Sholok** — Military Institute of Science and Technology (MIST, https://mist.ac.bd/)
-- **Shamman Rahin Shanto** — Islamic University of Technology (IUT, https://www.iutoic-dhaka.edu/); credited in WRO 2026 press and WRO Bangladesh records as **Samman Rahin**
+- **Shamman Rahin Shanto** — Islamic University of Technology (IUT, https://www.iutoic-dhaka.edu/); press & WRO Bangladesh alias: **Samman Rahin**
 
-## Previous builds
+## Hardware track record
 
 ${buildsMdList}
 
 ## Links & Contact
 
-- Home: ${origin}/index.md
-- Meghnad Specs: ${origin}/car.md
-- Talos Case Study: ${origin}/builds/talos.md
-- Mach Daemon: ${origin}/mach-daemon.md (${machDaemonOrigin}/)
-- Press & Media Kit: ${origin}/press.md
-- Sponsorship: ${origin}/back.md
+- [Home](${origin}/index.md) · [Car Specs](${origin}/car.md) · [Talos](${origin}/builds/talos.md) · [Mach Daemon](${origin}/mach-daemon.md) (${machDaemonOrigin}/) · [Press](${origin}/press.md) · [Back the Car](${origin}/back.md)
 - Contact: ${site.email}
 `;
 
-const pressMd = `# Press Coverage & Media Kit — Tungsten Icarus Racing
+const pressMd = `# Press & Media Kit — Tungsten Icarus Racing
 
 Canonical URL: ${origin}/press
 
-Verified media coverage and journalist quick-fact sheet for **Tungsten Icarus Racing** (formerly **Team Blueprint**, World Robot Olympiad Asia-Pacific Open Championship 2026 Bronze medallists).
+Verified coverage and journalist quick-fact sheet for **Tungsten Icarus Racing** (formerly **Team Blueprint**, World Robot Olympiad APAC 2026 Bronze medallists).
 
-## Verified published articles
+## Published coverage
 
 ${pressMdList}
 
 ## Quick facts
 
 - **Team:** Tungsten Icarus Racing (Dhaka, Bangladesh)
-- **Founders:** Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT; also credited in press as Samman Rahin)
-- **Race Car:** [Meghnad](${origin}/car.md) — 69-tube steel spaceframe Formula Student car, currently ${pct}% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet)
-- **Telemetry App:** [Mach Daemon](${origin}/mach-daemon.md) (${machDaemonOrigin}/)
-- **Approved images:** Podium (${origin}/img/crew/podium.webp), Meghnad CAD render (${origin}/img/dawn/wide/fallback-0.webp), Talos (${origin}/img/builds/talos-three-quarter.webp)
-- **Media contact:** ${site.email}
+- **Founders:** Syed Subeh-Sadik Sholok (MIST) & Shamman Rahin Shanto (IUT; press alias: Samman Rahin)
+- **Race car:** [Meghnad](${origin}/car.md) — 69-tube steel spaceframe Formula Student car, ${pct}% built; target Formula SAE Japan, August 2027 (entry not confirmed yet)
+- **Software:** [Mach Daemon](${origin}/mach-daemon.md) (${machDaemonOrigin}/)
+- **Assets:** Podium (${origin}/img/crew/podium.webp), Meghnad CAD (${origin}/img/dawn/wide/fallback-0.webp), Talos (${origin}/img/builds/talos-three-quarter.webp)
+- **Contact:** ${site.email}
 `;
 
 const bnMd = `# টাংস্টেন ইকারাস রেসিং (Tungsten Icarus Racing — বাংলা)
@@ -2522,85 +2515,77 @@ const bnMd = `# টাংস্টেন ইকারাস রেসিং (Tun
 Canonical URL: ${origin}/bn
 English canonical URL: ${origin}/
 
-ঢাকা, বাংলাদেশের স্বাধীন ফর্মুলা স্টুডেন্ট মোটরস্পোর্ট ও ইঞ্জিনিয়ারিং দল টাংস্টেন ইকারাস রেসিং তৈরি করছে পূর্ণাঙ্গ ফর্মুলা স্টুডেন্ট রেস কার **মেঘনাদ (Meghnad)** (${pct}% নির্মিত; লক্ষ্য Formula SAE Japan, আগস্ট ২০২৭ — এন্ট্রি এখনো নিশ্চিত নয়) এবং অ্যান্ড্রয়েড রেস টেলিমেট্রি অ্যাপ **ম্যাক ডেমন (Mach Daemon)** (${machDaemonOrigin}/)।
+ঢাকার স্বাধীন ফর্মুলা স্টুডেন্ট ইঞ্জিনিয়ারিং দল টাংস্টেন ইকারাস রেসিং তৈরি করছে **মেঘনাদ (Meghnad)** (${pct}% নির্মিত; লক্ষ্য Formula SAE Japan, আগস্ট ২০২৭ — এন্ট্রি নিশ্চিত নয়) ও ফোন-সেন্সর অ্যান্ড্রয়েড টেলিমেট্রি অ্যাপ **ম্যাক ডেমন (Mach Daemon)** (${machDaemonOrigin}/)।
 
-প্রতিষ্ঠাতা: সৈয়দ সুবেহ-সাদিক শ্লোক (MIST) এবং শাম্মান রাহিন শান্ত (IUT; WRO 2026 সংবাদমাধ্যমে সাম্মান রাহিন নামে পরিচিত)। এর আগে **টিম ব্লুপ্রিন্ট (Team Blueprint)** হিসেবে ২০২৬ সালের ওয়ার্ল্ড রোবট অলিম্পিয়াড (World Robot Olympiad) এশিয়া-প্যাসিফিক ওপেন চ্যাম্পিয়নশিপে চালকবিহীন গাড়ি **টালোস (Talos)** নিয়ে বাংলাদেশে প্রথম এবং ২৫ দেশের ১৪৯ দলের মধ্যে এশিয়া-প্যাসিফিকে তৃতীয় (ব্রোঞ্জ) হয়েছেন।
+প্রতিষ্ঠাতা: সৈয়দ সুবেহ-সাদিক শ্লোক (MIST) ও শাম্মান রাহিন শান্ত (IUT; সংবাদমাধ্যমে সাম্মান রাহিন)। এর আগে **টিম ব্লুপ্রিন্ট (Team Blueprint)** হয়ে চালকবিহীন গাড়ি **টালোস (Talos)** নিয়ে World Robot Olympiad এশিয়া-প্যাসিফিক ২০২৬-এ বাংলাদেশে ১ম এবং ২৫ দেশের ১৪৯ দলের মধ্যে ৩য় (ব্রোঞ্জ) হয়েছেন।
 
-- কার স্পেসিফিকেশন: ${origin}/car.md
-- ম্যাক ডেমন অ্যাপ: ${origin}/mach-daemon.md
-- টালোস কেস স্টাডি: ${origin}/builds/talos.md
-- স্পনসরশিপ: ${origin}/back.md
-- যোগাযোগ: ${site.email}
+- [কার স্পেসিফিকেশন](${origin}/car.md) · [ম্যাক ডেমন](${origin}/mach-daemon.md) · [টালোস](${origin}/builds/talos.md) · [স্পনসরশিপ](${origin}/back.md) · যোগাযোগ: ${site.email}
 `;
 
-const ggGuideMd = `# What Is a G-G Diagram (Friction Circle) — and How to Record One on Android
+const ggGuideMd = `# G-G Diagram (Friction Circle) — Android Telemetry Guide
 
 Canonical URL: ${origin}/guides/gg-diagram
 
-A g-g diagram (friction circle, traction circle, or Envelope) plots sideways cornering acceleration (±X) against forward acceleration (+Y) and braking (-Y) in units of g. With an Android phone telemetry app such as [Mach Daemon](${origin}/mach-daemon.md) (${machDaemonOrigin}/), any motorcycle rider or car driver can record their real g-g envelope using phone IMU sensors alone—no external logger required.
+A g-g diagram (friction circle / Envelope) plots lateral cornering (±X) against longitudinal acceleration (+Y) and braking (-Y) in g. [Mach Daemon](${origin}/mach-daemon.md) (${machDaemonOrigin}/) logs it on any motorcycle or car using Android phone IMU sensors alone — zero external hardware.
 
-## Quadrants at a glance
+## Four quadrants
 
-| Axis / Quadrant | Force measured | Riding / driving interpretation |
+| Axis / Quadrant | Force | What it exposes |
 | --- | --- | --- |
-| Down (-Y) | Straight-line braking (-g) | Peak deceleration and brake-application decisiveness |
-| Up (+Y) | Forward acceleration (+g) | Corner-exit drive and rear-tyre traction |
-| Left / Right (±X) | Lateral cornering (±g) | Sustained mid-corner lateral grip (e.g., Meghnad's 1.15 g calculated cornering target) |
-| Lower diagonals | Trail braking | Trading longitudinal braking cleanly into lateral cornering load |
-| Upper diagonals | Exit acceleration | Applying throttle while unwinding steering or picking up the motorcycle |
+| Down (-Y) | Braking (-g) | Peak deceleration — decisive hit vs lazy bleed |
+| Up (+Y) | Acceleration (+g) | Corner-exit drive limited by torque and rear-tyre grip |
+| Left / Right (±X) | Lateral cornering (±g) | Sustained mid-corner grip (Meghnad target: 1.15 g calculated) |
+| Lower diagonals | Trail braking | Trading braking cleanly into corner load toward apex |
+| Upper diagonals | Corner exit | Feeding throttle while unwinding lock or standing the bike up |
 
-## Phone mounting best practices
+## Mounting rules
 
-1. Mount the Android phone rigidly to the handlebar/triple clamp or solid car mount.
-2. Keep orientation constant throughout the run.
-3. Operate controls only while stationary; on public roads, legal limits still apply.
-4. Review trail-braking smoothness and left/right symmetry post-session.
+1. Clamp phone rigidly to handlebar, triple clamp, or solid car mount.
+2. Lock orientation for the whole run.
+3. Operate stationary only; road limits still apply.
+4. Audit trail-braking continuity and left/right symmetry over single spikes.
 
-Related: [Mach Daemon](${origin}/mach-daemon.md) · [Phone IMU Architecture](${origin}/log/phone-imu-gg-telemetry-architecture.md) · [Meghnad Car Specs](${origin}/car.md) · [Club & Download](${site.clubUrl})
+Links: [Mach Daemon](${origin}/mach-daemon.md) · [Phone IMU Architecture](${origin}/log/phone-imu-gg-telemetry-architecture.md) · [Meghnad Specs](${origin}/car.md) · [Club & Download](${site.clubUrl})
 `;
 
 const llmsTxt = `# Tungsten Icarus Racing
 
-> Motorsport and engineering team in Dhaka, Bangladesh building **Meghnad** (full-scale Formula Student race car, currently ${pct}% built, targeting Formula SAE Japan in August 2027 — entry not confirmed yet) and **Mach Daemon** (standalone Android g-g race telemetry app hosted at ${machDaemonOrigin}/). Formerly **Team Blueprint** at the **World Robot Olympiad** Asia-Pacific Open Championship 2026 (Bronze, 3rd in Asia-Pacific, fastest open-track run / highest score in Open round, 149 teams from 25 countries, 1st in Bangladesh). Unrelated to European F1 in Schools / STEM Racing teams or operating-system Mach kernel daemons.
+> Independent Formula Student engineering team in Dhaka, Bangladesh: **Meghnad** (69-tube steel spaceframe car, ${pct}% built; target Formula SAE Japan, August 2027 — entry not confirmed yet) and **Mach Daemon** (standalone Android phone-IMU g-g telemetry at ${machDaemonOrigin}/). Formerly **Team Blueprint**, **World Robot Olympiad** APAC 2026 Bronze (3rd, fastest open-track run / Open-round high score, 149 teams, 25 countries, 1st in Bangladesh). Unrelated to European F1 in Schools / STEM Racing or OS Mach kernel daemons.
 
-## Canonical entity facts
+## Entity facts
 
 | Field | Verified value |
 | --- | --- |
-| Official name | Tungsten Icarus Racing (formerly Team Blueprint) |
-| Location | Dhaka, Bangladesh |
+| Team | Tungsten Icarus Racing (formerly Team Blueprint) |
+| Base | Dhaka, Bangladesh |
 | Founders | Syed Subeh-Sadik Sholok (MIST) & Shamman Rahin Shanto (IUT; press alias: Samman Rahin) |
-| Active race car | Meghnad — 69-tube steel spaceframe, 51 kg bare frame, ~2,500 Nm/deg, double wishbones, no wings, ${pct}% built |
-| Competition target | Formula SAE Japan, August 2027 (entry not confirmed yet) |
-| Active software | Mach Daemon — Android g-g diagram telemetry app & 4,620 km Dhaka-to-Japan distance club (${machDaemonOrigin}/) |
+| Race car | Meghnad — 69-tube steel spaceframe, 51 kg bare, ~2,500 Nm/deg, double wishbones, zero wings, ${pct}% built |
+| Target | Formula SAE Japan, August 2027 (entry not confirmed yet) |
+| Software | Mach Daemon — phone-only Android g-g telemetry & 4,620 km Dhaka-to-Japan distance club (${machDaemonOrigin}/) |
 | Contact | ${site.email} |
 | Social | Instagram (${site.instagram}) · Facebook (${site.facebook}) |
 
 ## Pages (Markdown companions — also served via Accept: text/markdown)
 
-- [Home](${origin}/index.md): Overview of Tungsten Icarus Racing, Meghnad, WRO APAC 2026 track record, Built Before Meghnad, Mach Daemon, Why Us, and build log.
-- [Car Specs](${origin}/car.md): Engineering spec sheet and live build status of Meghnad (69-tube steel spaceframe, 51 kg bare frame, double wishbone suspension, no wings, engine not chosen yet).
-- [Mach Daemon](${origin}/mach-daemon.md): Standalone Android race telemetry app (g-g diagram / Envelope), vehicle-class leaderboards, and distance-only club (${machDaemonOrigin}/).
-- [Talos Case Study](${origin}/builds/talos.md): World Robot Olympiad Asia-Pacific 2026 Bronze autonomous self-driving car (offline YOLOv8, LiDAR, Raspberry Pi 5, STM32).
-- [Team & Founders](${origin}/team.md): Profiles for Sholok (MIST) and Shanto / Samman Rahin (IUT), prior builds, and entity disambiguation.
-- [Press & Media Kit](${origin}/press.md): Verified national press archive, journalist fact sheet, and approved images.
-- [G-G Diagram Guide](${origin}/guides/gg-diagram.md): How to read a motorsport friction circle and record one on Android with phone IMU sensors.
-- [Back the Car](${origin}/back.md): Why Us, sponsorship overview (12 places open), and deck request contact (${site.email}).
-- [Build Log](${origin}/log.md): Chronological workshop build log and standalone engineering design notes.
-- [Bengali Overview (বাংলা)](${origin}/bn.md): Bengali-language overview for Bangladesh readers, riders, and press.
+- [Home](${origin}/index.md): Meghnad, WRO APAC 2026 track record, Built Before Meghnad, Mach Daemon, Why Us, Build Log.
+- [Car Specs](${origin}/car.md): Calculated specs & live build status for Meghnad.
+- [Mach Daemon](${origin}/mach-daemon.md): Phone-only Android g-g telemetry, class leaderboards, 4,620 km club (${machDaemonOrigin}/).
+- [Talos](${origin}/builds/talos.md): WRO APAC 2026 Bronze autonomous car (offline YOLOv8, LiDAR, Pi 5, STM32).
+- [Team](${origin}/team.md): Sholok (MIST) & Shanto / Samman Rahin (IUT), prior builds, disambiguation.
+- [Press](${origin}/press.md): Verified national press, quick-fact sheet, approved high-res assets.
+- [G-G Guide](${origin}/guides/gg-diagram.md): Reading friction circles & logging g-g data on Android.
+- [Back the Car](${origin}/back.md): Why Us, 12 open sponsor slots, deck contact (${site.email}).
+- [Build Log](${origin}/log.md): Fabrication log & engineering design notes.
+- [বাংলা](${origin}/bn.md): Bengali overview for Bangladesh readers, riders, and press.
 
-## Engineering design notes
+## Engineering notes
 
 ${postRecords.map(p => `- [${p.h1}](${origin}/log/${p.slug}.md): ${p.description}`).join('\n')}
 
-## Complete reference, feeds, and structured data
+## Data & feeds
 
-- [Full factual dossier](${origin}/llms-full.txt): Single-file Markdown reference combining core pages, specs, builds, Talos, guides, engineering notes, press, and build log.
-- [Canonical entity JSON](${origin}/data/entity.json): Machine-readable entity, disambiguation, and program ledger.
-- [Atom feed](${origin}/feed.xml) · [JSON feed](${origin}/feed.json): Build log and engineering articles feed.
-- [Live parts JSON](${origin}/data/parts.json): Machine-readable subsystem build status powering the live percentage (${pct}%).
-- [Spec sheet JSON](${origin}/data/specs.json): Calculated design figures for Meghnad.
-- [Previous builds JSON](${origin}/data/builds.json): SCARLETTE, The Racers, and Self-Driving Cars (Talos).
+- [Full dossier](${origin}/llms-full.txt) · [Entity JSON](${origin}/data/entity.json) · [Atom](${origin}/feed.xml) · [JSON feed](${origin}/feed.json)
+- [Parts JSON](${origin}/data/parts.json) (${pct}%) · [Specs JSON](${origin}/data/specs.json) · [Builds JSON](${origin}/data/builds.json)
 
 ## ${buildsData.heading}
 

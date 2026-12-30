@@ -1,10 +1,10 @@
-# Press Coverage & Media Kit — Tungsten Icarus Racing
+# Press & Media Kit — Tungsten Icarus Racing
 
-Canonical URL: https://tungstenicarus.pages.dev/press
+Canonical URL: https://tungstenicarus.com/press
 
-Verified media coverage and journalist quick-fact sheet for **Tungsten Icarus Racing** (formerly **Team Blueprint**, World Robot Olympiad Asia-Pacific Open Championship 2026 Bronze medallists).
+Verified coverage and journalist quick-fact sheet for **Tungsten Icarus Racing** (formerly **Team Blueprint**, World Robot Olympiad APAC 2026 Bronze medallists).
 
-## Verified published articles
+## Published coverage
 
 - **The Daily Star** (30 September 2026): [Bangladeshi team wins bronze at WRO Asia-Pacific Open Championship 2026](https://www.thedailystar.net/news/technology/news/bangladeshi-team-wins-bronze-wro-asia-pacific-open-championship-2026-4287001)
 - **Prothom Alo** (4 October 2026): [চালক ছাড়াই ছুটে ব্রোঞ্জ জিতেছে বাংলাদেশের গাড়ি](https://www.prothomalo.com/lifestyle/n6i0r2gge9)
@@ -14,8 +14,8 @@ Verified media coverage and journalist quick-fact sheet for **Tungsten Icarus Ra
 ## Quick facts
 
 - **Team:** Tungsten Icarus Racing (Dhaka, Bangladesh)
-- **Founders:** Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT; also credited in press as Samman Rahin)
-- **Race Car:** [Meghnad](https://tungstenicarus.pages.dev/car.md) — 69-tube steel spaceframe Formula Student car, currently 0% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet)
-- **Telemetry App:** [Mach Daemon](https://tungstenicarus.pages.dev/mach-daemon.md) (https://machd.pages.dev/)
-- **Approved images:** Podium (https://tungstenicarus.pages.dev/img/crew/podium.webp), Meghnad CAD render (https://tungstenicarus.pages.dev/img/dawn/wide/fallback-0.webp), Talos (https://tungstenicarus.pages.dev/img/builds/talos-three-quarter.webp)
-- **Media contact:** syedsubehsadiksholok@gmail.com
+- **Founders:** Syed Subeh-Sadik Sholok (MIST) & Shamman Rahin Shanto (IUT; press alias: Samman Rahin)
+- **Race car:** [Meghnad](https://tungstenicarus.com/car.md) — 69-tube steel spaceframe Formula Student car, 0% built; target Formula SAE Japan, August 2027 (entry not confirmed yet)
+- **Software:** [Mach Daemon](https://tungstenicarus.com/mach-daemon.md) (https://machd.pages.dev/)
+- **Assets:** Podium (https://tungstenicarus.com/img/crew/podium.webp), Meghnad CAD (https://tungstenicarus.com/img/dawn/wide/fallback-0.webp), Talos (https://tungstenicarus.com/img/builds/talos-three-quarter.webp)
+- **Contact:** team@tungstenicarus.com

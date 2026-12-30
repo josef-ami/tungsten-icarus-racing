@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- AUTO:HEAD-META:START -->
 <title>G-G Diagram (Friction Circle) Guide — Mach Daemon Telemetry</title>
-<meta name="description" content="Learn what a motorsport g-g diagram (friction circle) shows, how to read braking and cornering quadrants, and how to record one on Android with Mach Daemon.">
-<link rel="canonical" href="https://tungstenicarus.pages.dev/guides/gg-diagram">
+<meta name="description" content="How to read a motorsport g-g friction circle and log braking, cornering and acceleration on Android with Mach Daemon — phone IMU only.">
+<link rel="canonical" href="https://tungstenicarus.com/guides/gg-diagram">
 <link rel="alternate" type="text/markdown" href="/guides/gg-diagram.md" title="G-G Diagram Guide (Markdown)">
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Tungsten Icarus Racing — Build Log &amp; Engineering Notes">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tungsten Icarus Racing">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="G-G Diagram (Friction Circle) Guide — Mach Daemon Telemetry">
-<meta property="og:description" content="Learn what a motorsport g-g diagram (friction circle) shows, how to read braking and cornering quadrants, and how to record one on Android with Mach Daemon.">
-<meta property="og:url" content="https://tungstenicarus.pages.dev/guides/gg-diagram">
-<meta property="og:image" content="https://tungstenicarus.pages.dev/img/share-gg-diagram.jpg">
+<meta property="og:description" content="How to read a motorsport g-g friction circle and log braking, cornering and acceleration on Android with Mach Daemon — phone IMU only.">
+<meta property="og:url" content="https://tungstenicarus.com/guides/gg-diagram">
+<meta property="og:image" content="https://tungstenicarus.com/img/share-gg-diagram.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="G-G diagram friction circle plot showing braking, cornering and acceleration on Android">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="G-G Diagram (Friction Circle) Guide — Mach Daemon Telemetry">
-<meta name="twitter:description" content="Learn what a motorsport g-g diagram (friction circle) shows, how to read braking and cornering quadrants, and how to record one on Android with Mach Daemon.">
-<meta name="twitter:image" content="https://tungstenicarus.pages.dev/img/share-gg-diagram.jpg">
+<meta name="twitter:description" content="How to read a motorsport g-g friction circle and log braking, cornering and acceleration on Android with Mach Daemon — phone IMU only.">
+<meta name="twitter:image" content="https://tungstenicarus.com/img/share-gg-diagram.jpg">
 <meta name="twitter:image:alt" content="G-G diagram friction circle plot showing braking, cornering and acceleration on Android">
 <script type="application/ld+json">
 {
@@ -33,22 +33,22 @@
         "Organization",
         "SportsTeam"
       ],
-      "@id": "https://tungstenicarus.pages.dev/#organization",
+      "@id": "https://tungstenicarus.com/#organization",
       "name": "Tungsten Icarus Racing",
       "alternateName": [
         "Tungsten Icarus",
         "Team Blueprint"
       ],
-      "description": "Independent Formula Student motorsport and engineering team in Dhaka, Bangladesh building Meghnad (a 69-tube steel spaceframe race car targeting Formula SAE Japan 2027, entry not confirmed yet) and Mach Daemon (an Android g-g race telemetry app). Founded by the 2026 World Robot Olympiad Asia-Pacific Open Championship bronze medallists (formerly Team Blueprint).",
-      "url": "https://tungstenicarus.pages.dev/",
+      "description": "Dhaka's independent Formula Student engineering team: Meghnad (69-tube steel spaceframe targeting Formula SAE Japan 2027; entry not confirmed yet) and Mach Daemon (phone-only Android g-g telemetry). Built by the 2026 World Robot Olympiad Asia-Pacific Bronze medallists (formerly Team Blueprint).",
+      "url": "https://tungstenicarus.com/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://tungstenicarus.pages.dev/img/icon-512.png",
+        "url": "https://tungstenicarus.com/img/icon-512.png",
         "width": 512,
         "height": 512
       },
-      "image": "https://tungstenicarus.pages.dev/img/share.jpg",
-      "email": "syedsubehsadiksholok@gmail.com",
+      "image": "https://tungstenicarus.com/img/share.jpg",
+      "email": "team@tungstenicarus.com",
       "sport": "Formula Student",
       "knowsLanguage": [
         "en",
@@ -70,18 +70,18 @@
       "award": "Bronze Medal (3rd in Asia-Pacific, 1st in Bangladesh, highest score in the Open round), Future Engineers, World Robot Olympiad Asia-Pacific Open Championship 2026 (as Team Blueprint)",
       "founder": [
         {
-          "@id": "https://tungstenicarus.pages.dev/#sholok"
+          "@id": "https://tungstenicarus.com/#sholok"
         },
         {
-          "@id": "https://tungstenicarus.pages.dev/#shanto"
+          "@id": "https://tungstenicarus.com/#shanto"
         }
       ],
       "member": [
         {
-          "@id": "https://tungstenicarus.pages.dev/#sholok"
+          "@id": "https://tungstenicarus.com/#sholok"
         },
         {
-          "@id": "https://tungstenicarus.pages.dev/#shanto"
+          "@id": "https://tungstenicarus.com/#shanto"
         }
       ],
       "sameAs": [
@@ -137,70 +137,70 @@
     },
     {
       "@type": "Person",
-      "@id": "https://tungstenicarus.pages.dev/#sholok",
+      "@id": "https://tungstenicarus.com/#sholok",
       "name": "Syed Subeh-Sadik Sholok",
       "alternateName": [
         "Sholok"
       ],
-      "url": "https://tungstenicarus.pages.dev/team#sholok",
+      "url": "https://tungstenicarus.com/team#sholok",
       "affiliation": {
         "@type": "CollegeOrUniversity",
         "name": "Military Institute of Science and Technology (MIST)",
         "url": "https://mist.ac.bd/"
       },
       "memberOf": {
-        "@id": "https://tungstenicarus.pages.dev/#organization"
+        "@id": "https://tungstenicarus.com/#organization"
       }
     },
     {
       "@type": "Person",
-      "@id": "https://tungstenicarus.pages.dev/#shanto",
+      "@id": "https://tungstenicarus.com/#shanto",
       "name": "Shamman Rahin Shanto",
       "alternateName": [
         "Shanto",
         "Samman Rahin"
       ],
-      "url": "https://tungstenicarus.pages.dev/team#shanto",
+      "url": "https://tungstenicarus.com/team#shanto",
       "affiliation": {
         "@type": "CollegeOrUniversity",
         "name": "Islamic University of Technology (IUT)",
         "url": "https://www.iutoic-dhaka.edu/"
       },
       "memberOf": {
-        "@id": "https://tungstenicarus.pages.dev/#organization"
+        "@id": "https://tungstenicarus.com/#organization"
       }
     },
     {
       "@type": "WebSite",
-      "@id": "https://tungstenicarus.pages.dev/#website",
-      "url": "https://tungstenicarus.pages.dev/",
+      "@id": "https://tungstenicarus.com/#website",
+      "url": "https://tungstenicarus.com/",
       "name": "Tungsten Icarus Racing",
       "inLanguage": [
         "en",
         "bn"
       ],
       "publisher": {
-        "@id": "https://tungstenicarus.pages.dev/#organization"
+        "@id": "https://tungstenicarus.com/#organization"
       }
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://tungstenicarus.pages.dev/#mach-daemon",
+      "@id": "https://tungstenicarus.com/#mach-daemon",
       "name": "Mach Daemon",
       "applicationCategory": "SportsApplication",
       "operatingSystem": "Android",
       "softwareRequirements": "Android smartphone with built-in inertial sensors",
       "installUrl": "https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80",
       "sameAs": "https://machd.pages.dev/",
-      "url": "https://tungstenicarus.pages.dev/mach-daemon",
-      "screenshot": "https://tungstenicarus.pages.dev/img/share-mach-daemon.jpg",
-      "description": "Standalone Android race telemetry app by Tungsten Icarus Racing (web hub at machd.pages.dev) recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone, with optional leaderboards by vehicle class and a separate distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad.",
+      "url": "https://tungstenicarus.com/mach-daemon",
+      "screenshot": "https://tungstenicarus.com/img/share-mach-daemon.jpg",
+      "description": "Standalone Android race telemetry engineered by Tungsten Icarus Racing (machd.pages.dev): phone IMU sensors alone log braking, cornering and acceleration (g-g Envelope) on any motorcycle or car, with optional vehicle-class leaderboards and a separate 4,620 km Dhaka-to-Tokoname, Aichi, Japan distance club. Planned for Meghnad.",
       "featureList": [
-        "Braking, cornering, and acceleration g-g diagram (Envelope) recording",
-        "Phone-only IMU sensors with no external logger required",
-        "Works on any motorcycle or car",
-        "Private-by-default runs with optional vehicle-class leaderboards",
-        "Separate distance-only club (4,620 km Dhaka to Tokoname, Aichi, Japan)"
+        "Braking, cornering, and acceleration g-g Envelope logging",
+        "Phone IMU only — zero external logger",
+        "Any motorcycle or car",
+        "Private-by-default runs; optional vehicle-class leaderboards",
+        "Separate 4,620 km Dhaka-to-Tokoname, Aichi, Japan distance club"
       ],
       "offers": {
         "@type": "Offer",
@@ -208,45 +208,45 @@
         "priceCurrency": "USD"
       },
       "author": {
-        "@id": "https://tungstenicarus.pages.dev/#organization"
+        "@id": "https://tungstenicarus.com/#organization"
       },
       "publisher": {
-        "@id": "https://tungstenicarus.pages.dev/#organization"
+        "@id": "https://tungstenicarus.com/#organization"
       }
     },
     {
       "@type": "TechArticle",
-      "@id": "https://tungstenicarus.pages.dev/guides/gg-diagram#article",
-      "headline": "What Is a G-G Diagram (Friction Circle) — and How to Record One on Android",
-      "description": "Learn what a motorsport g-g diagram (friction circle) shows, how to read braking and cornering quadrants, and how to record one on Android with Mach Daemon.",
-      "image": "https://tungstenicarus.pages.dev/img/share-gg-diagram.jpg",
+      "@id": "https://tungstenicarus.com/guides/gg-diagram#article",
+      "headline": "G-G Diagram (Friction Circle) — Android Guide",
+      "description": "How to read a motorsport g-g friction circle and log braking, cornering and acceleration on Android with Mach Daemon — phone IMU only.",
+      "image": "https://tungstenicarus.com/img/share-gg-diagram.jpg",
       "datePublished": "2026-12-30",
       "dateModified": "2026-12-30",
       "inLanguage": "en",
       "author": {
-        "@id": "https://tungstenicarus.pages.dev/#sholok"
+        "@id": "https://tungstenicarus.com/#sholok"
       },
       "publisher": {
-        "@id": "https://tungstenicarus.pages.dev/#organization"
+        "@id": "https://tungstenicarus.com/#organization"
       },
       "about": {
-        "@id": "https://tungstenicarus.pages.dev/#mach-daemon"
+        "@id": "https://tungstenicarus.com/#mach-daemon"
       },
       "mainEntityOfPage": {
-        "@id": "https://tungstenicarus.pages.dev/guides/gg-diagram#webpage"
+        "@id": "https://tungstenicarus.com/guides/gg-diagram#webpage"
       }
     },
     {
       "@type": "WebPage",
-      "@id": "https://tungstenicarus.pages.dev/guides/gg-diagram#webpage",
-      "url": "https://tungstenicarus.pages.dev/guides/gg-diagram",
+      "@id": "https://tungstenicarus.com/guides/gg-diagram#webpage",
+      "url": "https://tungstenicarus.com/guides/gg-diagram",
       "name": "G-G Diagram (Friction Circle) Guide — Mach Daemon Telemetry",
-      "description": "Learn what a motorsport g-g diagram (friction circle) shows, how to read braking and cornering quadrants, and how to record one on Android with Mach Daemon.",
+      "description": "How to read a motorsport g-g friction circle and log braking, cornering and acceleration on Android with Mach Daemon — phone IMU only.",
       "inLanguage": "en",
       "dateModified": "2026-12-30",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://tungstenicarus.pages.dev/img/share-gg-diagram.jpg",
+        "url": "https://tungstenicarus.com/img/share-gg-diagram.jpg",
         "width": 1200,
         "height": 630
       },
@@ -258,39 +258,39 @@
         ]
       },
       "isPartOf": {
-        "@id": "https://tungstenicarus.pages.dev/#website"
+        "@id": "https://tungstenicarus.com/#website"
       },
       "breadcrumb": {
-        "@id": "https://tungstenicarus.pages.dev/guides/gg-diagram#breadcrumb"
+        "@id": "https://tungstenicarus.com/guides/gg-diagram#breadcrumb"
       },
       "about": {
-        "@id": "https://tungstenicarus.pages.dev/#mach-daemon"
+        "@id": "https://tungstenicarus.com/#mach-daemon"
       },
       "mainEntity": {
-        "@id": "https://tungstenicarus.pages.dev/guides/gg-diagram#article"
+        "@id": "https://tungstenicarus.com/guides/gg-diagram#article"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://tungstenicarus.pages.dev/guides/gg-diagram#breadcrumb",
+      "@id": "https://tungstenicarus.com/guides/gg-diagram#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://tungstenicarus.pages.dev/"
+          "item": "https://tungstenicarus.com/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Mach Daemon",
-          "item": "https://tungstenicarus.pages.dev/mach-daemon"
+          "item": "https://tungstenicarus.com/mach-daemon"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "G-G Diagram Guide",
-          "item": "https://tungstenicarus.pages.dev/guides/gg-diagram"
+          "item": "https://tungstenicarus.com/guides/gg-diagram"
         }
       ]
     }
@@ -345,78 +345,78 @@
 
 <main id="main" class="page-main">
   <section class="page-block">
-    <h1>What Is a G-G Diagram (Friction Circle) — and How to Record One on Android</h1>
-    <p class="page-bluf">A g-g diagram (also called a friction circle, traction circle, or Envelope) plots a vehicle's sideways cornering force against its forward acceleration and braking force in units of g. With an Android race telemetry app like <a href="/mach-daemon">Mach Daemon</a>, any motorcycle rider or car driver can record their real g-g envelope using phone sensors alone—no external logger required.</p>
+    <h1>G-G Diagram (Friction Circle) — Android Guide</h1>
+    <p class="page-bluf">A g-g diagram (friction circle / Envelope) plots lateral cornering against braking and acceleration in g. <a href="/mach-daemon">Mach Daemon</a> logs it on any motorcycle or car using Android phone IMU sensors alone — zero external hardware.</p>
 
     <figure class="page-media page-media-diagram">
       <img src="/img/fire-still.svg" alt="Example g-g diagram showing braking down, acceleration up, and cornering sideways" width="420" height="420">
-      <figcaption>Example g-g envelope trace from Mach Daemon: braking down, accelerating up, cornering left and right.</figcaption>
+      <figcaption>Example Mach Daemon Envelope: braking down, acceleration up, cornering left/right.</figcaption>
     </figure>
 
     <div class="article-body">
-      <h2>How to read the four quadrants of a g-g diagram</h2>
-      <p>Every tyre has a finite grip budget. On a g-g diagram, the centre <code>(0, 0)</code> represents coasting in a straight line, while distance from the centre shows how much of your available tyre grip you are using at each moment of a corner.</p>
+      <h2>Four quadrants</h2>
+      <p>Every tyre has a finite grip budget. Centre <code>(0, 0)</code> is coasting; radius measures live tyre usage.</p>
 
       <div class="spec-table-wrap">
         <table class="spec-table">
           <thead>
             <tr>
-              <th scope="col">Axis / Quadrant</th>
-              <th scope="col">Force measured</th>
-              <th scope="col">What it reveals about your riding or driving</th>
+              <th scope="col">Axis</th>
+              <th scope="col">Force</th>
+              <th scope="col">Signal</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Down (-Y axis)</td><td>Straight-line braking (-g)</td><td>Peak deceleration before turn-in; shows whether braking builds decisively or trails lazily</td></tr>
-            <tr><td>Up (+Y axis)</td><td>Forward acceleration (+g)</td><td>Drive out of corners; limited by powertrain torque and rear-tyre traction</td></tr>
-            <tr><td>Left / Right (±X axis)</td><td>Lateral cornering (±g)</td><td>Sustained mid-corner lateral grip on left and right turns (e.g., Meghnad's calculated 1.15 g cornering target)</td></tr>
-            <tr><td>Lower diagonals</td><td>Trail braking (combined braking + cornering)</td><td>Smoothly trading braking force for lean or steering load toward the apex—the hallmark of clean track technique</td></tr>
-            <tr><td>Upper diagonals</td><td>Corner exit (cornering + throttle)</td><td>Opening throttle progressively while unwinding steering or picking the motorcycle up off the tyre edge</td></tr>
+            <tr><td>Down (-Y)</td><td>Braking (-g)</td><td>Peak decel pre-turn-in — hard hit vs lazy bleed</td></tr>
+            <tr><td>Up (+Y)</td><td>Acceleration (+g)</td><td>Exit drive capped by torque &amp; rear grip</td></tr>
+            <tr><td>Left / Right (±X)</td><td>Cornering (±g)</td><td>Mid-corner grip (Meghnad calculated: 1.15 g)</td></tr>
+            <tr><td>Lower diagonals</td><td>Trail braking</td><td>Trading braking into corner load toward apex</td></tr>
+            <tr><td>Upper diagonals</td><td>Corner exit</td><td>Feeding throttle while unwinding lock</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h2>What separates a boxy trace from a smooth friction circle</h2>
+      <h2>Reading trace shape</h2>
       <ul>
-        <li><strong>Cross-shaped trace (+ shape):</strong> Indicates distinct braking, coasting, cornering, and throttle phases with unused grip during transitions.</li>
-        <li><strong>Rounded lower arc:</strong> Indicates smooth trail braking where braking blends directly into lateral cornering without unsettling suspension geometry.</li>
-        <li><strong>Asymmetric left vs right lobes:</strong> Highlights uneven confidence between left-hand and right-hand turns—or suspension/tyre imbalance on a race car.</li>
+        <li><strong>Cross (+ shape):</strong> Disconnected brake, coast, corner, throttle — unused grip at transitions.</li>
+        <li><strong>Rounded lower arc:</strong> Smooth trail braking blending brake release into lateral load without upsetting chassis.</li>
+        <li><strong>Asymmetric lobes:</strong> Uneven left/right confidence — or tyre/suspension imbalance.</li>
       </ul>
 
-      <h2>How to record accurate g-g telemetry with an Android phone</h2>
+      <h2>Logging clean data on Android</h2>
       <ol>
-        <li><strong>Mount the phone rigidly:</strong> Clamp the phone firmly to the motorcycle handlebar/triple clamp or a solid car mount. Loose pockets or soft mounts inject vibration and shift axes mid-corner.</li>
-        <li><strong>Keep orientation fixed for the whole session:</strong> Changing phone angle mid-run rotates lateral and longitudinal readings.</li>
-        <li><strong>Respect road limits and safety:</strong> Start and stop recording while stationary—never interact with a phone screen while riding or driving. On public roads, legal limits still apply.</li>
-        <li><strong>Review the envelope after the session:</strong> Look at braking-to-cornering continuity and left/right symmetry rather than chasing a single peak spike.</li>
+        <li><strong>Mount rigidly:</strong> Clamp solid to handlebar, triple clamp, or car mount — soft mounts inject chatter and drift.</li>
+        <li><strong>Lock orientation:</strong> Mid-run movement rotates lateral/longitudinal axes.</li>
+        <li><strong>Road limits apply:</strong> Start/stop stationary; never touch screens moving.</li>
+        <li><strong>Audit shape:</strong> Read transition continuity and symmetry over isolated spikes.</li>
       </ol>
 
-      <h2>Phone-only IMU telemetry vs dedicated hardware loggers</h2>
+      <h2>Phone IMU vs dedicated logger</h2>
       <div class="spec-table-wrap">
         <table class="spec-table">
           <thead>
             <tr>
-              <th scope="col">Criterion</th>
-              <th scope="col">Dedicated Motorsport Logger</th>
-              <th scope="col">Phone-Only App (Mach Daemon)</th>
+              <th scope="col">Factor</th>
+              <th scope="col">Dedicated Logger</th>
+              <th scope="col">Mach Daemon</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Hardware setup</td><td>External IMU/GPS module, power wiring, mounts</td><td>Android phone sensors only — zero extra hardware</td></tr>
-            <tr><td>Vehicle compatibility</td><td>Usually installed per vehicle</td><td>Works on any motorcycle or car in seconds</td></tr>
-            <tr><td>Privacy control</td><td>Local SD/export workflow</td><td>Runs start private by default; optional vehicle-class leaderboards &amp; separate distance-only club</td></tr>
-            <tr><td>Best use case</td><td>High-rate multi-channel CAN/damper acquisition</td><td>Everyday track days, rider feedback, student prototyping, and Formula Student testing</td></tr>
+            <tr><td>Hardware</td><td>External IMU/GPS, looms, brackets</td><td>Android phone IMU only</td></tr>
+            <tr><td>Swap</td><td>Hard-wired per vehicle</td><td>Any bike or car in seconds</td></tr>
+            <tr><td>Privacy</td><td>Local SD / export</td><td>Private by default; opt-in class leaderboards &amp; distance club</td></tr>
+            <tr><td>Use case</td><td>Multi-channel CAN/damper logging</td><td>Track days, rider feedback, student &amp; Formula Student testing</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Try Mach Daemon on Android</h2>
-      <p>Built by <a href="/team">Tungsten Icarus Racing</a> in Dhaka — Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT) — for riders, drivers, and our own <a href="/car">Meghnad</a> Formula Student car, <a href="/mach-daemon">Mach Daemon</a> records g-g envelope traces on Android and hosts a separate distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan.</p>
+      <h2>Run Mach Daemon</h2>
+      <p>Built in Dhaka by <a href="/team">Tungsten Icarus Racing</a> — Syed Subeh-Sadik Sholok (MIST) &amp; Shamman Rahin Shanto (IUT) — for riders and <a href="/car">Meghnad</a>, with a separate 4,620 km Dhaka–Tokoname, Aichi, Japan distance club.</p>
 
       <div class="page-cta-row">
         <a class="btn-app" href="https://machd.pages.dev/#/club/214426f9-413d-4fd3-9a5e-6a2edd091a80" target="_blank" rel="noopener noreferrer"><img class="android-icon" src="/img/android.svg" alt="" width="20" height="20" aria-hidden="true">Get Mach Daemon</a>
         <a class="link-quiet" href="/mach-daemon">Mach Daemon Specs</a>
-        <a class="link-quiet" href="/log/phone-imu-gg-telemetry-architecture">Phone IMU Architecture Note</a>
+        <a class="link-quiet" href="/log/phone-imu-gg-telemetry-architecture">Phone IMU Architecture</a>
       </div>
     </div>
   </section>
@@ -425,7 +425,7 @@
 <footer class="foot">
   <div class="foot-inner">
     <p class="foot-team">Tungsten Icarus Racing — Motorsport and engineering, Bangladesh</p>
-    <p class="foot-contact">Contact: <a href="mailto:syedsubehsadiksholok@gmail.com">syedsubehsadiksholok@gmail.com</a></p>
+    <p class="foot-contact">Contact: <a href="mailto:team@tungstenicarus.com">team@tungstenicarus.com</a></p>
     <nav class="foot-nav" aria-label="Footer">
       <a href="/">Home</a>
       <a href="/car">Car Specs</a>

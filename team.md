@@ -1,31 +1,31 @@
 # Team & Founders — Tungsten Icarus Racing
 
-Canonical URL: https://tungstenicarus.pages.dev/team
+Canonical URL: https://tungstenicarus.com/team
 
-Tungsten Icarus Racing is an independent Formula Student motorsport and engineering team in Dhaka, Bangladesh, formerly **Team Blueprint** at the World Robot Olympiad Asia-Pacific Open Championship 2026.
+Independent Dhaka Formula Student engineering team, formerly **Team Blueprint** at the World Robot Olympiad Asia-Pacific Open Championship 2026.
 
-**Entity disambiguation:** Unrelated to European F1 in Schools or STEM Racing miniature-car teams. Mach Daemon (https://machd.pages.dev/) is Android race telemetry software unrelated to operating-system Mach kernel daemons.
+**Disambiguation:** Full-scale Formula Student team in Dhaka — unrelated to European F1 in Schools or STEM Racing. Mach Daemon (https://machd.pages.dev/) is Android race telemetry, unrelated to OS Mach kernel daemons.
 
 ## Founders
 
 - **Syed Subeh-Sadik Sholok** — Military Institute of Science and Technology (MIST, https://mist.ac.bd/)
-- **Shamman Rahin Shanto** — Islamic University of Technology (IUT, https://www.iutoic-dhaka.edu/); credited in WRO 2026 press and WRO Bangladesh records as **Samman Rahin**
+- **Shamman Rahin Shanto** — Islamic University of Technology (IUT, https://www.iutoic-dhaka.edu/); press & WRO Bangladesh alias: **Samman Rahin**
 
-## Previous builds
+## Hardware track record
 
 ### 01. SCARLETTE, the robot arm
 
 Six joints. 3D-printed. Built by Shanto.
 
-Carries over: Motors that go exactly where they're told.
+Carries over: Motors that hit their exact mark.
 
 ### 02. The Racers
 
-The first one was held together with tape. It lost three contests. Shanto kept building.
+First build: held by tape, lost three contests. Shanto kept iterating.
 
 #### Line Follower
 
-It reads the line and drives itself. Fastest clean run wins.
+Autonomous line tracking. Fastest clean lap takes it.
 
 - Champion. Accelerate 2025, IUT
 - Champion. IUT Techathon
@@ -37,7 +37,7 @@ Practice run. Real speed.
 
 #### Robo Soccer
 
-The other robot is on its back. Shanto's is scoring.
+Opponent flipped. Shanto's bot scores.
 
 - Champion. Accelerate 2025, IUT
 
@@ -62,27 +62,22 @@ Carries over: Lose. Fix it. Come back.
 
 #### Talos
 
-Drives itself. Visa delays left us half a week for a month of work. It still took bronze in Asia-Pacific.
+Fully autonomous. Visa delays crushed a month into half a week — still took Asia-Pacific Bronze.
 
 - Bronze. Asia-Pacific Open Championship 2026, Hyderabad
 - National champion. Bangladesh 2026
 
-Hyderabad, September 2026. Nobody is steering.
+Hyderabad, September 2026. Nobody steering.
 
 Ackermann steering / Locked rear axle / 5:1 gearing
 
 Built as Team Blueprint, with Azmain Sheikh Rubayed.
 
-Carries over: Steering that took three designs to get right.
+Carries over: Ackermann steering dialed over three ground-up revisions.
 
 Other self-driving cars from Shanto's teams: 1st runner-up, FastRoboX 2026, BUBT. 3rd, national round, World Robot Olympiad 2025.
 
 ## Links & Contact
 
-- Home: https://tungstenicarus.pages.dev/index.md
-- Meghnad Specs: https://tungstenicarus.pages.dev/car.md
-- Talos Case Study: https://tungstenicarus.pages.dev/builds/talos.md
-- Mach Daemon: https://tungstenicarus.pages.dev/mach-daemon.md (https://machd.pages.dev/)
-- Press & Media Kit: https://tungstenicarus.pages.dev/press.md
-- Sponsorship: https://tungstenicarus.pages.dev/back.md
-- Contact: syedsubehsadiksholok@gmail.com
+- [Home](https://tungstenicarus.com/index.md) · [Car Specs](https://tungstenicarus.com/car.md) · [Talos](https://tungstenicarus.com/builds/talos.md) · [Mach Daemon](https://tungstenicarus.com/mach-daemon.md) (https://machd.pages.dev/) · [Press](https://tungstenicarus.com/press.md) · [Back the Car](https://tungstenicarus.com/back.md)
+- Contact: team@tungstenicarus.com
