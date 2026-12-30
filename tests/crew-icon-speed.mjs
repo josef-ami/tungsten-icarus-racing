@@ -16,7 +16,7 @@ for (const f of ['img/favicon.svg', 'img/crew/sholok.webp', 'img/crew/shanto.web
 ok('img/android.svg uses official Android Green #3DDC84', readFileSync(new URL('../img/android.svg', import.meta.url), 'utf8').includes('#3DDC84'));
 
 // 2. Icons, manifest, meta team line, and Title Case nav/buttons on all 5 pages
-for (const page of ['', 'car.html', 'mach-daemon.html', 'back.html', 'log.html']) {
+for (const page of ['', 'car', 'mach-daemon', 'back', 'log']) {
   await size(1440, 900);
   await reduce(true);
   await go(page, 600);

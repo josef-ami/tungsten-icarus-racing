@@ -18,7 +18,7 @@ ok('Scene 3 lists all 7 parts as real text', await js(`
 `));
 
 // Log link anchor target
-await go('log.html#2026-12-27', 900);
+await go('log#2026-12-27', 900);
 ok('log link target', await js(`!!document.querySelector('#\\\\32 026-12-27:target, .entry[id="2026-12-27"]')`));
 
 const b64 = s => Buffer.from(s).toString('base64');
@@ -73,7 +73,7 @@ await go('?builtall', 900);
 ok('all countable parts built is 100%', (await js(`document.querySelector('[data-percent]').textContent`)) === '100%');
 
 // Log ordering, anchor links, plain text escaping, Mach Daemon run links only
-await go('log.html?testlog', 900);
+await go('log?testlog', 900);
 const got = await js(
   `[...document.querySelectorAll('.entry')].map(e => e.querySelector('a').hash + ' ' + e.querySelector('.entry-words').textContent + ' ' + (e.querySelector('.run')?.href || '-')).join('|')`
 );

@@ -173,7 +173,7 @@
       const name = cleanName(input ? input.value : urlName);
       if (liveName) liveName.textContent = name || '';
       if (backLink) {
-        backLink.href = name ? `back.html?name=${encodeURIComponent(name)}` : 'back.html';
+        backLink.href = name ? `/back?name=${encodeURIComponent(name)}` : '/back';
       }
       mailLinks.forEach(a => {
         const base = 'mailto:syedsubehsadiksholok@gmail.com?subject=';

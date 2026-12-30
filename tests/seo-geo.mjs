@@ -23,11 +23,13 @@ const ok = (name, cond, detail = '') => {
 
 const PAGES = [
   { path: '', file: 'index.html', url: `${origin}/`, md: 'index.md', minWords: 150 },
-  { path: 'car.html', file: 'car.html', url: `${origin}/car.html`, md: 'car.md', minWords: 150 },
-  { path: 'mach-daemon.html', file: 'mach-daemon.html', url: `${origin}/mach-daemon.html`, md: 'mach-daemon.md', minWords: 150 },
-  { path: 'back.html', file: 'back.html', url: `${origin}/back.html`, md: 'back.md', minWords: 150 },
-  { path: 'log.html', file: 'log.html', url: `${origin}/log.html`, md: 'log.md', minWords: 150 },
+  { path: 'car', file: 'car.html', url: `${origin}/car`, md: 'car.md', minWords: 150 },
+  { path: 'mach-daemon', file: 'mach-daemon.html', url: `${origin}/mach-daemon`, md: 'mach-daemon.md', minWords: 150 },
+  { path: 'back', file: 'back.html', url: `${origin}/back`, md: 'back.md', minWords: 150 },
+  { path: 'log', file: 'log.html', url: `${origin}/log`, md: 'log.md', minWords: 150 },
 ];
+
+ok('site.json origin matches Cloudflare Pages domain', origin === 'https://tungstenicarus.pages.dev', origin);
 
 const decodeEntities = s =>
   s
@@ -123,18 +125,28 @@ for (const page of PAGES) {
   }
 
   // Track contextual in-body <main> links to the 5 pages
+  const routeToFile = new Map([
+    ['', 'index.html'],
+    ['./', 'index.html'],
+    ['/', 'index.html'],
+    ['car', 'car.html'],
+    ['mach-daemon', 'mach-daemon.html'],
+    ['back', 'back.html'],
+    ['log', 'log.html'],
+  ]);
+  const toReqPath = ref => ref.replace(/^\.\//, '').replace(/^\//, '');
   for (const m of mainHtml.matchAll(/<a[^>]*href="([^"#?]+)/gi)) {
     const href = m[1];
     if (/^(https?:|mailto:|tel:)/i.test(href)) continue;
-    const norm = href === './' || href === '' ? 'index.html' : href.replace(/^\.\//, '');
-    if (mainIncoming.has(norm) && norm !== page.file) mainIncoming.get(norm).add(page.file);
-    allInternalAssets.add(norm);
+    const reqPath = toReqPath(href);
+    const fileNorm = routeToFile.get(reqPath) ?? routeToFile.get(href) ?? reqPath;
+    if (mainIncoming.has(fileNorm) && fileNorm !== page.file) mainIncoming.get(fileNorm).add(page.file);
+    allInternalAssets.add(reqPath);
   }
   for (const m of html.matchAll(/(?:href|src)="([^"#?]+)"/gi)) {
     const ref = m[1];
     if (/^(https?:|mailto:|tel:|data:)/i.test(ref)) continue;
-    const norm = ref === './' || ref === '' ? 'index.html' : ref.replace(/^\.\//, '');
-    allInternalAssets.add(norm);
+    allInternalAssets.add(toReqPath(ref));
   }
 
   // Validate JSON-LD @graph & visible-text parity
@@ -190,10 +202,24 @@ for (const page of PAGES) {
 
 const brokenAssets = [];
 for (const ref of allInternalAssets) {
-  const r = await fetch(BASE + (ref === 'index.html' ? '' : ref), { method: 'HEAD' });
-  if (r.status !== 200) brokenAssets.push(`${ref} (${r.status})`);
+  const r = await fetch(BASE + ref, { method: 'HEAD' });
+  if (r.status !== 200) brokenAssets.push(`${ref || '/'} (${r.status})`);
 }
 ok('zero broken internal links or assets', brokenAssets.length === 0, brokenAssets.join(', '));
+
+// Cloudflare Pages pretty-URL redirect & real 404 checks
+const redirResp = await fetch(BASE + 'car.html', { redirect: 'manual' });
+ok(
+  'Cloudflare Pages parity: /car.html 308 redirects to /car',
+  redirResp.status === 308 && redirResp.headers.get('location') === '/car',
+  `status=${redirResp.status} location=${redirResp.headers.get('location')}`
+);
+const notFoundResp = await fetch(BASE + 'nonexistent-route-check');
+ok(
+  'Cloudflare Pages parity: unknown route returns 404',
+  notFoundResp.status === 404,
+  `status=${notFoundResp.status}`
+);
 
 // =========================================================================
 // 3. Discovery & Markdown companions (robots.txt, sitemap.xml, llms*.txt, *.md)
@@ -305,7 +331,7 @@ for (const page of PAGES) {
   );
 }
 
-for (const page of ['car.html', 'mach-daemon.html']) {
+for (const page of ['car', 'mach-daemon']) {
   for (const [w, h] of [[360, 800], [390, 844], [768, 1024], [1366, 650], [1440, 900], [1920, 1080]]) {
     await size(w, h);
     await go(page, 400);

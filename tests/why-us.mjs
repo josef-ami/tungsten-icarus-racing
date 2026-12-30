@@ -28,7 +28,7 @@ const ok = (name, cond, detail = '') => {
 
 const IG = 'https://www.instagram.com/tungsten.icarus.racing';
 const FB = 'https://www.facebook.com/profile.php?id=61598356700925';
-const PAGES = ['', 'car.html', 'mach-daemon.html', 'back.html', 'log.html'];
+const PAGES = ['', 'car', 'mach-daemon', 'back', 'log'];
 const TEXT_FILES = ['index.html', 'car.html', 'mach-daemon.html', 'back.html', 'log.html', 'index.md', 'car.md', 'mach-daemon.md', 'back.md', 'log.md', 'llms.txt', 'llms-full.txt'];
 
 // 1. Static repo hygiene
@@ -121,7 +121,7 @@ for (const page of PAGES) {
     !!document.querySelector('.foot a[href="${FB}"]')
   `));
   ok(`${label}: no sideways scroll at 390x844`, await js('document.documentElement.scrollWidth <= innerWidth'));
-  if (page === 'back.html' || page === 'car.html' || page === 'mach-daemon.html') {
+  if (page === 'back' || page === 'car' || page === 'mach-daemon') {
     await size(360, 800);
     await go(page, 450);
     ok(`${label}: tables stay inside 360x800 viewport`, await js(`(() => {

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page Not Found — Tungsten Icarus Racing</title>
+<meta name="theme-color" content="#141619">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+
+<header class="bar scrolled">
+  <a class="brand" href="/" aria-label="Tungsten Icarus Racing">
+    <img class="brand-logo" src="/img/logo.svg" alt="Tungsten Icarus Racing" width="150" height="28">
+    <img class="brand-mark" src="/img/mark.svg" alt="Tungsten Icarus Racing" width="66" height="26">
+  </a>
+  <nav aria-label="Main">
+    <a href="/#car">Car</a>
+    <a href="/#team">Team</a>
+    <a href="/#builds">Builds</a>
+    <a href="/#tech">Tech</a>
+    <a href="/#log">Log</a>
+  </nav>
+  <div class="bar-right">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    <a class="btn-back" href="/back">Back the Car</a>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+    <a href="/#car">Car</a>
+    <a href="/#team">Team</a>
+    <a href="/#builds">Builds</a>
+    <a href="/#tech">Tech</a>
+    <a href="/#log">Log</a>
+  </nav>
+  <div class="mobile-menu-social">
+    <a class="social-btn" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    <a class="social-btn" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg>Facebook</a>
+  </div>
+</div>
+
+<main id="main" class="page-main">
+  <section class="page-block">
+    <h1>Page not found</h1>
+    <p class="page-bluf">Nothing exists at this address. Head back to the <a href="/">home page</a>, read <a href="/car">Meghnad's specifications</a>, check <a href="/mach-daemon">Mach Daemon</a>, browse the <a href="/log">build log</a>, or <a href="/back">Back the Car</a>.</p>
+    <p class="page-note"><a class="btn-back" href="/">Return Home</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <p class="foot-team">Tungsten Icarus Racing — Motorsport and engineering, Bangladesh</p>
+    <p class="foot-contact">Contact: <a href="mailto:syedsubehsadiksholok@gmail.com">syedsubehsadiksholok@gmail.com</a></p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/car">Car Specs</a>
+      <a href="/mach-daemon">Mach Daemon</a>
+      <a href="/log">Log</a>
+      <a href="/back">Back the Car</a>
+    </nav>
+    <div class="foot-social">
+      <a class="foot-social-link" href="https://www.instagram.com/tungsten.icarus.racing" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      <a class="foot-social-link" href="https://www.facebook.com/profile.php?id=61598356700925" target="_blank" rel="noopener noreferrer" aria-label="Tungsten Icarus Racing on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.8V11H7v4h2.5v5h4v-5H16l.8-4h-3.3V9.1c0-.7.3-1.1 1-1.1z"/></svg>Facebook</a>
+    </div>
+    <p class="foot-credit">Night lights map: NASA Earth Observatory Black Marble 2016 (public domain).</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const navToggle = document.getElementById('nav-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (!navToggle || !mobileMenu) return;
+  const setOpen = open => {
+    mobileMenu.hidden = !open;
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? 'Close' : 'Menu';
+    document.documentElement.classList.toggle('is-menu-open', open);
+  };
+  navToggle.addEventListener('click', () => setOpen(mobileMenu.hidden));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !mobileMenu.hidden) {
+      setOpen(false);
+      navToggle.focus();
+    }
+  });
+  document.addEventListener('click', e => {
+    if (!mobileMenu.hidden && !mobileMenu.contains(e.target) && !navToggle.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+})();
+</script>
+</body>
+</html>

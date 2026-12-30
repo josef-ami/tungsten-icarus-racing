@@ -1,6 +1,6 @@
 # Meghnad Formula Student Race Car
 
-Canonical URL: https://josef-ami.github.io/tungsten-icarus-racing/car.html
+Canonical URL: https://tungstenicarus.pages.dev/car
 
 Meghnad is a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh. The car is fully designed — handling, brakes and cooling are simulated — and stands at 0% built, with 69 steel spaceframe tubes and no wings, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).
 

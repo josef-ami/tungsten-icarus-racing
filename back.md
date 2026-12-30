@@ -1,6 +1,6 @@
 # Sponsor Meghnad — Tungsten Icarus Racing
 
-Canonical URL: https://josef-ami.github.io/tungsten-icarus-racing/back.html
+Canonical URL: https://tungstenicarus.pages.dev/back
 
 Tungsten Icarus Racing in Dhaka, Bangladesh has 12 sponsor places open on Meghnad, a designed Formula Student race car (0% built) targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Built by the World Robotics Olympiad Asia-Pacific 2026 bronze medallists (3rd in Asia-Pacific, Future Engineers — 149 teams from 25 countries).
 

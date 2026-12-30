@@ -106,4 +106,4 @@ Disallow: /private/
 Disallow: /tests/
 Disallow: /scripts/
 
-Sitemap: https://josef-ami.github.io/tungsten-icarus-racing/sitemap.xml
+Sitemap: https://tungstenicarus.pages.dev/sitemap.xml

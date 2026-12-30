@@ -147,7 +147,7 @@ const renderLogArticles = (entries, includeId) =>
         ? `\n  <a class="run" href="${escapeAttr(e.run)}">See the Run</a>`
         : '';
       return `<article class="entry"${idAttr}>
-  <a class="entry-date" href="log.html#${escapeAttr(e.id)}"><time datetime="${escapeAttr(e.date)}">${escapeHtml(e.label)}</time></a>
+  <a class="entry-date" href="/log#${escapeAttr(e.id)}"><time datetime="${escapeAttr(e.date)}">${escapeHtml(e.label)}</time></a>
   <p class="entry-words">${escapeHtml(e.words)}</p>${photoHtml}${runHtml}
 </article>`;
     })
@@ -558,7 +558,7 @@ const meghnadNode = {
   manufacturer: { '@id': ORG_ID },
   description: `Full-scale Formula Student race car designed in Dhaka, Bangladesh: 69-tube steel spaceframe (51 kg bare frame), double wishbones at all four corners, 10-inch rims with 18-inch slicks, steering (30°/22°) and seat drawn, engine not chosen yet, no wings. Currently ${pct}% built, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).`,
   image: `${origin}/img/dawn/wide/fallback-0.webp`,
-  url: `${origin}/car.html`,
+  url: `${origin}/car`,
 };
 
 const machDaemonNode = {
@@ -568,7 +568,7 @@ const machDaemonNode = {
   applicationCategory: 'SportsApplication',
   operatingSystem: 'Android',
   installUrl: site.clubUrl,
-  url: `${origin}/mach-daemon.html`,
+  url: `${origin}/mach-daemon`,
   description: 'Standalone Android race telemetry app recording braking, cornering and acceleration (g-g diagram / Envelope) on any motorcycle or car using only a phone, with optional leaderboards by vehicle class and a separate distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan. Planned for use on Meghnad.',
   author: { '@id': ORG_ID },
   publisher: { '@id': ORG_ID },
@@ -618,7 +618,7 @@ const PAGES = [
   },
   {
     file: 'car.html',
-    url: `${origin}/car.html`,
+    url: `${origin}/car`,
     md: 'car.md',
     mdUrl: `${origin}/car.md`,
     crumbName: 'Car Specs',
@@ -660,7 +660,7 @@ const PAGES = [
   },
   {
     file: 'mach-daemon.html',
-    url: `${origin}/mach-daemon.html`,
+    url: `${origin}/mach-daemon`,
     md: 'mach-daemon.md',
     mdUrl: `${origin}/mach-daemon.md`,
     crumbName: 'Mach Daemon',
@@ -702,7 +702,7 @@ const PAGES = [
   },
   {
     file: 'back.html',
-    url: `${origin}/back.html`,
+    url: `${origin}/back`,
     md: 'back.md',
     mdUrl: `${origin}/back.md`,
     crumbName: 'Back the Car',
@@ -743,7 +743,7 @@ const PAGES = [
   },
   {
     file: 'log.html',
-    url: `${origin}/log.html`,
+    url: `${origin}/log`,
     md: 'log.md',
     mdUrl: `${origin}/log.md`,
     crumbName: 'Log',
@@ -1016,7 +1016,7 @@ ${logMdEntries}
 
 const carMd = `# Meghnad Formula Student Race Car
 
-Canonical URL: ${origin}/car.html
+Canonical URL: ${origin}/car
 
 Meghnad is a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh. The car is fully designed — handling, brakes and cooling are simulated — and stands at ${pct}% built, with 69 steel spaceframe tubes and no wings, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).
 
@@ -1049,7 +1049,7 @@ ${pressMdList}
 
 const machDaemonMd = `# Mach Daemon Race Telemetry App
 
-Canonical URL: ${origin}/mach-daemon.html
+Canonical URL: ${origin}/mach-daemon
 
 Mach Daemon is a standalone Android race telemetry app built by Tungsten Icarus Racing in Dhaka, Bangladesh. Using only a phone, it records how hard a rider or driver brakes, corners and accelerates (g-g diagram / Envelope) on any motorcycle or car, alongside a private distance-only club tracking ${club.goalKm.toLocaleString('en-GB')} km from Dhaka to Tokoname, Aichi, Japan.
 
@@ -1081,7 +1081,7 @@ Related: [Home](index.md) · [Car Specs](car.md) · [Log](log.md) · [Back the C
 
 const backMd = `# Sponsor Meghnad — Tungsten Icarus Racing
 
-Canonical URL: ${origin}/back.html
+Canonical URL: ${origin}/back
 
 Tungsten Icarus Racing in Dhaka, Bangladesh has 12 sponsor places open on Meghnad, a designed Formula Student race car (${pct}% built) targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Built by the World Robotics Olympiad Asia-Pacific 2026 bronze medallists (3rd in Asia-Pacific, Future Engineers — 149 teams from 25 countries).
 
@@ -1114,7 +1114,7 @@ ${pressMdList}
 
 const logPageMd = `# Meghnad Build Log — Tungsten Icarus Racing
 
-Canonical URL: ${origin}/log.html
+Canonical URL: ${origin}/log
 
 Chronological engineering build log of Meghnad — a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh — alongside hardware and Mach Daemon race telemetry updates.
 

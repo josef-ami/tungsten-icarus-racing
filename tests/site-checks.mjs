@@ -5,7 +5,7 @@ const ok = (n, v) => console.log(v === true ? 'PASS' : 'FAIL', n, v === true ? '
 // 1. Sponsor HTML injection + 24 char max + ?name= on back.html
 await size(1440, 900);
 await reduce(true);
-await go('back.html?name=' + encodeURIComponent('<b>Apex</b><img src=x onerror=alert(1)>'), 900);
+await go('back?name=' + encodeURIComponent('<b>Apex</b><img src=x onerror=alert(1)>'), 900);
 ok('?name= capped at 24 chars & safe plain text (no injected element)', await js(`
   (() => {
     const inp = document.querySelector('.sponsor-input');
@@ -14,7 +14,7 @@ ok('?name= capped at 24 chars & safe plain text (no injected element)', await js
   })()
 `));
 
-await go('back.html?name=' + encodeURIComponent('Apex Tyres'), 900);
+await go('back?name=' + encodeURIComponent('Apex Tyres'), 900);
 ok('?name=Apex Tyres populates input and mailto subject', await js(`
   document.querySelector('.sponsor-input').value === 'Apex Tyres' &&
   decodeURIComponent(document.querySelector('[data-deck-mail]').href).includes('Apex Tyres')

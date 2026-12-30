@@ -1,6 +1,6 @@
 # Tungsten Icarus Racing
 
-Canonical URL: https://josef-ami.github.io/tungsten-icarus-racing/
+Canonical URL: https://tungstenicarus.pages.dev/
 
 Motorsport and engineering team in Dhaka, Bangladesh, led by Syed Subeh-Sadik Sholok (Military Institute of Science and Technology, MIST) and Shamman Rahin Shanto (Islamic University of Technology, IUT).
 
@@ -123,7 +123,7 @@ Nothing built yet. First cut next.
 
 # Meghnad Formula Student Race Car
 
-Canonical URL: https://josef-ami.github.io/tungsten-icarus-racing/car.html
+Canonical URL: https://tungstenicarus.pages.dev/car
 
 Meghnad is a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh. The car is fully designed — handling, brakes and cooling are simulated — and stands at 0% built, with 69 steel spaceframe tubes and no wings, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).
 
@@ -187,7 +187,7 @@ Design figures. Calculated, not measured. Each one changes when the real part ex
 
 # Mach Daemon Race Telemetry App
 
-Canonical URL: https://josef-ami.github.io/tungsten-icarus-racing/mach-daemon.html
+Canonical URL: https://tungstenicarus.pages.dev/mach-daemon
 
 Mach Daemon is a standalone Android race telemetry app built by Tungsten Icarus Racing in Dhaka, Bangladesh. Using only a phone, it records how hard a rider or driver brakes, corners and accelerates (g-g diagram / Envelope) on any motorcycle or car, alongside a private distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan.
 
@@ -221,7 +221,7 @@ Related: [Home](index.md) · [Car Specs](car.md) · [Log](log.md) · [Back the C
 
 # Sponsor Meghnad — Tungsten Icarus Racing
 
-Canonical URL: https://josef-ami.github.io/tungsten-icarus-racing/back.html
+Canonical URL: https://tungstenicarus.pages.dev/back
 
 Tungsten Icarus Racing in Dhaka, Bangladesh has 12 sponsor places open on Meghnad, a designed Formula Student race car (0% built) targeting Formula SAE Japan in August 2027 (entry not confirmed yet). Built by the World Robotics Olympiad Asia-Pacific 2026 bronze medallists (3rd in Asia-Pacific, Future Engineers — 149 teams from 25 countries).
 
@@ -268,7 +268,7 @@ We make race cars.
 
 # Meghnad Build Log — Tungsten Icarus Racing
 
-Canonical URL: https://josef-ami.github.io/tungsten-icarus-racing/log.html
+Canonical URL: https://tungstenicarus.pages.dev/log
 
 Chronological engineering build log of Meghnad — a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh — alongside hardware and Mach Daemon race telemetry updates.
 

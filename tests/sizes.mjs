@@ -8,7 +8,7 @@ const viewports = (process.argv[4] || '360x800,390x844,768x1024,1366x650,1440x90
 
 for (const [w, h] of viewports) {
   await size(w, h);
-  for (const p of ['', 'back.html', 'log.html']) {
+  for (const p of ['', 'back', 'log']) {
     await reduce(true);
     const bytes = await go(p, 950);
     const pageName = p || 'home';

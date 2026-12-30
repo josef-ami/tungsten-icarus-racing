@@ -1,6 +1,6 @@
 # Mach Daemon Race Telemetry App
 
-Canonical URL: https://josef-ami.github.io/tungsten-icarus-racing/mach-daemon.html
+Canonical URL: https://tungstenicarus.pages.dev/mach-daemon
 
 Mach Daemon is a standalone Android race telemetry app built by Tungsten Icarus Racing in Dhaka, Bangladesh. Using only a phone, it records how hard a rider or driver brakes, corners and accelerates (g-g diagram / Envelope) on any motorcycle or car, alongside a private distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan.
 

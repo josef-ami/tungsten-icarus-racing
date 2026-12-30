@@ -9,18 +9,18 @@ Led by Syed Subeh-Sadik Sholok (Military Institute of Science and Technology, MI
 
 ## Pages (Markdown companions)
 
-- [Home](https://josef-ami.github.io/tungsten-icarus-racing/index.md): Overview of Tungsten Icarus Racing, Meghnad, WRO APAC 2026 track record, Built Before Meghnad, Mach Daemon, Why Us, and latest build log.
-- [Car Specs](https://josef-ami.github.io/tungsten-icarus-racing/car.md): Engineering spec sheet and live build status of Meghnad (69-tube steel spaceframe, 51 kg bare frame, double wishbone suspension, no wings, engine not chosen yet).
-- [Mach Daemon](https://josef-ami.github.io/tungsten-icarus-racing/mach-daemon.md): Standalone Android race telemetry app (g-g diagram / Envelope), optional vehicle-class leaderboards, and separate distance-only club (4,620 km Dhaka to Tokoname, Aichi, Japan).
-- [Back the Car](https://josef-ami.github.io/tungsten-icarus-racing/back.md): Why Us, sponsorship overview (12 places open), track record summary, and deck request contact (syedsubehsadiksholok@gmail.com).
-- [Build Log](https://josef-ami.github.io/tungsten-icarus-racing/log.md): Chronological engineering build log of Meghnad, newest first.
+- [Home](https://tungstenicarus.pages.dev/index.md): Overview of Tungsten Icarus Racing, Meghnad, WRO APAC 2026 track record, Built Before Meghnad, Mach Daemon, Why Us, and latest build log.
+- [Car Specs](https://tungstenicarus.pages.dev/car.md): Engineering spec sheet and live build status of Meghnad (69-tube steel spaceframe, 51 kg bare frame, double wishbone suspension, no wings, engine not chosen yet).
+- [Mach Daemon](https://tungstenicarus.pages.dev/mach-daemon.md): Standalone Android race telemetry app (g-g diagram / Envelope), optional vehicle-class leaderboards, and separate distance-only club (4,620 km Dhaka to Tokoname, Aichi, Japan).
+- [Back the Car](https://tungstenicarus.pages.dev/back.md): Why Us, sponsorship overview (12 places open), track record summary, and deck request contact (syedsubehsadiksholok@gmail.com).
+- [Build Log](https://tungstenicarus.pages.dev/log.md): Chronological engineering build log of Meghnad, newest first.
 
 ## Complete reference and structured data
 
-- [Full factual dossier](https://josef-ami.github.io/tungsten-icarus-racing/llms-full.txt): Single-file Markdown reference combining all five pages, spec sheet, previous builds, press citations, and build log entries.
-- [Live parts JSON](https://josef-ami.github.io/tungsten-icarus-racing/data/parts.json): Machine-readable subsystem build status powering the live percentage (0%).
-- [Spec sheet JSON](https://josef-ami.github.io/tungsten-icarus-racing/data/specs.json): Calculated design figures for Meghnad.
-- [Previous builds JSON](https://josef-ami.github.io/tungsten-icarus-racing/data/builds.json): SCARLETTE, The Racers, and Self-Driving Cars (Talos).
+- [Full factual dossier](https://tungstenicarus.pages.dev/llms-full.txt): Single-file Markdown reference combining all five pages, spec sheet, previous builds, press citations, and build log entries.
+- [Live parts JSON](https://tungstenicarus.pages.dev/data/parts.json): Machine-readable subsystem build status powering the live percentage (0%).
+- [Spec sheet JSON](https://tungstenicarus.pages.dev/data/specs.json): Calculated design figures for Meghnad.
+- [Previous builds JSON](https://tungstenicarus.pages.dev/data/builds.json): SCARLETTE, The Racers, and Self-Driving Cars (Talos).
 
 ## Built Before Meghnad
 

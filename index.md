@@ -1,6 +1,6 @@
 # Tungsten Icarus Racing
 
-Canonical URL: https://josef-ami.github.io/tungsten-icarus-racing/
+Canonical URL: https://tungstenicarus.pages.dev/
 
 Motorsport and engineering team in Dhaka, Bangladesh, led by Syed Subeh-Sadik Sholok (Military Institute of Science and Technology, MIST) and Shamman Rahin Shanto (Islamic University of Technology, IUT).
 

@@ -2,7 +2,7 @@
 
 No packages needed. Start a local server in the repo root first:
 
-    python3 -m http.server 8123 --bind 127.0.0.1
+    node scripts/serve.mjs 8123
 
 Then run:
 
@@ -10,5 +10,8 @@ Then run:
     node tests/parts-and-log.mjs /tmp/tir-shots 9402
     node tests/site-checks.mjs /tmp/tir-shots 9403
     node tests/sizes.mjs /tmp/tir-shots 9404
+    node tests/seo-geo.mjs /tmp/tir-shots 9405
+    node tests/why-us.mjs /tmp/tir-shots 9406
+    node tests/crew-icon-speed.mjs /tmp/tir-shots 9407
 
 `tests/club.mjs` is kept unchanged from `main` to guarantee `distance()` and the club counter stay intact.

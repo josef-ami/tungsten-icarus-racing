@@ -1,6 +1,6 @@
 # Meghnad Build Log — Tungsten Icarus Racing
 
-Canonical URL: https://josef-ami.github.io/tungsten-icarus-racing/log.html
+Canonical URL: https://tungstenicarus.pages.dev/log
 
 Chronological engineering build log of Meghnad — a full-scale Formula Student race car engineered by Tungsten Icarus Racing in Dhaka, Bangladesh — alongside hardware and Mach Daemon race telemetry updates.
 

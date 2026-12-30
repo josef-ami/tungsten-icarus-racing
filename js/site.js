@@ -508,7 +508,7 @@
           const item = make(
             'article',
             { className: 'entry' },
-            make('a', { className: 'entry-date', href: 'log.html#' + e.id }, timeEl),
+            make('a', { className: 'entry-date', href: '/log#' + e.id }, timeEl),
             make('p', { className: 'entry-words', textContent: e.words })
           );
           if (max === Infinity) item.id = e.id;
@@ -521,7 +521,7 @@
           log.append(item);
         }
         if (entries.length > max) {
-          log.append(make('p', { className: 'more' }, make('a', { href: 'log.html', textContent: `All ${entries.length} Entries` })));
+          log.append(make('p', { className: 'more' }, make('a', { href: '/log', textContent: `All ${entries.length} Entries` })));
         }
         if (max === Infinity && location.hash) {
           document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
